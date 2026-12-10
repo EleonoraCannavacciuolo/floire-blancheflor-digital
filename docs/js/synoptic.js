@@ -47,7 +47,12 @@ async function buildSynopticEdition() {
     el.addEventListener('click', () => {
       const alignId = el.getAttribute('data-align');
       document.querySelectorAll(`.line[data-align="${alignId}"]`).forEach(target => {
-        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        // Scroll only the target's own column (scrollIntoView would also scroll the page).
+        const col = target.closest('.column');
+        const t = target.getBoundingClientRect();
+        const c = col.getBoundingClientRect();
+        const top = col.scrollTop + (t.top - c.top) - (col.clientHeight - t.height) / 2;
+        col.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
         target.classList.add('highlight');
         setTimeout(() => target.classList.remove('highlight'), 1000);
       });

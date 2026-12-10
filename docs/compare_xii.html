@@ -15,15 +15,28 @@
             background: #f9f9f9;
             border: 1px solid #ccc;
             height: 80vh;
+            position: relative; /* offsetTop of lines is measured from the column */
+            padding-top: 0;
         }
         .column h2 {
+            position: sticky;
+            top: 0;
+            z-index: 1;
             text-align: center;
-            background: #003366;
-            color: white;
-            margin: 0;
-            padding: 10px;
-            font-size: 1.2em;
+            background: var(--color-primary);
+            color: var(--color-background);
+            margin: 0 -20px 0.8em;
+            padding: 0.5em 10px;
+            font-size: 1.05em;
+            line-height: 1.3;
         }
+        .column h2 small {
+            display: block;
+            font-weight: normal;
+            font-size: 0.8em;
+            opacity: 0.85;
+        }
+        .column .line { cursor: pointer; }
         iframe {
             width: 100%;
             height: calc(100% - 50px);
@@ -45,11 +58,14 @@
 
     <main>
         <div class="synoptic">
-            <div class="column" id="colA"> 
+            <div class="column" id="colA">
+                <h2>A <small>Paris, BnF, fr. 375</small></h2>
             </div>
             <div class="column" id="colB">
+                <h2>B <small>Paris, BnF, fr. 1447</small></h2>
             </div>
             <div class="column" id="colV">
+                <h2>V <small>Città del Vaticano, BAV, Pal. lat. 1971</small></h2>
             </div>
         </div> 
     </main>
