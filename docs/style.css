@@ -39,6 +39,23 @@
   --color-accent: #B3C0A4;
   --color-background: #FAFAFA;
   --color-text: #27233A;
+  /* bars (header, footer, buttons) and what is written on them */
+  --color-bar: var(--color-primary);
+  --color-on-bar: var(--color-background);
+  --color-bar-hover: var(--color-secondary);
+  --color-sidebar: var(--color-secondary);
+  --color-on-accent: #27233A;
+  --color-button: var(--color-bar);
+  /* boxes on the page, borders, secondary text, highlights */
+  --color-surface: #fff;
+  --color-panel: #f9f9f9;
+  --color-border: #ccc;
+  --color-rule: #bbb;
+  --color-muted: #666;
+  --color-mark: #f3e6b5;
+  --color-mark-edge: #e2cf8a;
+  --color-rubric: darkred;
+  color-scheme: light dark;
 
   /* Heights of the sticky bars. These are the desktop values; js/layout.js
      replaces them with the measured ones (the bars grow when they wrap). */
@@ -144,13 +161,13 @@ header {
   top: 0;
   z-index: 1000;
   min-height: 70px;
-  background-color: var(--color-primary);
-  color: var(--color-background);
+  background-color: var(--color-bar);
+  color: var(--color-on-bar);
   display: flex;
   justify-content: space-between;
   align-items: center;
   padding: 0 20px;
-  border-bottom: 1px solid #ccc;
+  border-bottom: 1px solid var(--color-border);
 }
 
 header h1 {
@@ -216,7 +233,7 @@ nav a[aria-current] {
   min-height: 60px;
   background-color: var(--color-background);
   padding: 0 0.5em;
-  border-bottom: 1px solid #ccc;
+  border-bottom: 1px solid var(--color-border);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -253,9 +270,9 @@ nav a[aria-current] {
   width: var(--sidebar-width);
   flex-shrink: 0;
   height: calc(100vh - var(--sticky-offset));
-  background-color: var(--color-secondary);
-  color: var(--color-background);
-  border-right: 1px solid #ccc;
+  background-color: var(--color-sidebar);
+  color: var(--color-on-bar);
+  border-right: 1px solid var(--color-border);
   padding: 2em;
   font-size: 0.9em;
   z-index: 900;
@@ -273,7 +290,7 @@ nav a[aria-current] {
 }
 
 #page-index a {
-  color: var(--color-background);
+  color: var(--color-on-bar);
   text-decoration: none;
 }
 
@@ -301,7 +318,7 @@ nav a[aria-current] {
   padding: 3px 6px;
   border: 1px solid var(--color-primary);
   border-radius: 5px;
-  background-color: #fff;
+  background-color: var(--color-surface);
   color: var(--color-primary);
 }
 
@@ -353,13 +370,13 @@ main a:hover {
 /* Diplomatic pages: one section per folio, one block per manuscript column.
    Each column has its own sticky label, which scrolls away with the column. */
 .folio {
-  border-top: 1px solid #bbb;
+  border-top: 1px solid var(--color-rule);
   padding-top: 1em;
   margin-top: 1em;
 }
 
 .ms-column + .ms-column {
-  border-top: 1px dashed #ccc;
+  border-top: 1px dashed var(--color-border);
   margin-top: 1em;
   padding-top: 1em;
 }
@@ -369,13 +386,21 @@ main a:hover {
   margin: 1em 0;
 }
 
+#edition-text > .text {
+  width: fit-content;
+  min-width: min(24em, 100%);
+  max-width: 100%;
+  margin: 0 auto;
+}
+
 .position-label {
+  margin-left: 2em;
   position: sticky;
   top: calc(var(--content-top) + 0.5em);
   float: right;
-  background: #fff;
+  background: var(--color-surface);
   padding: 0.2em 0.6em;
-  border: 1px solid #ccc;
+  border: 1px solid var(--color-border);
   border-radius: 4px;
   font-size: 0.85em;
   box-shadow: 0 0 4px rgba(0, 0, 0, 0.1);
@@ -387,9 +412,9 @@ main a:hover {
   position: fixed;
   top: 0.5em;
   right: 1em;
-  background: #fff;
+  background: var(--color-surface);
   padding: 0.4em 0.8em;
-  border: 1px solid #ccc;
+  border: 1px solid var(--color-border);
   border-radius: 4px;
   font-size: 0.85em;
   box-shadow: 0 0 4px rgba(0,0,0,0.1);
@@ -403,8 +428,8 @@ main a:hover {
   display: inline-block;
   padding: 6px 12px;
   margin: 0;
-  background-color: var(--color-primary);
-  color: var(--color-background);
+  background-color: var(--color-button);
+  color: var(--color-on-bar);
   border-radius: 5px;
   font-weight: bold;
   text-decoration: none;
@@ -415,7 +440,7 @@ main a:hover {
 
 .button-link:hover {
   background-color: var(--color-accent);
-  color: var(--color-primary);
+  color: var(--color-on-accent);
   text-decoration: none;
 }
 
@@ -445,6 +470,7 @@ main a:hover {
 /* verse briefly highlighted in the synoptic view (js/synoptic.js) */
 .highlight {
   background-color: var(--color-accent);
+  color: var(--color-on-accent);
 }
 
 .hi {
@@ -493,7 +519,7 @@ main a:hover {
 }
 
 .rubric {
-  color: darkred;
+  color: var(--color-rubric);
   font-style: normal;
   font-weight: 500;
 }
@@ -510,7 +536,7 @@ main a:hover {
   font-size: 0.75em;
   vertical-align: 0.6em;
   line-height: 0;
-  color: #666;
+  color: var(--color-muted);
 }
 
 /* sign written in the left margin, next to a transposed line */
@@ -528,7 +554,7 @@ main a:hover {
 }
 
 .transposed-active {
-  background-color: #f3e6b5;
+  background-color: var(--color-mark);
   border-radius: 2px;
 }
 
@@ -540,15 +566,45 @@ button.button-link {
   cursor: pointer;
 }
 
+#toggle-abbreviations {
+  background-color: transparent;
+  color: var(--color-primary);
+  box-shadow: inset 0 0 0 2px var(--color-primary);
+}
+
+#toggle-abbreviations::before {
+  content: "";
+  display: inline-block;
+  width: 0.75em;
+  height: 0.75em;
+  margin-right: 0.45em;
+  border: 2px solid currentColor;
+  border-radius: 2px;
+  vertical-align: -0.05em;
+}
+
+#toggle-abbreviations:hover {
+  background-color: var(--color-panel);
+}
+
 button.button-link[aria-pressed="true"] {
   background-color: var(--color-accent);
-  color: var(--color-primary);
+  color: var(--color-on-accent);
+}
+
+#toggle-abbreviations[aria-pressed="true"]::before {
+  content: "✓";
+  width: auto;
+  height: auto;
+  border-color: transparent;
+  line-height: 1;
+  font-weight: bold;
 }
 
 .show-abbreviations .abbreviation {
-  background-color: #f3e6b5;
+  background-color: var(--color-mark);
   border-radius: 2px;
-  box-shadow: 0 0 0 1px #e2cf8a;
+  box-shadow: 0 0 0 1px var(--color-mark-edge);
 }
 
 /* tooltip bubble on touch screens (js/edition.js) */
@@ -558,8 +614,8 @@ button.button-link[aria-pressed="true"] {
   max-width: min(20em, 80vw);
   padding: 0.3em 0.6em;
   border-radius: 4px;
-  background-color: var(--color-primary);
-  color: var(--color-background);
+  background-color: var(--color-bar);
+  color: var(--color-on-bar);
   font-size: 0.85em;
   line-height: 1.3;
   pointer-events: none;
@@ -573,8 +629,8 @@ button.button-link[aria-pressed="true"] {
 .column-break {
   margin: 1em 0;
   padding: 0.5em;
-  color: #555;
-  border-top: 1px dashed #aaa;
+  color: var(--color-muted);
+  border-top: 1px dashed var(--color-border);
 }
 
 /*==========================================
@@ -584,8 +640,8 @@ button.button-link[aria-pressed="true"] {
   position: fixed;
   bottom: 2em;
   right: 2em;
-  background-color: var(--color-primary);
-  color: var(--color-background);
+  background-color: var(--color-button);
+  color: var(--color-on-bar);
   border: none;
   padding: 0.6em 0.8em;
   border-radius: 50%;
@@ -603,15 +659,15 @@ button.button-link[aria-pressed="true"] {
 }
 
 #scrollToTop:hover {
-  background-color: var(--color-secondary);
+  background-color: var(--color-bar-hover);
 }
 
 /*==========================================
   Footer
 ==========================================*/
 footer {
-  background-color: var(--color-primary);
-  color: var(--color-background);
+  background-color: var(--color-bar);
+  color: var(--color-on-bar);
   text-align: center;
   padding: 10px;
   font-size: 0.9em;
@@ -669,8 +725,8 @@ footer .footer-links a:hover img {
   min-width: 0; /* was 300px: three columns overflowed windows under ~1000px */
   position: relative;
   padding: 0 20px 20px;
-  background: #f9f9f9;
-  border: 1px solid #ccc;
+  background: var(--color-panel);
+  border: 1px solid var(--color-border);
   overflow-y: auto;
   height: 80vh;
   box-shadow: 0 2px 5px rgba(0,0,0,0.1);
@@ -683,8 +739,8 @@ footer .footer-links a:hover img {
   top: 0;
   z-index: 1;
   text-align: center;
-  background: var(--color-primary);
-  color: var(--color-background);
+  background: var(--color-bar);
+  color: var(--color-on-bar);
   margin: 0 -20px 0.8em;
   padding: 0.5em 10px;
   font-size: 1.05em;
@@ -703,7 +759,7 @@ footer .footer-links a:hover img {
 }
 
 .synoptic .gap .line-text {
-  color: #666;
+  color: var(--color-muted);
 }
 
 .synoptic .line:focus-visible {
@@ -713,7 +769,7 @@ footer .footer-links a:hover img {
 /* a long run of verses this witness does not have, shown as one line */
 .synoptic .gap-run .line-text {
   font-style: italic;
-  border-left: 3px solid #ccc;
+  border-left: 3px solid var(--color-border);
   padding-left: 0.5em;
 }
 
@@ -734,8 +790,8 @@ footer .footer-links a:hover img {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background-color: #fff;
-  border: 1px solid #ccc;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
   border-radius: 1rem;
   padding: 1.2rem 1.5rem;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
@@ -777,9 +833,9 @@ footer .footer-links a:hover img {
 /* Edition links */
 .edition-link {
   padding: 0.4em 0.8em;
-  background-color: #f2f2f2;
-  color: var(--color-primary);
-  border: 1px solid #ccc;
+  background-color: var(--color-button);
+  color: var(--color-on-bar);
+  border: 1px solid var(--color-button);
   border-radius: 6px;
   text-decoration: none;
   font-size: 0.9em;
@@ -788,7 +844,7 @@ footer .footer-links a:hover img {
 
 .edition-link:hover {
   background-color: var(--color-accent);
-  color: white;
+  color: var(--color-on-accent);
   border-color: var(--color-accent);
 }
 
@@ -806,6 +862,59 @@ footer .footer-links a:hover img {
 .digitized-link:hover {
   text-decoration: underline;
   color: var(--color-accent);
+}
+
+/* home page: title, three ways in */
+#home-wrapper {
+  hyphens: auto;
+}
+
+#home-wrapper h2 {
+  font-size: 1.7em;
+  margin: 0.2em 0 0.1em;
+  text-align: left;
+}
+
+#home-wrapper .subtitle {
+  margin-top: 0;
+  color: var(--color-secondary);
+  font-style: italic;
+  text-align: left;
+}
+
+.entry-points {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin: 1.6em 0 1.8em;
+}
+
+#home-wrapper .entry-points a {
+  display: block;
+  padding: 0.9em 1em;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-surface);
+  color: var(--color-primary);
+  font-weight: normal;
+  text-decoration: none;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.06);
+  hyphens: none;
+}
+
+#home-wrapper .entry-points a:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.entry-points strong {
+  display: block;
+  font-size: 1.1em;
+}
+
+.entry-points span {
+  font-size: 0.85em;
+  color: var(--color-secondary);
 }
 
 /*==========================================
@@ -905,7 +1014,7 @@ footer .footer-links a:hover img {
     height: auto;
     padding: 0.35em 12px;
     border-right: none;
-    border-bottom: 1px solid #ccc;
+    border-bottom: 1px solid var(--color-border);
     overflow-x: auto;
     overflow-y: hidden;
     scrollbar-width: none;
@@ -945,6 +1054,11 @@ footer .footer-links a:hover img {
   }
 
   /* home page and version pages */
+  .entry-points {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
   #home-wrapper {
     text-align: left;
   }
@@ -1003,6 +1117,37 @@ footer .footer-links a:hover img {
   #scrollToTop {
     bottom: 1em;
     right: 1em;
+  }
+}
+
+/*==========================================
+  Dark mode: follows the reader's system setting
+==========================================*/
+@media screen and (prefers-color-scheme: dark) {
+  :root {
+    --color-primary: #e4e1ec;
+    --color-secondary: #b9b5cc;
+    --color-background: #1e1c28;
+    --color-text: #e4e1ec;
+    --color-bar: #15131f;
+    --color-on-bar: #ece9f3;
+    --color-bar-hover: #3a3850;
+    --color-sidebar: #2b2939;
+    --color-button: #3a3850;
+    --color-surface: #262433;
+    --color-panel: #232130;
+    --color-border: #444155;
+    --color-rule: #4d4a60;
+    --color-muted: #a09cb3;
+    --color-mark: #423a1c;
+    --color-mark-edge: #8a7a3a;
+    --color-rubric: #e58c8c;
+  }
+
+  .manuscript-card.list-style,
+  .synoptic .column,
+  .position-label {
+    box-shadow: none;
   }
 }
 
@@ -1113,7 +1258,7 @@ footer .footer-links a:hover img {
   }
 
   .ln {
-    color: #555;
+    color: var(--color-muted);
   }
 
   /* synoptic view: the three columns side by side, in full, on landscape
@@ -1172,7 +1317,7 @@ footer .footer-links a:hover img {
 
   footer {
     background: none;
-    color: #555;
+    color: var(--color-muted);
     border-top: 1px solid #999;
     margin-top: 2em;
     font-size: 8.5pt;
