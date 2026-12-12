@@ -9,12 +9,13 @@
 // Clicking a verse leaves it where it is and scrolls the other columns so
 // that the matching verses come level with it.
 
-// Folding long gaps can be switched off here (FOLD_GAPS = false: every
-// empty row shows "[---]", as before), or tried from the address bar:
+// Folding of long gaps. Off by default (every empty row shows "[---]");
+// FOLD_GAPS = true turns runs of MIN_RUN_DEFAULT empty rows or more into one
+// "[lacune]" line. Either way it can be tried from the address bar:
 //   compare_xii.html?plier=0    no folding
-//   compare_xii.html?plier=1    fold runs of MIN_RUN rows or more
+//   compare_xii.html?plier=1    fold runs of MIN_RUN_DEFAULT rows or more
 //   compare_xii.html?plier=25   fold runs of 25 rows or more
-const FOLD_GAPS = true;
+const FOLD_GAPS = false;
 const MIN_RUN_DEFAULT = 10;
 
 const plier = new URLSearchParams(location.search).get("plier");
@@ -54,12 +55,12 @@ function gapRunLine(rows, witness) {
   p.dataset.alignLast = rows[rows.length - 1].align;
   p.innerHTML = '<span class="ln"></span><span class="line-text"></span>';
   const text = p.lastElementChild;
-  text.textContent = "[vers absents]";
+  text.textContent = "[lacune]";
   if (others.length) {
     const where = document.createElement("small");
     where.textContent = others.join(" · ");
     text.append(" ", where);
-    p.title = `Vers sans correspondant dans ${witness} : ${others.join(", ")}`;
+    p.title = `Lacune dans ${witness} : ${others.join(", ")}`;
   }
   return p;
 }
