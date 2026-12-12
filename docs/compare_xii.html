@@ -1,55 +1,37 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <title>Édition synoptique</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Édition synoptique (première version) · Floire et Blancheflor</title>
+    <link rel="preload" href="fonts/Junicode.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="style.css">
-    <style>
-        .synoptic {
-            display: flex;
-            gap: 10px;
-            padding: 20px;
-        }
-        .column {
-            width: 33%;
-            background: #f9f9f9;
-            border: 1px solid #ccc;
-            height: 80vh;
-        }
-        .column h2 {
-            text-align: center;
-            background: #003366;
-            color: white;
-            margin: 0;
-            padding: 10px;
-            font-size: 1.2em;
-        }
-        iframe {
-            width: 100%;
-            height: calc(100% - 50px);
-            border: none;
-        }
-    </style>
+    <script src="js/layout.js" defer></script>
 </head>
 <body>
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
 <div class="wrapper">
     <header>
           <h1><a href="index.html"><em>Floire et Blancheflor</em></a> : Édition synoptique</h1>
           <nav>
             <ul>
-              <li><a href="xii.html">Version du XIIe siècle</a></li>
-              <li><a href="xiii.html">Version du XIIIe siècle</a></li>
+              <li><a href="xii.html" aria-current="true">Première version</a></li>
+              <li><a href="xiii.html">Seconde version</a></li>
             </ul>
           </nav>
         </header>
 
-    <main>
-        <div class="synoptic">
-            <div class="column" id="colA"> 
+    <main id="contenu">
+        <p class="sr-only" id="synoptic-help">Dans chaque colonne, les flèches haut et bas parcourent les vers ; Entrée aligne les deux autres témoins sur le vers choisi.</p>
+        <div class="synoptic" aria-describedby="synoptic-help">
+            <div class="column" id="colA" lang="fro">
+                <h2 lang="fr">A <small>Paris, BnF, fr. 375</small></h2>
             </div>
-            <div class="column" id="colB">
+            <div class="column" id="colB" lang="fro">
+                <h2 lang="fr">B <small>Paris, BnF, fr. 1447</small></h2>
             </div>
-            <div class="column" id="colV">
+            <div class="column" id="colV" lang="fro">
+                <h2 lang="fr">V <small>Città del Vaticano, BAV, Pal. lat. 1971</small></h2>
             </div>
         </div> 
     </main>
@@ -58,11 +40,11 @@
         <div class="footer-content">
             <p>© 2025 Eleonora Cannavacciuolo, Université de Genève</p>
             <div class="footer-links">
-                <a href="https://github.com/eleonoracannavacciuolo/floire-blancheflor-digital" target="_blank" rel="noopener noreferrer" title="GitHub Repository">
-                    <img src="assets/github-mark-white.svg" alt="GitHub Logo"/>
+                <a href="https://github.com/eleonoracannavacciuolo/floire-blancheflor-digital" target="_blank" rel="noopener noreferrer" title="Dépôt GitHub du projet">
+                    <img src="assets/github-mark-white.svg" alt="Dépôt GitHub du projet"/><span class="sr-only"> (nouvel onglet)</span>
                 </a>
-                <a href="https://www.unige.ch/" target="_blank" rel="noopener noreferrer" title="Your Affiliation">
-                    <img src="assets/Uni_GE_logo.svg" alt="University Logo"/>
+                <a href="https://www.unige.ch/" target="_blank" rel="noopener noreferrer" title="Université de Genève">
+                    <img src="assets/Uni_GE_logo.svg" alt="Université de Genève"/><span class="sr-only"> (nouvel onglet)</span>
                 </a>
             </div>
         </div>

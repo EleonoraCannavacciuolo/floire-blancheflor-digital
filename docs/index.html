@@ -1,33 +1,40 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Floire et Blancheflor</title>
+    <link rel="preload" href="fonts/Junicode.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="style.css" />
-    <link rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
-        crossorigin="anonymous"
-        referrerpolicy="no-referrer"/>
+    <script src="js/layout.js" defer></script>
 </head>
 <body>
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
     <div class="wrapper">
     <header>
           <h1><a href="index.html"><em>Floire et Blancheflor</em></a></h1>
           <nav>
             <ul>
-              <li><a href="xii.html">Version du XIIe siècle</a></li>
-              <li><a href="xiii.html">Version du XIIIe siècle</a></li>
+              <li><a href="xii.html">Première version</a></li>
+              <li><a href="xiii.html">Seconde version</a></li>
             </ul>
           </nav>
         </header>
-    <main>
+    <main id="contenu">
         <section id="home-wrapper">
+            <h2><em>Floire et Blancheflor</em> : archive numérique</h2>
+            <p class="subtitle">Annexes à l’édition critique des versions en ancien français de <em>Floire et Blancheflor</em></p>
+            <nav class="entry-points" aria-label="Parcourir l’édition">
+                <a href="xii.html"><strong>Première version</strong><span>XIIe siècle · manuscrits A, B et V</span></a>
+                <a href="xiii.html"><strong>Seconde version</strong><span>XIIIe siècle · manuscrit D</span></a>
+                <a href="compare_xii.html"><strong>Édition synoptique</strong><span>A, B et V côte à côte</span></a>
+            </nav>
             <p>Ce site constitue le volet numérique d’un projet plus vaste d’édition critique des deux versions en ancien français de <em>Floire et Blancheflor</em>.</p>
             <p>Le texte de la première version peut être lu à travers les trois principaux manuscrits qui nous l’ont transmis&nbsp;: les deux manuscrits de la Bibliothèque nationale de France, <em>fr</em>. 375 et <em>fr</em>. 1447, ainsi que le long fragment conservé à la Biblioteca Apostolica Vaticana, <em>pal</em>. <em>lat</em>. 1971. Un autre onglet est consacré au texte de la seconde version de l’histoire et au manuscrit unique qui nous l’a préservée.</p>
             <p>Les rédactions présentes dans les manuscrits peuvent être consultées soit comme transcriptions diplomatiques, soit comme éditions interprétatives.
             Les transcriptions diplomatiques sont idéalement très fidèles à la lettre du manuscrit&nbsp;: elles en conservent les abréviations, la segmentation graphique et la mise en page. Elles sont accompagnées d’une indication du folio, qui renvoie, à travers un lien, directement à la numérisation du folio correspondant.</p>
             <p>La modalité interprétative permet de visualiser les rédactions dans une forme modernisée et plus accessible&nbsp;: les abréviations sont développées, une distinction est faite entre <em>u</em> et <em>v</em>, entre <em>i</em> et <em>j</em>, et des signes diacritiques sont introduits. Dans une seconde phase, une ponctuation sera également ajoutée. Toutefois, ces versions présentent toujours le texte fidèle à la lettre des témoins respectifs, sans intervention éditoriale sur le contenu, même en présence d’éventuelles erreurs du copiste. Les transcriptions n’ont aucune prétention à constituer des éditions critiques, mais se veulent simplement un instrument utile, organisé et consultable, réunissant des données et des matériaux d’accompagnement destinés à enrichir l’édition critique des deux versions de <em>Floire et Blancheflor</em>.</p>
-            <p>Grâce au mode synoptique, le site offre la possibilité de comparer les transcriptions interprétatives des trois manuscrits principaux de la version du XIIe siècle.
+            <p>Grâce au mode synoptique, le site offre la possibilité de comparer les transcriptions interprétatives des trois manuscrits principaux de la première version.
             En cliquant sur un vers dans l’un des trois textes, les deux autres s’y alignent automatiquement, rendant possible une lecture parallèle des leçons issues des témoins. 
             </p>
 
@@ -39,11 +46,11 @@
         <div class="footer-content">
             <p>© 2025 Eleonora Cannavacciuolo, Université de Genève</p>
             <div class="footer-links">
-                <a href="https://github.com/eleonoracannavacciuolo/floire-blancheflor-digital" target="_blank" rel="noopener noreferrer" title="GitHub Repository">
-                    <img src="assets/github-mark-white.svg" alt="GitHub Logo"/>
+                <a href="https://github.com/eleonoracannavacciuolo/floire-blancheflor-digital" target="_blank" rel="noopener noreferrer" title="Dépôt GitHub du projet">
+                    <img src="assets/github-mark-white.svg" alt="Dépôt GitHub du projet"/><span class="sr-only"> (nouvel onglet)</span>
                 </a>
-                <a href="https://www.unige.ch/" target="_blank" rel="noopener noreferrer" title="Your Affiliation">
-                    <img src="assets/Uni_GE_logo.svg" alt="University Logo"/>
+                <a href="https://www.unige.ch/" target="_blank" rel="noopener noreferrer" title="Université de Genève">
+                    <img src="assets/Uni_GE_logo.svg" alt="Université de Genève"/><span class="sr-only"> (nouvel onglet)</span>
                 </a>
             </div>
         </div>

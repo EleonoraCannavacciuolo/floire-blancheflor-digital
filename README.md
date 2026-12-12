@@ -14,8 +14,23 @@ et des signes diacritiques sont introduits. Dans une seconde phase, une ponctuat
 intervention éditoriale sur le contenu, même en présence d’éventuelles erreurs du copiste. Les transcriptions n’ont aucune prétention à constituer des éditions critiques, mais se veulent simplement un 
 instrument utile, organisé et consultable, réunissant des données et des matériaux d’accompagnement destinés à enrichir l’édition critique des deux versions de *Floire et Blancheflor*.
             
-Grâce au mode synoptique, le site offre la possibilité de comparer les transcriptions interprétatives des trois manuscrits principaux de la version du XIIe siècle.
+Grâce au mode synoptique, le site offre la possibilité de comparer les transcriptions interprétatives des trois manuscrits principaux de la première version.
 En cliquant sur un vers dans l’un des trois textes, les deux autres s’y alignent automatiquement, rendant possible une lecture parallèle des leçons issues des témoins. 
+
+## Régénérer les pages HTML
+
+Les pages des éditions dans `docs/xii/` et `docs/xiii/` sont produites à partir des fichiers TEI de `files_xml/` par les feuilles XSLT de `transformation_scripts/`. Après toute modification d'un fichier XML ou d'une feuille XSLT, il faut les régénérer :
+
+```
+pip install "saxonche~=13.1" "fonttools[woff]~=4.0"
+python build.py
+```
+
+`python build.py --check` vérifie, sans rien modifier, que les pages publiées correspondent bien aux sources. Elle vérifie aussi que les polices du site contiennent tous les caractères employés. Cette vérification est aussi exécutée automatiquement par GitHub à chaque modification (onglet *Actions*).
+
+### Polices
+
+Le site utilise la police Junicode (Peter S. Baker, licence SIL Open Font License 1.1). Les fichiers complets sont dans `fonts/` ; `python build.py` en tire des copies allégées au format WOFF2 dans `docs/fonts/`, qui ne gardent que les alphabets latins, les signes diacritiques, les lettres médiévales et tous les caractères présents dans les fichiers TEI. Si un nouveau caractère spécial apparaît dans le TEI, il suffit de relancer `python build.py`.
 
 ## Licence
 

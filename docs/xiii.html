@@ -1,34 +1,34 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <title>Floire et Blancheflor</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Seconde version · Floire et Blancheflor</title>
+    <link rel="preload" href="fonts/Junicode.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="style.css" />
-    <link rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
-        crossorigin="anonymous"
-        referrerpolicy="no-referrer"/>    
+    <script src="js/layout.js" defer></script>    
 </head>
 <body>
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
     <div class="wrapper">
         <header>
           <h1><a href="index.html"><em>Floire et Blancheflor</em></a></h1>
           <nav>
             <ul>
-              <li><a href="xii.html">Version du XIIe siècle</a></li>
-              <li><a href="xiii.html">Version du XIIIe siècle</a></li>
+              <li><a href="xii.html">Première version</a></li>
+              <li><a href="xiii.html" aria-current="page">Seconde version</a></li>
             </ul>
           </nav>
         </header>
-    <main>
+    <main id="contenu">
         <section>
-            <h2>Manuscrit de la Version du XIIIe siècle (ou versione dite 'populaire')</h2>
+            <h2>Manuscrit de la seconde version (XIIIe siècle, dite «&nbsp;populaire&nbsp;»)</h2>
             <div class="manuscript-grid">
                 <div class="manuscript-card list-style">
                     <div class="sigle">D</div>
                     <div class="description">
-                      <a href="https://gallica.bnf.fr/ark:/12148/btv1b10510319x/" target="_blank" class="digitized-link" title="Voir le manuscrit numérisé">
-                        <i class="fa-solid fa-up-right-from-square"></i> Paris, Bibliothèque Nationale de France, français 19152
+                      <a href="https://gallica.bnf.fr/ark:/12148/btv1b52513419n/" target="_blank" rel="noopener noreferrer" class="digitized-link" title="Voir le manuscrit numérisé">
+                        <svg class="icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M9.5 2.5h4v4M13.5 2.5 7.5 8.5M12 9.5v3a1 1 0 0 1-1 1H3.5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3"/></svg> Paris, Bibliothèque Nationale de France, français 19152<span class="sr-only"> (nouvel onglet)</span>
                       </a>
                     </div>
                     <div class="card-buttons vertical">
@@ -44,11 +44,11 @@
         <div class="footer-content">
             <p>© 2025 Eleonora Cannavacciuolo, Université de Genève</p>
             <div class="footer-links">
-                <a href="https://github.com/eleonoracannavacciuolo/floire-blancheflor-digital" target="_blank" rel="noopener noreferrer" title="GitHub Repository">
-                    <img src="assets/github-mark-white.svg" alt="GitHub Logo"/>
+                <a href="https://github.com/eleonoracannavacciuolo/floire-blancheflor-digital" target="_blank" rel="noopener noreferrer" title="Dépôt GitHub du projet">
+                    <img src="assets/github-mark-white.svg" alt="Dépôt GitHub du projet"/><span class="sr-only"> (nouvel onglet)</span>
                 </a>
-                <a href="https://www.unige.ch/" target="_blank" rel="noopener noreferrer" title="Your Affiliation">
-                    <img src="assets/Uni_GE_logo.svg" alt="University Logo"/>
+                <a href="https://www.unige.ch/" target="_blank" rel="noopener noreferrer" title="Université de Genève">
+                    <img src="assets/Uni_GE_logo.svg" alt="Université de Genève"/><span class="sr-only"> (nouvel onglet)</span>
                 </a>
             </div>
         </div>

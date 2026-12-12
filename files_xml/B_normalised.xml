@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<?xml-model href="https://github.com/EleonoraCannavacciuolo/floire-blancheflor-digital/blob/main/schema/floire-blancheflor-digital.rng" type="application/xml" schematypens="http://relaxng.org/ns/structure/1.0"?>
+<?xml-model href="../schema/floire-blancheflor-digital.rng" type="application/xml" schematypens="http://relaxng.org/ns/structure/1.0"?>
 <TEI xmlns="http://www.tei-c.org/ns/1.0">
 
 <teiHeader>
   <fileDesc>
     <titleStmt>
-      <title>Édition normalisée du manuscrit BnF, fr. 1447</title>
+      <title>Édition interprétative du manuscrit BnF, fr. 1447</title>
       <respStmt>
                <resp>Direction du projet.</resp>
                <persName xml:id="EC">
