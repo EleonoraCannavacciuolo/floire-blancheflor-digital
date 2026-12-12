@@ -28,6 +28,22 @@ python build.py
 
 `python build.py --check` vérifie, sans rien modifier, que les pages publiées correspondent bien aux sources. Elle vérifie aussi que les polices du site contiennent tous les caractères employés. Cette vérification est aussi exécutée automatiquement par GitHub à chaque modification (onglet *Actions*).
 
+### L'édition interprétative vient du fichier LaTeX
+
+Pour la première version, la source de l'édition interprétative est le fichier LaTeX `files_tex/EdSinottica.tex` (une colonne `paracol` par manuscrit : `\testoV`, `\testoB`, `\testoA`). Le script `tex2tei.py` en tire le `<body>` de `files_xml/A_normalised.xml`, `B_normalised.xml` et `V_normalised.xml` (l'en-tête TEI de ces fichiers est conservé) ainsi que l'alignement du mode synoptique, `docs/alignment.json` : les vers qui se trouvent sur la même ligne dans le fichier LaTeX sont alignés, les lignes vides `\\` comptent comme des vers absents, les lignes `\\%footnote`, qui ne font que laisser de la place aux notes d'une autre colonne, ne comptent pas.
+
+Il suffit donc de modifier le fichier LaTeX et de l'envoyer sur GitHub : l'action *Rebuild from the LaTeX edition* lance `tex2tei.py` puis `build.py` et enregistre elle-même les fichiers TEI et les pages régénérés. Il ne faut donc pas modifier à la main le `<body>` de ces trois fichiers TEI, qui serait écrasé. Les notes (`\footnote`) sont gardées dans le TEI (`<note>`) mais ne sont pas affichées sur le site.
+
+En local :
+
+```
+python tex2tei.py            # LaTeX → TEI et alignement
+python tex2tei.py --report   # signale aussi les endroits où une colonne semble décalée d'une ou deux lignes
+python build.py              # TEI → HTML
+```
+
+Si le fichier LaTeX contient une commande que le script ne connaît pas, il s'arrête en indiquant le numéro de ligne, et rien n'est modifié.
+
 ### Polices
 
 Le site utilise la police Junicode (Peter S. Baker, licence SIL Open Font License 1.1). Les fichiers complets sont dans `fonts/` ; `python build.py` en tire des copies allégées au format WOFF2 dans `docs/fonts/`, qui ne gardent que les alphabets latins, les signes diacritiques, les lettres médiévales et tous les caractères présents dans les fichiers TEI. Si un nouveau caractère spécial apparaît dans le TEI, il suffit de relancer `python build.py`.

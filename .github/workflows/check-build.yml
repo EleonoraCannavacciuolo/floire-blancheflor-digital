@@ -1,6 +1,8 @@
 # Fails if the HTML pages in docs/ are not what the TEI files and XSLT
 # stylesheets produce, i.e. if someone edited the XML or the XSLT and forgot
-# to run `python build.py` before committing.
+# to run `python build.py` before committing. On pull requests it also checks
+# that the TEI files are what the LaTeX edition gives (on pushes the
+# tex-to-site workflow regenerates them itself).
 name: Check generated HTML
 
 on:
@@ -28,3 +30,5 @@ jobs:
           python-version: "3.12"
       - run: pip install "saxonche~=13.1" "fonttools[woff]~=4.0"
       - run: python build.py --check
+      - if: github.event_name == 'pull_request'
+        run: python tex2tei.py --check
