@@ -220,8 +220,8 @@
 
   <!-- ============ Scribal corrections ============ -->
   <!--
-    The marks that are not in the manuscript (brackets ⸌ ⸍, dots below) are
-    drawn by the CSS, so the text of the page stays the text of the TEI.
+    Shown as plain text with a tooltip; the classes (del-expunct,
+    add-above, other-hand…) leave room for a style in style.css.
   -->
 
   <xsl:function name="f:hand" as="xs:string">

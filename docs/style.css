@@ -385,43 +385,11 @@ main a:hover {
 }
 
 /*==========================================
-  Scribal corrections (diplomatic pages)
-  Every mark here is drawn by CSS: the text itself is the TEI text.
+  Scribal corrections and transpositions (diplomatic pages)
 ==========================================*/
-/* expunctuated: dots under the letters */
-.del-expunct {
-  text-decoration-line: underline;
-  text-decoration-style: dotted;
-  text-decoration-thickness: 0.15em;
-  text-underline-offset: 0.25em;
-  text-decoration-skip-ink: none;
-}
-
-/* erased */
-.del-erasure {
-  color: #888;
-}
-
-/* deleted, no further detail in the TEI (inside <subst>) */
-.del:not(.del-expunct):not(.del-erasure) {
-  text-decoration: line-through;
-}
-
-/* written above the line */
-.add-above {
-  font-size: 0.72em;
-  vertical-align: 0.65em;
-  line-height: 0;
-}
-
-/* written in the margin */
-.add-margin::before { content: "⸌"; color: #888; }
-.add-margin::after  { content: "⸍"; color: #888; }
-
-/* written by another hand */
-.other-hand {
-  color: #6a4c93;
-}
+/* Corrections (.del, .add, .subst, .other-hand…) are shown as plain text:
+   only their tooltip tells what they are. The classes are there if they
+   ever need a style. */
 
 /* transposition sign ″, small and raised as in the manuscript */
 .metamark {
