@@ -45,12 +45,19 @@
   </xsl:template>
 
   <xsl:template name="site-header">
+    <!-- first stop for keyboard users: jump over the bars and the folio list -->
+    <a class="skip-link" href="#edition-text">Aller au texte</a>
     <header>
       <h1><a href="{$root}index.html"><em><xsl:value-of select="$site-title"/></em></a></h1>
       <nav>
         <ul>
-          <li><a href="{$root}xii.html">Version du XIIe siècle</a></li>
-          <li><a href="{$root}xiii.html">Version du XIIIe siècle</a></li>
+          <!-- the version this edition belongs to (D is the only XIIIe-century one) -->
+          <li><a href="{$root}xii.html">
+            <xsl:if test="$manuscriptCode != 'D'"><xsl:attribute name="aria-current">true</xsl:attribute></xsl:if>
+            <xsl:text>Version du XIIe siècle</xsl:text></a></li>
+          <li><a href="{$root}xiii.html">
+            <xsl:if test="$manuscriptCode = 'D'"><xsl:attribute name="aria-current">true</xsl:attribute></xsl:if>
+            <xsl:text>Version du XIIIe siècle</xsl:text></a></li>
         </ul>
       </nav>
     </header>
@@ -66,11 +73,11 @@
     <xsl:param name="other-view" as="xs:string"/>
     <xsl:param name="other-label" as="xs:string"/>
     <div id="edition-title">
-      <span><xsl:value-of select="$edition-title"/></span>
+      <h2><xsl:value-of select="$edition-title"/></h2>
       <ul>
         <li><a href="{$manuscriptCode}_{$other-view}.html" class="button-link"><xsl:value-of select="$other-label"/></a></li>
-        <li><a href="{$facsimileBase}" target="_blank" rel="noopener noreferrer" class="button-link">Manuscrit numérisé</a></li>
-        <li><a href="{$repository}/blob/main/files_xml/{$manuscriptCode}_{$this-view}.xml" target="_blank" rel="noopener noreferrer" class="button-link">XML-TEI</a></li>
+        <li><a href="{$facsimileBase}" target="_blank" rel="noopener noreferrer" class="button-link">Manuscrit numérisé<span class="sr-only"> (nouvel onglet)</span></a></li>
+        <li><a href="{$repository}/blob/main/files_xml/{$manuscriptCode}_{$this-view}.xml" target="_blank" rel="noopener noreferrer" class="button-link">XML-TEI<span class="sr-only"> (nouvel onglet)</span></a></li>
         <xsl:if test="//tei:body//tei:g[@ref]">
           <!-- switched by js/edition.js -->
           <li><button type="button" id="toggle-abbreviations" class="button-link" aria-pressed="false"
@@ -86,10 +93,10 @@
         <p>© 2025 Eleonora Cannavacciuolo, Université de Genève</p>
         <div class="footer-links">
           <a href="{$repository}" target="_blank" rel="noopener noreferrer" title="Dépôt GitHub du projet">
-            <img src="{$root}assets/github-mark-white.svg" alt="Dépôt GitHub du projet"/>
+            <img src="{$root}assets/github-mark-white.svg" alt="Dépôt GitHub du projet"/><span class="sr-only"> (nouvel onglet)</span>
           </a>
           <a href="https://www.unige.ch/" target="_blank" rel="noopener noreferrer" title="Université de Genève">
-            <img src="{$root}assets/Uni_GE_logo.svg" alt="Université de Genève"/>
+            <img src="{$root}assets/Uni_GE_logo.svg" alt="Université de Genève"/><span class="sr-only"> (nouvel onglet)</span>
           </a>
         </div>
       </div>

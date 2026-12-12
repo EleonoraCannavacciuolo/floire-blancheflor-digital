@@ -85,6 +85,7 @@
                 <xsl:value-of select="$pb/@n"/>
                 <xsl:text> </xsl:text>
                 <xsl:value-of select="substring('abcdefghijklmnopqrstuvwxyz', $index, 1)"/>
+                <span class="sr-only"> (numérisation, nouvel onglet)</span>
               </a>
             </div>
             <xsl:apply-templates select="$content"/>

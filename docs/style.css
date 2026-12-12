@@ -80,6 +80,63 @@ body {
 }
 
 /*==========================================
+  Accessibility
+==========================================*/
+/* read by screen readers, not shown */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* "Aller au texte": hidden until reached with the Tab key */
+.skip-link {
+  position: absolute;
+  left: 0.5em;
+  top: -10em;
+  z-index: 2000;
+  padding: 0.4em 0.8em;
+  background: var(--color-background);
+  color: var(--color-primary);
+  font-weight: bold;
+  border: 2px solid var(--color-primary);
+  border-radius: 4px;
+}
+
+.skip-link:focus {
+  top: 0.5em;
+}
+
+/* keyboard focus: a dark ring on light backgrounds, a light one on dark */
+:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+header :focus-visible,
+footer :focus-visible,
+#page-index :focus-visible,
+.synoptic h2 :focus-visible {
+  outline-color: var(--color-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/*==========================================
   Header and Navigation
 ==========================================*/
 header {
@@ -129,6 +186,13 @@ nav ul li a:hover {
   text-decoration: underline;
 }
 
+/* the page (or the version of the edition) being read */
+nav a[aria-current] {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+}
+
 /*==========================================
   Sticky Edition Title
 ==========================================*/
@@ -162,9 +226,11 @@ nav ul li a:hover {
   margin: 0; /* reset all margin */
 }
 
-#edition-title > span {
+#edition-title > h2 {
+  margin: 0;
   font-weight: bold;
   font-size: 1.1em;
+  line-height: inherit;
   flex-shrink: 0;
 }
 
@@ -444,7 +510,7 @@ main a:hover {
   font-size: 0.75em;
   vertical-align: 0.6em;
   line-height: 0;
-  color: #888;
+  color: #666;
 }
 
 /* sign written in the left margin, next to a transposed line */
@@ -637,7 +703,11 @@ footer .footer-links a:hover img {
 }
 
 .synoptic .gap .line-text {
-  color: #888;
+  color: #666;
+}
+
+.synoptic .line:focus-visible {
+  outline-offset: 0;
 }
 
 /* a long run of verses this witness does not have, shown as one line */
@@ -794,7 +864,7 @@ footer .footer-links a:hover img {
     row-gap: 0.3em;
   }
 
-  #edition-title > span {
+  #edition-title > h2 {
     flex: 1 1 100%;
     font-size: 0.95em;
     white-space: nowrap;

@@ -118,9 +118,18 @@ async function buildSynopticEdition() {
     document.getElementById(`col${w}`).append(frag);
   });
 
-  document.querySelector(".synoptic").addEventListener("click", (e) => {
-    const clicked = e.target.closest(".line[data-align]");
-    if (!clicked) return;
+  // Keyboard: each column is one Tab stop; the arrow keys move from verse
+  // to verse inside it, Enter (or Space) aligns the other columns.
+  WITNESSES.forEach((w) => {
+    const first = document.querySelector(`#col${w} .line`);
+    document.querySelectorAll(`#col${w} .line`).forEach((l) => (l.tabIndex = -1));
+    if (first) first.tabIndex = 0;
+  });
+
+  const smooth = () =>
+    matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+
+  function align(clicked) {
     const alignId = clicked.dataset.align;
     const ownColumn = clicked.closest(".column");
     // where the clicked verse is, measured from the top of its column
@@ -139,11 +148,58 @@ async function buildSynopticEdition() {
         const t = target.getBoundingClientRect().top;
         const c = col.getBoundingClientRect().top;
         // scroll only this column (scrollIntoView would also scroll the page)
-        col.scrollTo({ top: Math.max(0, col.scrollTop + (t - c) - offset), behavior: "smooth" });
+        col.scrollTo({ top: Math.max(0, col.scrollTop + (t - c) - offset), behavior: smooth() });
       }
       target.classList.add("highlight");
       setTimeout(() => target.classList.remove("highlight"), 1000);
     });
+  }
+
+  // the verse that Tab comes back to in its column
+  function makeCurrent(line) {
+    const old = line.closest(".column").querySelector('.line[tabindex="0"]');
+    if (old && old !== line) old.tabIndex = -1;
+    line.tabIndex = 0;
+  }
+
+  // keep a focused verse visible inside its column, below the sticky label
+  function reveal(line) {
+    const col = line.closest(".column");
+    const label = col.querySelector("h2");
+    const top = col.getBoundingClientRect().top + (label ? label.offsetHeight : 0);
+    const bottom = col.getBoundingClientRect().top + col.clientHeight;
+    const r = line.getBoundingClientRect();
+    if (r.top < top) col.scrollTop -= top - r.top;
+    else if (r.bottom > bottom) col.scrollTop += r.bottom - bottom;
+  }
+
+  const synoptic = document.querySelector(".synoptic");
+
+  synoptic.addEventListener("click", (e) => {
+    const clicked = e.target.closest(".line[data-align]");
+    if (!clicked) return;
+    makeCurrent(clicked);
+    align(clicked);
+  });
+
+  synoptic.addEventListener("keydown", (e) => {
+    const line = e.target.closest(".line[data-align]");
+    if (!line) return;
+    let next = null;
+    if (e.key === "ArrowDown") next = line.nextElementSibling;
+    else if (e.key === "ArrowUp") next = line.previousElementSibling;
+    else if (e.key === "Home") next = line.parentElement.querySelector(".line");
+    else if (e.key === "End") next = [...line.parentElement.querySelectorAll(".line")].pop();
+    else if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      align(line);
+      return;
+    } else return;
+    e.preventDefault();
+    if (!next || !next.matches(".line")) return;
+    makeCurrent(next);
+    next.focus({ preventScroll: true });
+    reveal(next);
   });
 }
 

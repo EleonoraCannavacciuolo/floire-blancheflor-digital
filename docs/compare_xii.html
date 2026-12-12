@@ -8,19 +8,21 @@
     <script src="js/layout.js" defer></script>
 </head>
 <body>
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
 <div class="wrapper">
     <header>
           <h1><a href="index.html"><em>Floire et Blancheflor</em></a> : Édition synoptique</h1>
           <nav>
             <ul>
-              <li><a href="xii.html">Version du XIIe siècle</a></li>
+              <li><a href="xii.html" aria-current="true">Version du XIIe siècle</a></li>
               <li><a href="xiii.html">Version du XIIIe siècle</a></li>
             </ul>
           </nav>
         </header>
 
-    <main>
-        <div class="synoptic">
+    <main id="contenu">
+        <p class="sr-only" id="synoptic-help">Dans chaque colonne, les flèches haut et bas parcourent les vers ; Entrée aligne les deux autres témoins sur le vers choisi.</p>
+        <div class="synoptic" aria-describedby="synoptic-help">
             <div class="column" id="colA" lang="fro">
                 <h2 lang="fr">A <small>Paris, BnF, fr. 375</small></h2>
             </div>
@@ -38,10 +40,10 @@
             <p>© 2025 Eleonora Cannavacciuolo, Université de Genève</p>
             <div class="footer-links">
                 <a href="https://github.com/eleonoracannavacciuolo/floire-blancheflor-digital" target="_blank" rel="noopener noreferrer" title="Dépôt GitHub du projet">
-                    <img src="assets/github-mark-white.svg" alt="Dépôt GitHub du projet"/>
+                    <img src="assets/github-mark-white.svg" alt="Dépôt GitHub du projet"/><span class="sr-only"> (nouvel onglet)</span>
                 </a>
                 <a href="https://www.unige.ch/" target="_blank" rel="noopener noreferrer" title="Université de Genève">
-                    <img src="assets/Uni_GE_logo.svg" alt="Université de Genève"/>
+                    <img src="assets/Uni_GE_logo.svg" alt="Université de Genève"/><span class="sr-only"> (nouvel onglet)</span>
                 </a>
             </div>
         </div>
