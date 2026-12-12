@@ -917,6 +917,7 @@ footer .footer-links a:hover img {
   text-decoration: none;
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.06);
   hyphens: none;
+  text-align: left;
 }
 
 #home-wrapper .entry-points a:hover {

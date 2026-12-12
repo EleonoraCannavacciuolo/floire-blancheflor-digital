@@ -49,13 +49,13 @@
       <h1><a href="{$root}index.html"><em><xsl:value-of select="$site-title"/></em></a></h1>
       <nav>
         <ul>
-          <!-- the version this edition belongs to (D is the only XIIIe-century one) -->
+          <!-- the version this edition belongs to (D is the only manuscript of the second, XIIIth-century, version) -->
           <li><a href="{$root}xii.html">
             <xsl:if test="$manuscriptCode != 'D'"><xsl:attribute name="aria-current">true</xsl:attribute></xsl:if>
-            <xsl:text>Version du XIIe siècle</xsl:text></a></li>
+            <xsl:text>Première version</xsl:text></a></li>
           <li><a href="{$root}xiii.html">
             <xsl:if test="$manuscriptCode = 'D'"><xsl:attribute name="aria-current">true</xsl:attribute></xsl:if>
-            <xsl:text>Version du XIIIe siècle</xsl:text></a></li>
+            <xsl:text>Seconde version</xsl:text></a></li>
         </ul>
       </nav>
     </header>
