@@ -9,6 +9,7 @@ on:
       - "files_xml/**"
       - "transformation_scripts/**"
       - "docs/**"
+      - "fonts/**"
       - "build.py"
       - ".github/workflows/check-build.yml"
   pull_request:
@@ -25,5 +26,5 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install "saxonche~=13.1"
+      - run: pip install "saxonche~=13.1" "fonttools[woff]~=4.0"
       - run: python build.py --check

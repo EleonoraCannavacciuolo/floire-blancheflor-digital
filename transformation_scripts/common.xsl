@@ -36,11 +36,9 @@
       <meta charset="UTF-8"/>
       <meta name="viewport" content="width=device-width, initial-scale=1"/>
       <title><xsl:value-of select="$edition-title"/> · <xsl:value-of select="$site-title"/></title>
+      <link rel="preload" href="{$root}fonts/Junicode.woff2" as="font" type="font/woff2" crossorigin="anonymous"/>
       <link rel="stylesheet" href="{$root}style.css"/>
       <script src="{$root}js/layout.js" defer=""></script>
-      <link rel="stylesheet"
-            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
-            crossorigin="anonymous" referrerpolicy="no-referrer"/>
     </head>
   </xsl:template>
 
@@ -105,7 +103,7 @@
 
   <xsl:template name="scroll-to-top">
     <button id="scrollToTop" type="button" title="Retour en haut de la page" aria-label="Retour en haut de la page">
-      <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+      <svg class="icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 13.5v-11M3.5 7 8 2.5 12.5 7"/></svg>
     </button>
     <script src="{$root}js/scrollToTop.js"></script>
   </xsl:template>
