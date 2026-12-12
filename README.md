@@ -17,6 +17,17 @@ instrument utile, organisé et consultable, réunissant des données et des mat�
 Grâce au mode synoptique, le site offre la possibilité de comparer les transcriptions interprétatives des trois manuscrits principaux de la version du XIIe siècle.
 En cliquant sur un vers dans l’un des trois textes, les deux autres s’y alignent automatiquement, rendant possible une lecture parallèle des leçons issues des témoins. 
 
+## Régénérer les pages HTML
+
+Les pages des éditions dans `docs/xii/` et `docs/xiii/` sont produites à partir des fichiers TEI de `files_xml/` par les feuilles XSLT de `transformation_scripts/`. Après toute modification d'un fichier XML ou d'une feuille XSLT, il faut les régénérer :
+
+```
+pip install "saxonche~=13.1"
+python build.py
+```
+
+`python build.py --check` vérifie, sans rien modifier, que les pages publiées correspondent bien aux sources. Cette vérification est aussi exécutée automatiquement par GitHub à chaque modification (onglet *Actions*).
+
 ## Licence
 
 [![CC BY 4.0][cc-by-image]][cc-by]

@@ -1,0 +1,29 @@
+# Fails if the HTML pages in docs/ are not what the TEI files and XSLT
+# stylesheets produce, i.e. if someone edited the XML or the XSLT and forgot
+# to run `python build.py` before committing.
+name: Check generated HTML
+
+on:
+  push:
+    paths:
+      - "files_xml/**"
+      - "transformation_scripts/**"
+      - "docs/**"
+      - "build.py"
+      - ".github/workflows/check-build.yml"
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install "saxonche~=13.1"
+      - run: python build.py --check
