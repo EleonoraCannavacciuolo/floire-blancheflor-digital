@@ -9,7 +9,21 @@
 // Clicking a verse leaves it where it is and scrolls the other columns so
 // that the matching verses come level with it.
 
-const MIN_RUN = 10;
+// Folding long gaps can be switched off here (FOLD_GAPS = false: every
+// empty row shows "[---]", as before), or tried from the address bar:
+//   compare_xii.html?plier=0    no folding
+//   compare_xii.html?plier=1    fold runs of MIN_RUN rows or more
+//   compare_xii.html?plier=25   fold runs of 25 rows or more
+const FOLD_GAPS = true;
+const MIN_RUN_DEFAULT = 10;
+
+const plier = new URLSearchParams(location.search).get("plier");
+const MIN_RUN =
+  plier === null
+    ? FOLD_GAPS ? MIN_RUN_DEFAULT : Infinity
+    : plier === "0" ? Infinity
+    : parseInt(plier, 10) > 1 ? parseInt(plier, 10)
+    : MIN_RUN_DEFAULT;
 const WITNESSES = ["A", "B", "V"];
 
 // "l0137" -> 137
