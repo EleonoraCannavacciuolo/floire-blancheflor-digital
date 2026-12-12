@@ -113,6 +113,11 @@ body {
   max-width: 100%;
 }
 
+/* ordinals such as XIIe siècle: keep the line height even */
+sup {
+  line-height: 0;
+}
+
 /*==========================================
   Accessibility
 ==========================================*/

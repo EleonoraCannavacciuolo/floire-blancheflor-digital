@@ -35,7 +35,7 @@
         <settlement>Città del Vaticano</settlement>
         <institution>Biblioteca Apostolica Vaticana</institution>
         <idno type="shelfmark">palatino latino 1971</idno>
-        <idno type="gallica">https://digi.vatlib.it/view/MSS_Pal.lat.1971</idno>
+        <idno type="gallica">https://digi.vatlib.it/view/MSS_Pal.lat.1971/</idno>
         <idno type="manuscriptCode">V</idno>    
       </msDesc>
     </sourceDesc>
