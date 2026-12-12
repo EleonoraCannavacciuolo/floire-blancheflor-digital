@@ -1,61 +1,133 @@
+// Synoptic view of A, B and V (compare_xii.html).
+//
+// alignment.json lists one row per verse position: the line id of each
+// witness at that position, or null when the witness has no verse there.
+// A short run of empty rows shows one "[---]" per row, so the verses around
+// it stay side by side; a run of at least MIN_RUN rows (V's lacunae, the
+// passages only one version has) is shown as a single line instead.
+//
+// Clicking a verse leaves it where it is and scrolls the other columns so
+// that the matching verses come level with it.
+
+const MIN_RUN = 10;
+const WITNESSES = ["A", "B", "V"];
+
+// "l0137" -> 137
+const verseNumber = (id) => parseInt(id.replace(/\D/g, ""), 10);
+
+function range(rows, witness) {
+  const nums = rows.map((r) => r[witness]).filter(Boolean).map(verseNumber);
+  if (!nums.length) return null;
+  const lo = Math.min(...nums), hi = Math.max(...nums);
+  return lo === hi ? `${witness} ${lo}` : `${witness} ${lo}–${hi}`;
+}
+
+function gapLine(alignId) {
+  const p = document.createElement("p");
+  p.className = "line gap";
+  p.dataset.align = alignId;
+  p.innerHTML = '<span class="ln"></span><span class="line-text">[---]</span>';
+  return p;
+}
+
+function gapRunLine(rows, witness) {
+  const others = WITNESSES.filter((w) => w !== witness)
+    .map((w) => range(rows, w))
+    .filter(Boolean);
+  const p = document.createElement("p");
+  p.className = "line gap gap-run";
+  p.dataset.align = rows[0].align;
+  p.dataset.alignLast = rows[rows.length - 1].align;
+  p.innerHTML = '<span class="ln"></span><span class="line-text"></span>';
+  const text = p.lastElementChild;
+  text.textContent = "[vers absents]";
+  if (others.length) {
+    const where = document.createElement("small");
+    where.textContent = others.join(" · ");
+    text.append(" ", where);
+    p.title = `Vers sans correspondant dans ${witness} : ${others.join(", ")}`;
+  }
+  return p;
+}
 
 async function buildSynopticEdition() {
-  const alignment = await fetch("alignment.json").then(r => r.json());
+  const alignment = await fetch("alignment.json").then((r) => r.json());
+  const docs = await Promise.all(
+    WITNESSES.map((w) =>
+      fetch(`xii/${w}_text-only.html`)
+        .then((r) => r.text())
+        .then((t) => new DOMParser().parseFromString(t, "text/html"))
+    )
+  );
 
-  const [aDoc, bDoc, vDoc] = await Promise.all([
-    fetch("xii/A_text-only.html").then(r => r.text()).then(t => new DOMParser().parseFromString(t, "text/html")),
-    fetch("xii/B_text-only.html").then(r => r.text()).then(t => new DOMParser().parseFromString(t, "text/html")),
-    fetch("xii/V_text-only.html").then(r => r.text()).then(t => new DOMParser().parseFromString(t, "text/html")),
-  ]);
+  // per witness: align id -> the line shown for it (a run line stands for
+  // every row of its run)
+  const lineFor = {};
 
-  const colA = document.getElementById("colA");
-  const colB = document.getElementById("colB");
-  const colV = document.getElementById("colV");
+  WITNESSES.forEach((w, i) => {
+    const doc = docs[i];
+    const frag = document.createDocumentFragment();
+    const map = (lineFor[w] = new Map());
+    let run = [];
 
-  const fragA = document.createDocumentFragment();
-  const fragB = document.createDocumentFragment();
-  const fragV = document.createDocumentFragment();
-
-  for (const row of alignment) {
-    const alignId = row.align;
-    const lineA = row.A ? aDoc.getElementById(row.A) : null;
-    const lineB = row.B ? bDoc.getElementById(row.B) : null;
-    const lineV = row.V ? vDoc.getElementById(row.V) : null;
-
-    const makeLine = (line, id) => {
-      const wrapper = document.createElement('div');
-      if (!line) {
-        wrapper.innerHTML = `<p class="line gap" data-align="${id}"><span class="ln"></span>
-        <span class="line-text">[---]</span></p>`;
+    const flush = () => {
+      if (!run.length) return;
+      if (run.length >= MIN_RUN) {
+        const p = gapRunLine(run, w);
+        run.forEach((r) => map.set(r.align, p));
+        frag.append(p);
       } else {
-        line.setAttribute("data-align", id);
-        wrapper.appendChild(line.cloneNode(true));
+        run.forEach((r) => {
+          const p = gapLine(r.align);
+          map.set(r.align, p);
+          frag.append(p);
+        });
       }
-      return wrapper.firstElementChild;
+      run = [];
     };
 
-    fragA.appendChild(makeLine(lineA, alignId));
-    fragB.appendChild(makeLine(lineB, alignId));
-    fragV.appendChild(makeLine(lineV, alignId));
-  }
+    for (const row of alignment) {
+      const source = row[w] ? doc.getElementById(row[w]) : null;
+      if (!source) {
+        run.push(row);
+        continue;
+      }
+      flush();
+      const line = document.importNode(source, true);
+      line.id = `${w}-${source.id}`; // the same verse ids exist in every witness
+      line.dataset.align = row.align;
+      map.set(row.align, line);
+      frag.append(line);
+    }
+    flush();
+    document.getElementById(`col${w}`).append(frag);
+  });
 
-  colA.appendChild(fragA);
-  colB.appendChild(fragB);
-  colV.appendChild(fragV);
+  document.querySelector(".synoptic").addEventListener("click", (e) => {
+    const clicked = e.target.closest(".line[data-align]");
+    if (!clicked) return;
+    const alignId = clicked.dataset.align;
+    const ownColumn = clicked.closest(".column");
+    // where the clicked verse is, measured from the top of its column
+    let offset =
+      clicked.getBoundingClientRect().top - ownColumn.getBoundingClientRect().top;
+    // a verse outside its column's visible part (clicked from a script or
+    // a link): centre it in every column, its own included
+    const visible = offset >= 0 && offset + clicked.offsetHeight <= ownColumn.clientHeight;
+    if (!visible) offset = (ownColumn.clientHeight - clicked.offsetHeight) / 2;
 
-  document.querySelectorAll('.line').forEach(el => {
-    el.addEventListener('click', () => {
-      const alignId = el.getAttribute('data-align');
-      document.querySelectorAll(`.line[data-align="${alignId}"]`).forEach(target => {
-        // Scroll only the target's own column (scrollIntoView would also scroll the page).
-        const col = target.closest('.column');
-        const t = target.getBoundingClientRect();
-        const c = col.getBoundingClientRect();
-        const top = col.scrollTop + (t.top - c.top) - (col.clientHeight - t.height) / 2;
-        col.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
-        target.classList.add('highlight');
-        setTimeout(() => target.classList.remove('highlight'), 1000);
-      });
+    WITNESSES.forEach((w) => {
+      const target = lineFor[w].get(alignId);
+      if (!target) return;
+      const col = target.closest(".column");
+      if (col !== ownColumn || !visible) {
+        const t = target.getBoundingClientRect().top;
+        const c = col.getBoundingClientRect().top;
+        // scroll only this column (scrollIntoView would also scroll the page)
+        col.scrollTo({ top: Math.max(0, col.scrollTop + (t - c) - offset), behavior: "smooth" });
+      }
+      target.classList.add("highlight");
+      setTimeout(() => target.classList.remove("highlight"), 1000);
     });
   });
 }
