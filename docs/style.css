@@ -328,24 +328,145 @@ main a:hover {
   min-height: 1em;
 }
 
+.line-text {
+  position: relative;
+}
+
+/* Diplomatic pages show no verse numbers: the wider empty column holds the
+   lettrines and the transposition signs written in the margin. */
+.folio .line {
+  grid-template-columns: 4.5em 1fr;
+}
+
+/* verse briefly highlighted in the synoptic view (js/synoptic.js) */
 .highlight {
   background-color: var(--color-accent);
 }
 
+.hi {
+  font-style: italic;
+}
+
+/* Lettrine: hangs in the empty number column, as tall as the --lines it
+   spans in the manuscript (set by the XSLT), but at most 3 lines so that it
+   fits in the margin. The lines of text keep their normal spacing. */
 .lettrine {
-  float: left;
-  font-size: 2.5em;
-  line-height: 1;
-  padding-right: 0.1em;
-  padding-left: 0.05em;
+  --size: calc((min(var(--lines, 2), 3) * 1.6em - 0.45em) / 0.68);
+  position: absolute;
+  right: calc(100% + 0.15em);
+  top: 0.12em;
+  font-size: var(--size);
+  line-height: 0.68;
   font-weight: bold;
-  vertical-align: top;
+  color: var(--color-primary);
+}
+
+.lettrine-1 {
+  font-size: 1.4em;
+  top: 0;
+  line-height: 1;
+}
+
+/* A line that holds only the lettrine (A, v. 1) takes no space */
+.line.lettrine-only {
+  height: 0;
+  min-height: 0;
+  overflow: visible;
+}
+
+.line.lettrine-only .ln {
+  min-height: 0;
 }
 
 .rubric {
   color: darkred;
   font-style: normal;
   font-weight: 500;
+}
+
+/*==========================================
+  Scribal corrections (diplomatic pages)
+  Every mark here is drawn by CSS: the text itself is the TEI text.
+==========================================*/
+/* expunctuated: dots under the letters */
+.del-expunct {
+  text-decoration-line: underline;
+  text-decoration-style: dotted;
+  text-decoration-thickness: 0.15em;
+  text-underline-offset: 0.25em;
+  text-decoration-skip-ink: none;
+}
+
+/* erased */
+.del-erasure {
+  color: #888;
+}
+
+/* deleted, no further detail in the TEI (inside <subst>) */
+.del:not(.del-expunct):not(.del-erasure) {
+  text-decoration: line-through;
+}
+
+/* written above the line */
+.add-above {
+  font-size: 0.72em;
+  vertical-align: 0.65em;
+  line-height: 0;
+}
+
+/* written in the margin */
+.add-margin::before { content: "⸌"; color: #888; }
+.add-margin::after  { content: "⸍"; color: #888; }
+
+/* written by another hand */
+.other-hand {
+  color: #6a4c93;
+}
+
+/* transposition sign ″, small and raised as in the manuscript */
+.metamark {
+  font-size: 0.75em;
+  vertical-align: 0.6em;
+  line-height: 0;
+  color: #888;
+}
+
+/* sign written in the left margin, next to a transposed line */
+.metamark-margin {
+  position: absolute;
+  right: calc(100% + 0.3em);
+  top: 0;
+  font-size: 1em;
+  line-height: inherit;
+  vertical-align: baseline;
+}
+
+[data-corresp] {
+  cursor: help;
+}
+
+.transposed-active {
+  background-color: #f3e6b5;
+  border-radius: 2px;
+}
+
+/* "Abréviations" button in the title bar (js/edition.js) */
+button.button-link {
+  border: none;
+  font-family: inherit;
+  line-height: inherit;
+  cursor: pointer;
+}
+
+button.button-link[aria-pressed="true"] {
+  background-color: var(--color-accent);
+  color: var(--color-primary);
+}
+
+.show-abbreviations .abbreviation {
+  background-color: #f3e6b5;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px #e2cf8a;
 }
 
 .column-break {

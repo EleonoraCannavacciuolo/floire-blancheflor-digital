@@ -22,14 +22,20 @@
             <xsl:with-param name="other-label" select="'Édition diplomatique'"/>
           </xsl:call-template>
           <div class="with-sidebar">
-            <!-- reserved for a future table of contents (episodes of the story) -->
-            <aside id="page-index">
-              <ul>
-                <xsl:for-each select="//tei:body/tei:pb">
-                  <li><a href="#page-{@n}"><xsl:value-of select="@n"/></a></li>
-                </xsl:for-each>
-              </ul>
-            </aside>
+            <!--
+              Reserved for a future table of contents (episodes of the story):
+              the sidebar is only written when it has entries, so for now the
+              text takes the whole width.
+            -->
+            <xsl:if test="//tei:body/tei:pb">
+              <aside id="page-index">
+                <ul>
+                  <xsl:for-each select="//tei:body/tei:pb">
+                    <li><a href="#page-{@n}"><xsl:value-of select="@n"/></a></li>
+                  </xsl:for-each>
+                </ul>
+              </aside>
+            </xsl:if>
             <main id="edition-text">
               <xsl:apply-templates select="//tei:body"/>
             </main>

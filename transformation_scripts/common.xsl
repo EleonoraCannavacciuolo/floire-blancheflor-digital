@@ -13,7 +13,8 @@
     xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
     xmlns:tei="http://www.tei-c.org/ns/1.0"
     xmlns:xs="http://www.w3.org/2001/XMLSchema"
-    exclude-result-prefixes="tei xs">
+    xmlns:f="urn:floire-blancheflor:functions"
+    exclude-result-prefixes="tei xs f">
 
   <xsl:output method="html" html-version="5" encoding="UTF-8" indent="yes"
               include-content-type="no"/>
@@ -68,6 +69,11 @@
         <li><a href="{$manuscriptCode}_{$other-view}.html" class="button-link"><xsl:value-of select="$other-label"/></a></li>
         <li><a href="{$facsimileBase}" target="_blank" rel="noopener noreferrer" class="button-link">Manuscrit numérisé</a></li>
         <li><a href="{$repository}/blob/main/files_xml/{$manuscriptCode}_{$this-view}.xml" target="_blank" rel="noopener noreferrer" class="button-link">XML-TEI</a></li>
+        <xsl:if test="//tei:body//tei:g[@ref]">
+          <!-- switched by js/edition.js -->
+          <li><button type="button" id="toggle-abbreviations" class="button-link" aria-pressed="false"
+                      title="Mettre en évidence les abréviations">Abréviations</button></li>
+        </xsl:if>
       </ul>
     </div>
   </xsl:template>
@@ -101,16 +107,38 @@
     One <p class="line"> per <l>. The id (l0001, l0002…) is the line's
     position in the file and is what alignment.json refers to.
     show-number: print the number every 5 lines (interpretative views only).
+    On the diplomatic pages the number column stays empty: lettrines hang there.
   -->
   <xsl:template name="verse-line">
     <xsl:param name="show-number" select="false()"/>
     <xsl:variable name="n" as="xs:integer">
       <xsl:number count="tei:l" level="any"/>
     </xsl:variable>
-    <p class="line" id="l{format-number($n, '0000')}">
+    <!-- a line holding nothing but a lettrine (A, v. 1) takes no height -->
+    <xsl:variable name="lettrine-only"
+                  select="exists(tei:hi[@rend='lettrine']) and
+                          empty((node() except tei:hi[@rend='lettrine'])[self::* or normalize-space(.)])"/>
+    <p class="line{if ($lettrine-only) then ' lettrine-only' else ''}" id="l{format-number($n, '0000')}">
+      <xsl:call-template name="transposition-attributes"/>
       <span class="ln"><xsl:if test="$show-number and $n mod 5 = 0"><xsl:value-of select="$n"/></xsl:if></span>
-      <span class="line-text"><xsl:apply-templates/></span>
+      <span class="line-text">
+        <xsl:apply-templates/>
+        <!-- a transposition sign written in the margin after the line (V) -->
+        <xsl:apply-templates select="following-sibling::*[1][self::tei:metamark]" mode="after-line"/>
+      </span>
     </p>
+  </xsl:template>
+
+  <!--
+    Transposed words or lines (<seg>/<l> with xml:id and corresp pointing at
+    each other): js/edition.js highlights the partner on hover.
+  -->
+  <xsl:template name="transposition-attributes">
+    <xsl:if test="@xml:id and @corresp">
+      <xsl:attribute name="data-seg" select="@xml:id"/>
+      <xsl:attribute name="data-corresp" select="substring-after(@corresp, '#')"/>
+      <xsl:attribute name="title" select="'élément transposé'"/>
+    </xsl:if>
   </xsl:template>
 
   <!-- ============ Inline TEI elements ============ -->
@@ -119,21 +147,61 @@
     <br/>
   </xsl:template>
 
-  <!-- abbreviation glyphs -->
+  <!--
+    Abbreviation glyphs: the tooltip gives the abbreviated letters, taken from
+    @ref ("#abbr-qui" → "qui"; digits that only tell variants apart are dropped).
+    Refs that are not letters are spelled out here.
+  -->
+  <xsl:variable name="abbreviation-labels" as="map(xs:string, xs:string)"
+                select="map {
+                  'nasal-tilde' : 'n ou m (tilde)',
+                  'asuper'      : 'a suscrit',
+                  'xsuper'      : 'x suscrit'
+                }"/>
+
+  <xsl:template match="tei:g[@ref]">
+    <xsl:variable name="key" select="replace(substring-after(@ref, '#abbr-'), '[0-9]+$', '')"/>
+    <span class="abbreviation"
+          title="abréviation : {($abbreviation-labels($key), $key)[1]}">
+      <xsl:apply-templates/>
+    </span>
+  </xsl:template>
+
+  <xsl:template match="tei:g[starts-with(@type, 'ligature-')]">
+    <span class="ligature" title="ligature {substring-after(@type, 'ligature-')}">
+      <xsl:apply-templates/>
+    </span>
+  </xsl:template>
+
+  <xsl:template match="tei:g[@type = 'pilcrow']">
+    <span class="pilcrow" title="pied-de-mouche">
+      <xsl:apply-templates/>
+    </span>
+  </xsl:template>
+
   <xsl:template match="tei:g">
-    <span class="abbreviation" title="{@ref}">
+    <span class="glyph">
       <xsl:apply-templates/>
     </span>
   </xsl:template>
 
   <xsl:template match="tei:hi">
-    <span class="highlight">
+    <span class="hi">
       <xsl:apply-templates/>
     </span>
   </xsl:template>
 
+  <!--
+    Lettrine: @style="line-height:N" is the number of lines it spans in the
+    manuscript (2 when not given). The CSS hangs it in the left margin.
+  -->
   <xsl:template match="tei:hi[@rend='lettrine']">
-    <span class="lettrine">
+    <xsl:variable name="lines"
+                  select="if (matches(@style, 'line-height:\s*[0-9]+'))
+                          then replace(@style, '^.*line-height:\s*([0-9]+).*$', '$1')
+                          else '2'"/>
+    <span class="lettrine{if ($lines = '1') then ' lettrine-1' else ''}" style="--lines: {$lines}"
+          title="lettrine ({$lines} ligne{if ($lines = '1') then '' else 's'})">
       <xsl:apply-templates/>
     </span>
   </xsl:template>
@@ -146,6 +214,89 @@
 
   <xsl:template match="tei:pc">
     <span class="punctuation">
+      <xsl:apply-templates/>
+    </span>
+  </xsl:template>
+
+  <!-- ============ Scribal corrections ============ -->
+  <!--
+    The marks that are not in the manuscript (brackets ⸌ ⸍, dots below) are
+    drawn by the CSS, so the text of the page stays the text of the TEI.
+  -->
+
+  <xsl:function name="f:hand" as="xs:string">
+    <xsl:param name="e" as="element()"/>
+    <xsl:sequence select="if ($e/@hand) then ', d’une autre main' else ''"/>
+  </xsl:function>
+
+  <!-- expunctuated letters (dots under them) -->
+  <xsl:template match="tei:del[@type='dot-below']">
+    <span class="del del-expunct{if (@hand) then ' other-hand' else ''}"
+          title="exponctué{f:hand(.)}">
+      <xsl:apply-templates/>
+    </span>
+  </xsl:template>
+
+  <!-- erased letters ("[...]" when they cannot be read) -->
+  <xsl:template match="tei:del[@type='erasure']">
+    <span class="del del-erasure{if (@ana='dot-below') then ' del-expunct' else ''}"
+          title="gratté{if (@ana='dot-below') then ' et exponctué' else ''}{f:hand(.)}">
+      <xsl:apply-templates/>
+    </span>
+  </xsl:template>
+
+  <xsl:template match="tei:del">
+    <span class="del{if (@hand) then ' other-hand' else ''}" title="supprimé{f:hand(.)}">
+      <xsl:apply-templates/>
+    </span>
+  </xsl:template>
+
+  <!--
+    Additions. place="abovee" and place="add" are typos in V for "above".
+  -->
+  <xsl:template match="tei:add">
+    <xsl:variable name="place"
+                  select="if (@place = ('above', 'abovee', 'add')) then 'above'
+                          else if (@place = 'left') then 'margin'
+                          else 'inline'"/>
+    <xsl:variable name="label"
+                  select="if ($place = 'above') then 'ajout interlinéaire'
+                          else if ($place = 'margin') then 'ajout en marge'
+                          else 'ajout'"/>
+    <!-- an empty <add/> (B, v. 1771) would only show empty brackets -->
+    <xsl:if test="node()">
+      <span class="add add-{$place}{if (@hand) then ' other-hand' else ''}"
+            title="{$label}{f:hand(.)}">
+        <xsl:apply-templates/>
+      </span>
+    </xsl:if>
+  </xsl:template>
+
+  <xsl:template match="tei:subst">
+    <span class="subst">
+      <xsl:apply-templates/>
+    </span>
+  </xsl:template>
+
+  <!-- transposition signs ( ″ ) and the words they mark -->
+  <xsl:template match="tei:metamark">
+    <span class="metamark" title="signe de transposition">
+      <xsl:apply-templates/>
+    </span>
+  </xsl:template>
+
+  <!-- a sign between two lines belongs to the line before it (see verse-line) -->
+  <xsl:template match="tei:metamark[parent::tei:body][preceding-sibling::*[1][self::tei:l]]"/>
+
+  <xsl:template match="tei:metamark" mode="after-line">
+    <span class="metamark metamark-margin" title="signe de transposition (marge)">
+      <xsl:apply-templates/>
+    </span>
+  </xsl:template>
+
+  <xsl:template match="tei:seg">
+    <span class="seg">
+      <xsl:call-template name="transposition-attributes"/>
       <xsl:apply-templates/>
     </span>
   </xsl:template>

@@ -43,6 +43,7 @@
         </div>
         <xsl:call-template name="scroll-to-top"/>
         <script src="{$root}js/folio-nav.js"></script>
+        <script src="{$root}js/edition.js"></script>
       </body>
     </html>
   </xsl:template>
