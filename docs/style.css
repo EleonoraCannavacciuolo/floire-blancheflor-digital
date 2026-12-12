@@ -812,7 +812,7 @@ footer .footer-links a:hover img {
   Narrow screens
 ==========================================*/
 /* Tablets and narrow windows: the title bar wraps instead of scrolling */
-@media (max-width: 1100px) {
+@media screen and (max-width: 1100px) {
   /* main is centred with auto margins, so without this it grows to its
      content's width (the synoptic columns) instead of the window's */
   main {
@@ -832,7 +832,7 @@ footer .footer-links a:hover img {
 }
 
 /* Phones */
-@media (max-width: 700px) {
+@media screen and (max-width: 700px) {
   body {
     font-size: 1em;
   }
@@ -1003,5 +1003,178 @@ footer .footer-links a:hover img {
   #scrollToTop {
     bottom: 1em;
     right: 1em;
+  }
+}
+
+/*==========================================
+  Print: the text only, with its folio and column labels
+==========================================*/
+@media print {
+  @page {
+    margin: 1.5cm 1.8cm;
+  }
+
+  body {
+    font-size: 11pt;
+    line-height: 1.45;
+    background: #fff;
+    color: #000;
+  }
+
+  /* everything that is for clicking, not reading */
+  .skip-link,
+  header nav,
+  #edition-title ul,
+  #page-index,
+  #scrollToTop,
+  .tap-tip,
+  footer .footer-links,
+  .edition-link,
+  .synoptic-link {
+    display: none !important;
+  }
+
+  /* bars become a plain title block at the top of the first page */
+  #top-bars,
+  header,
+  #edition-title {
+    position: static !important;
+    min-height: 0;
+    background: none;
+    color: #000;
+    border: 0;
+    padding: 0;
+    overflow: visible;
+  }
+
+  header h1 {
+    font-size: 12pt;
+    font-weight: normal;
+  }
+
+  #edition-title {
+    display: block;
+    white-space: normal;
+    margin-bottom: 1em;
+  }
+
+  #edition-title > h2 {
+    font-size: 15pt;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .with-sidebar {
+    display: block;
+  }
+
+  main {
+    max-width: none;
+    padding: 0;
+  }
+
+  /* folio and column label: a small heading at the start of each column */
+  .position-label {
+    position: static;
+    float: none;
+    display: block;
+    width: fit-content;
+    margin: 1em 0 0.4em;
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+    background: none;
+    font-weight: bold;
+    font-size: 9.5pt;
+    letter-spacing: 0.05em;
+    break-after: avoid;
+  }
+
+  .ms-column + .ms-column {
+    border: 0;
+    margin-top: 0;
+    padding-top: 0;
+  }
+
+  .line {
+    break-inside: avoid;
+  }
+
+  /* a lettrine and the lines next to it stay on the same page */
+  .line[data-lettrine] {
+    break-before: avoid;
+  }
+
+  .lettrine {
+    color: #000;
+  }
+
+  .ln {
+    color: #555;
+  }
+
+  /* synoptic view: the three columns side by side, in full, on landscape
+     pages; a verse never wraps, so the rows of the three columns stay level */
+  @page synoptic {
+    size: A4 landscape;
+  }
+
+  body:has(.synoptic) {
+    page: synoptic;
+  }
+
+  .synoptic .line-text {
+    white-space: nowrap;
+  }
+
+  .synoptic {
+    max-width: none;
+    padding: 0;
+    gap: 1.2em;
+  }
+
+  .synoptic .column {
+    height: auto;
+    overflow: visible;
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+    background: none;
+  }
+
+  .synoptic .column h2 {
+    position: static;
+    margin: 0 0 0.6em;
+    padding: 0 0 0.3em;
+    background: none;
+    color: #000;
+    border-bottom: 1px solid #000;
+    font-size: 11pt;
+    height: 3.2em;
+    overflow: hidden;
+  }
+
+  /* every row exactly the same height in the three columns */
+  .synoptic .line {
+    font-size: 9pt;
+    height: 13pt;
+    line-height: 13pt;
+    grid-template-columns: 2.2em 1fr;
+    column-gap: 0.4em;
+  }
+
+  .synoptic .gap-run {
+    height: auto;
+  }
+
+  footer {
+    background: none;
+    color: #555;
+    border-top: 1px solid #999;
+    margin-top: 2em;
+    font-size: 8.5pt;
   }
 }
