@@ -2,27 +2,29 @@
 <html lang="fr">
    <head>
       <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
       <title>Édition diplomatique du manuscrit BnF, fr. 375 · Floire et Blancheflor</title>
-      <link rel="stylesheet" href="../style.css">
-      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+      <link rel="stylesheet" href="../style.css"><script src="../js/layout.js" defer=""></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
    </head>
    <body>
       <div class="wrapper">
-         <header>
-            <h1><a href="../index.html"><em>Floire et Blancheflor</em></a></h1>
-            <nav>
-               <ul>
-                  <li><a href="../xii.html">Version du XIIe siècle</a></li>
-                  <li><a href="../xiii.html">Version du XIIIe siècle</a></li>
+         <div id="top-bars">
+            <header>
+               <h1><a href="../index.html"><em>Floire et Blancheflor</em></a></h1>
+               <nav>
+                  <ul>
+                     <li><a href="../xii.html">Version du XIIe siècle</a></li>
+                     <li><a href="../xiii.html">Version du XIIIe siècle</a></li>
+                  </ul>
+               </nav>
+            </header>
+            <div id="edition-title"><span>Édition diplomatique du manuscrit BnF, fr. 375</span><ul>
+                  <li><a href="A_normalised.html" class="button-link">Édition interprétative</a></li>
+                  <li><a href="https://gallica.bnf.fr/ark:/12148/btv1b10510319x/" target="_blank" rel="noopener noreferrer" class="button-link">Manuscrit numérisé</a></li>
+                  <li><a href="https://github.com/EleonoraCannavacciuolo/floire-blancheflor-digital/blob/main/files_xml/A_diplomatic.xml" target="_blank" rel="noopener noreferrer" class="button-link">XML-TEI</a></li>
+                  <li><button type="button" id="toggle-abbreviations" class="button-link" aria-pressed="false" title="Mettre en évidence les abréviations">Abréviations</button></li>
                </ul>
-            </nav>
-         </header>
-         <div id="edition-title"><span>Édition diplomatique du manuscrit BnF, fr. 375</span><ul>
-               <li><a href="A_normalised.html" class="button-link">Édition interprétative</a></li>
-               <li><a href="https://gallica.bnf.fr/ark:/12148/btv1b10510319x/" target="_blank" rel="noopener noreferrer" class="button-link">Manuscrit numérisé</a></li>
-               <li><a href="https://github.com/EleonoraCannavacciuolo/floire-blancheflor-digital/blob/main/files_xml/A_diplomatic.xml" target="_blank" rel="noopener noreferrer" class="button-link">XML-TEI</a></li>
-               <li><button type="button" id="toggle-abbreviations" class="button-link" aria-pressed="false" title="Mettre en évidence les abréviations">Abréviations</button></li>
-            </ul>
+            </div>
          </div>
          <div class="with-sidebar">
             <aside id="page-index" aria-label="Folios">

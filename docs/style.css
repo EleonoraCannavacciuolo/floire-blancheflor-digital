@@ -40,11 +40,15 @@
   --color-background: #FAFAFA;
   --color-text: #27233A;
 
-  /* Real rendered heights: with box-sizing: border-box, padding and
-     borders are included, so these values are exactly what is drawn. */
+  /* Heights of the sticky bars. These are the desktop values; js/layout.js
+     replaces them with the measured ones (the bars grow when they wrap). */
   --header-height: 70px;
   --edition-title-height: 60px;
   --sticky-offset: calc(var(--header-height) + var(--edition-title-height));
+  --top-bars-top: 0px;
+  --strip-height: 0px;
+  /* where the text starts below everything that sticks to the top */
+  --content-top: calc(var(--sticky-offset) + var(--strip-height));
   --sidebar-width: 200px;
 }
 
@@ -54,7 +58,7 @@
 html {
   scroll-behavior: smooth;
   /* keep anchor targets (folio links) visible below the sticky bars */
-  scroll-padding-top: calc(var(--sticky-offset) + 1rem);
+  scroll-padding-top: calc(var(--content-top) + 1rem);
 }
 
 body {
@@ -82,7 +86,7 @@ header {
   position: sticky;
   top: 0;
   z-index: 1000;
-  height: var(--header-height);
+  min-height: 70px;
   background-color: var(--color-primary);
   color: var(--color-background);
   display: flex;
@@ -128,11 +132,24 @@ nav ul li a:hover {
 /*==========================================
   Sticky Edition Title
 ==========================================*/
+/* Edition pages: the header and the title bar stick as one block */
+#top-bars {
+  position: sticky;
+  top: var(--top-bars-top);
+  z-index: 1000;
+}
+
+#top-bars > header,
+#top-bars > #edition-title {
+  position: relative;
+  top: auto;
+}
+
 #edition-title {
   position: sticky;
   top: var(--header-height);
   z-index: 950;
-  height: var(--edition-title-height);
+  min-height: 60px;
   background-color: var(--color-background);
   padding: 0 0.5em;
   border-bottom: 1px solid #ccc;
@@ -196,6 +213,30 @@ nav ul li a:hover {
 
 #page-index a:hover {
   text-decoration: underline;
+}
+
+/* "Folio" menu: phones only (js/folio-nav.js) */
+.folio-picker {
+  display: none;
+}
+
+.folio-picker label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  font-size: 0.8em;
+  font-weight: bold;
+  color: var(--color-primary);
+  white-space: nowrap;
+}
+
+.folio-picker select {
+  font: inherit;
+  padding: 3px 6px;
+  border: 1px solid var(--color-primary);
+  border-radius: 5px;
+  background-color: #fff;
+  color: var(--color-primary);
 }
 
 /* folio currently being read (set by js/folio-nav.js) */
@@ -264,7 +305,7 @@ main a:hover {
 
 .position-label {
   position: sticky;
-  top: calc(var(--sticky-offset) + 0.5em);
+  top: calc(var(--content-top) + 0.5em);
   float: right;
   background: #fff;
   padding: 0.2em 0.6em;
@@ -444,6 +485,25 @@ button.button-link[aria-pressed="true"] {
   box-shadow: 0 0 0 1px #e2cf8a;
 }
 
+/* tooltip bubble on touch screens (js/edition.js) */
+.tap-tip {
+  position: absolute;
+  z-index: 1100;
+  max-width: min(20em, 80vw);
+  padding: 0.3em 0.6em;
+  border-radius: 4px;
+  background-color: var(--color-primary);
+  color: var(--color-background);
+  font-size: 0.85em;
+  line-height: 1.3;
+  pointer-events: none;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.tap-tip[hidden] {
+  display: none;
+}
+
 .column-break {
   margin: 1em 0;
   padding: 0.5em;
@@ -535,7 +595,7 @@ footer .footer-links a:hover img {
 
 .column {
   flex: 1;
-  min-width: 300px;
+  min-width: 0; /* was 300px: three columns overflowed windows under ~1000px */
   padding: 20px;
   background: var(--color-background);
   border: 1px solid #ccc;
@@ -629,4 +689,202 @@ footer .footer-links a:hover img {
 .digitized-link:hover {
   text-decoration: underline;
   color: var(--color-accent);
+}
+
+/*==========================================
+  Narrow screens
+==========================================*/
+/* Tablets and narrow windows: the title bar wraps instead of scrolling */
+@media (max-width: 1100px) {
+  /* main is centred with auto margins, so without this it grows to its
+     content's width (the synoptic columns) instead of the window's */
+  main {
+    width: 100%;
+  }
+
+  #edition-title {
+    flex-wrap: wrap;
+    white-space: normal;
+    row-gap: 0.4em;
+    padding: 0.5em;
+  }
+
+  #edition-title ul {
+    flex-wrap: wrap;
+  }
+}
+
+/* Phones */
+@media (max-width: 700px) {
+  body {
+    font-size: 1em;
+  }
+
+  /* header: two short rows, and it scrolls away (see js/layout.js) */
+  header {
+    position: static;
+    min-height: 0;
+    flex-wrap: wrap;
+    gap: 0.2em 1em;
+    padding: 0.5em 12px;
+  }
+
+  header h1 {
+    font-size: 1.25em;
+  }
+
+  nav ul {
+    gap: 0.4em 1em;
+    flex-wrap: wrap;
+    font-size: 0.85em;
+  }
+
+  /* title bar: one line of title, one scrolling row of buttons */
+  #edition-title {
+    min-height: 0;
+    flex-wrap: wrap;
+    padding: 0.4em 12px;
+    row-gap: 0.3em;
+  }
+
+  #edition-title > span {
+    flex: 1 1 100%;
+    font-size: 0.95em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  #edition-title ul {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    max-width: 100%;
+    gap: 6px;
+  }
+
+  #edition-title .button-link {
+    font-size: 0.8em;
+    padding: 4px 9px;
+  }
+
+  /* folio sidebar → the "Folio" menu in the title bar (js/folio-nav.js);
+     without JavaScript, a horizontal strip under the title bar */
+  .has-folio-picker #page-index {
+    display: none;
+  }
+
+  .has-folio-picker .folio-picker {
+    display: list-item;
+  }
+
+  .with-sidebar {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  #page-index {
+    width: 100%;
+    height: auto;
+    padding: 0.35em 12px;
+    border-right: none;
+    border-bottom: 1px solid #ccc;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    white-space: nowrap;
+  }
+
+  #page-index ul {
+    display: flex;
+    gap: 1.1em;
+  }
+
+  #page-index li {
+    margin: 0;
+  }
+
+  main {
+    padding: 12px;
+  }
+
+  .edition-text {
+    padding: 0;
+  }
+
+  /* verse numbers (interpretative) need less room; the diplomatic column
+     only holds the transposition signs written in the margin */
+  .line {
+    grid-template-columns: 2.2em 1fr;
+    column-gap: 0.4em;
+  }
+
+  .folio .line {
+    grid-template-columns: 0.9em 1fr;
+  }
+
+  .position-label {
+    font-size: 0.75em;
+  }
+
+  /* home page and version pages */
+  #home-wrapper {
+    text-align: left;
+  }
+
+  .manuscript-card.list-style {
+    flex-wrap: wrap;
+    padding: 1rem;
+    gap: 0.6rem 1rem;
+  }
+
+  .manuscript-card.list-style .sigle {
+    width: auto;
+  }
+
+  .manuscript-card.list-style .description {
+    flex: 1 1 60%;
+  }
+
+  .manuscript-card .card-buttons.vertical {
+    flex: 1 1 100%;
+    justify-content: flex-end;
+  }
+
+  /* synoptic view: two witnesses at a time, swipe for the third */
+  main .synoptic {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    max-width: 100%;
+    padding: 0;
+  }
+
+  .synoptic .column {
+    flex: 0 0 calc(50% - 5px);
+    min-width: 0;
+    scroll-snap-align: start;
+    height: calc(100svh - 2.5rem);
+    padding: 0 8px 8px;
+  }
+
+  .synoptic .column h2 {
+    margin: 0 -8px 0.6em;
+    font-size: 0.95em;
+  }
+
+  .synoptic .column .line {
+    grid-template-columns: 1.8em 1fr;
+    font-size: 0.9em;
+  }
+
+  footer .footer-content {
+    flex-direction: column;
+    gap: 0.4em;
+    padding: 0;
+  }
+
+  #scrollToTop {
+    bottom: 1em;
+    right: 1em;
+  }
 }

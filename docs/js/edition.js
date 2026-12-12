@@ -42,3 +42,31 @@
   place();
   if (document.fonts) document.fonts.ready.then(place);
 })();
+
+// Touch screens never show title="" tooltips: tapping a word that has one
+// (abbreviation, correction, lettrine…) shows it in a small bubble instead.
+(() => {
+  if (!window.matchMedia("(hover: none)").matches) return;
+  const tip = document.createElement("div");
+  tip.className = "tap-tip";
+  tip.setAttribute("role", "tooltip");
+  tip.hidden = true;
+  document.body.append(tip);
+  let shown = null;
+
+  document.addEventListener("click", (e) => {
+    const el = e.target.closest(".text [title]");
+    if (!el || el === shown) {
+      tip.hidden = true;
+      shown = null;
+      return;
+    }
+    shown = el;
+    tip.textContent = el.title;
+    tip.hidden = false;
+    const r = el.getBoundingClientRect();
+    const left = Math.min(Math.max(8, r.left), window.innerWidth - tip.offsetWidth - 8);
+    tip.style.left = left + window.scrollX + "px";
+    tip.style.top = r.bottom + window.scrollY + 6 + "px";
+  });
+})();

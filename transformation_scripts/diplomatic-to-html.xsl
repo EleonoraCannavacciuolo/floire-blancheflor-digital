@@ -21,12 +21,15 @@
       <xsl:call-template name="page-head"/>
       <body>
         <div class="wrapper">
-          <xsl:call-template name="site-header"/>
-          <xsl:call-template name="edition-bar">
-            <xsl:with-param name="this-view" select="'diplomatic'"/>
-            <xsl:with-param name="other-view" select="'normalised'"/>
-            <xsl:with-param name="other-label" select="'Édition interprétative'"/>
-          </xsl:call-template>
+          <!-- header and title bar stick together (js/layout.js measures them) -->
+          <div id="top-bars">
+            <xsl:call-template name="site-header"/>
+            <xsl:call-template name="edition-bar">
+              <xsl:with-param name="this-view" select="'diplomatic'"/>
+              <xsl:with-param name="other-view" select="'normalised'"/>
+              <xsl:with-param name="other-label" select="'Édition interprétative'"/>
+            </xsl:call-template>
+          </div>
           <div class="with-sidebar">
             <aside id="page-index" aria-label="Folios">
               <ul>

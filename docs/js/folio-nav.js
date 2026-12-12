@@ -9,6 +9,24 @@
     links.set(decodeURIComponent(a.getAttribute("href").slice(1)), a);
   });
 
+  // Phones: a "Folio" menu at the start of the title bar replaces the sidebar
+  // (style.css hides the sidebar only when this menu exists).
+  let picker = null;
+  const bar = document.querySelector("#edition-title ul");
+  if (bar) {
+    const item = document.createElement("li");
+    item.className = "folio-picker";
+    const label = document.createElement("label");
+    label.append("Folio ");
+    picker = document.createElement("select");
+    links.forEach((a, id) => picker.add(new Option(a.textContent.trim(), id)));
+    picker.addEventListener("change", () => { location.hash = picker.value; });
+    label.append(picker);
+    item.append(label);
+    bar.prepend(item);
+    document.documentElement.classList.add("has-folio-picker");
+  }
+
   let current = null;
 
   function update() {
@@ -23,6 +41,7 @@
 
     if (current) links.get(current.id)?.removeAttribute("aria-current");
     current = active;
+    if (picker) picker.value = active.id;
     const link = links.get(active.id);
     if (!link) return;
     link.setAttribute("aria-current", "location");
@@ -32,6 +51,10 @@
     const item = link.getBoundingClientRect();
     if (item.top < box.top || item.bottom > box.bottom) {
       sidebar.scrollTop += item.top - box.top - box.height / 2;
+    }
+    // on phones the sidebar is a horizontal strip
+    if (item.left < box.left || item.right > box.right) {
+      sidebar.scrollLeft += item.left - box.left - box.width / 2;
     }
   }
 
