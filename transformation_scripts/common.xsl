@@ -207,9 +207,20 @@
   -->
   <xsl:variable name="abbreviation-labels" as="map(xs:string, xs:string)"
                 select="map {
-                  'nasal-tilde' : 'n ou m (tilde)',
-                  'asuper'      : 'a suscrit',
-                  'xsuper'      : 'x suscrit'
+                  'nasal-tilde'  : 'n ou m (tilde)',
+                  'asuper'       : 'a suscrit',
+                  'asuperscript' : 'a suscrit',
+                  'csuper'       : 'c suscrit',
+                  'esuper'       : 'e suscrit',
+                  'isuper'       : 'i suscrit',
+                  'osuper'       : 'o suscrit',
+                  'rsuper'       : 'r suscrit',
+                  'ssuper'       : 's suscrit',
+                  'usuperscript' : 'u suscrit',
+                  'xsuper'       : 'x suscrit',
+                  'zsuper'       : 'z suscrit',
+                  'orr'          : 'or',
+                  'Quesec'       : 'Que'
                 }"/>
 
   <xsl:template match="tei:g[@ref]">
@@ -255,6 +266,13 @@
           title="lettrine ({$lines} ligne{if ($lines = '1') then '' else 's'})">
       <xsl:apply-templates/>
     </span>
+  </xsl:template>
+
+  <!-- a letter written above the line (\textsuperscript in the LaTeX) -->
+  <xsl:template match="tei:hi[@rend='sup']">
+    <sup class="hi-sup">
+      <xsl:apply-templates/>
+    </sup>
   </xsl:template>
 
   <xsl:template match="tei:hi[@rend='rubric']">

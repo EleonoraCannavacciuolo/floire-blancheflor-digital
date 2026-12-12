@@ -1,5 +1,5 @@
-# When the LaTeX edition changes, rewrite the interpretative TEI files and
-# the synoptic alignment from it (tex2tei.py), regenerate the HTML pages
+# When a LaTeX file of files_tex/ changes, rewrite the TEI files (and the
+# synoptic alignment) from it (tex2tei.py), regenerate the HTML pages
 # (build.py) and commit the result on the same branch.
 name: Rebuild from the LaTeX edition
 
@@ -9,6 +9,7 @@ on:
     paths:
       - "files_tex/**"
       - "tex2tei.py"
+      - "transformation_scripts/latex2tei/**"
       - ".github/workflows/tex-to-site.yml"
   workflow_dispatch:
 
