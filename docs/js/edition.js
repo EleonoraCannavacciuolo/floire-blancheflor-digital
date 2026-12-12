@@ -24,3 +24,21 @@
     });
   });
 })();
+
+// Lettrines: move the lines next to each lettrine just to the right of it.
+// (style.css has fallback widths if this script does not run.)
+(() => {
+  function place() {
+    document.querySelectorAll(".line .lettrine:not(.lettrine-1)").forEach((letter) => {
+      const line = letter.closest(".line");
+      const text = line.querySelector(".line-text");
+      const em = parseFloat(getComputedStyle(text).fontSize);
+      const indent = letter.getBoundingClientRect().width / em + 0.25;
+      document.querySelectorAll(`.line[data-lettrine="${line.id}"]`).forEach((l) => {
+        l.style.setProperty("--lettrine-indent", indent.toFixed(2) + "em");
+      });
+    });
+  }
+  place();
+  if (document.fonts) document.fonts.ready.then(place);
+})();

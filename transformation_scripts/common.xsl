@@ -107,7 +107,8 @@
     One <p class="line"> per <l>. The id (l0001, l0002…) is the line's
     position in the file and is what alignment.json refers to.
     show-number: print the number every 5 lines (interpretative views only).
-    On the diplomatic pages the number column stays empty: lettrines hang there.
+    Lines next to a lettrine get data-lettrine (the id of the lettrine's
+    line) so that the CSS can move them to the right of it.
   -->
   <xsl:template name="verse-line">
     <xsl:param name="show-number" select="false()"/>
@@ -118,7 +119,22 @@
     <xsl:variable name="lettrine-only"
                   select="exists(tei:hi[@rend='lettrine']) and
                           empty((node() except tei:hi[@rend='lettrine'])[self::* or normalize-space(.)])"/>
+    <!-- 0 = this line has the lettrine, 1 = the line after it, …; empty if none -->
+    <xsl:variable name="self" select="."/>
+    <xsl:variable name="lettrine-distance"
+                  select="(0 to 3)[
+                            let $k := .,
+                                $owner := if ($k = 0) then $self else $self/preceding-sibling::*[$k]
+                            return (every $s in $self/preceding-sibling::*[position() le $k]
+                                    satisfies $s instance of element(tei:l))
+                                   and $k lt f:lettrine-reach($owner)][1]"/>
     <p class="line{if ($lettrine-only) then ' lettrine-only' else ''}" id="l{format-number($n, '0000')}">
+      <xsl:if test="exists($lettrine-distance)">
+        <xsl:attribute name="data-lettrine" select="'l' || format-number($n - $lettrine-distance, '0000')"/>
+        <xsl:attribute name="data-lettrine-lines"
+                       select="min((f:lettrine-lines((if ($lettrine-distance = 0) then $self
+                                    else preceding-sibling::*[$lettrine-distance])/tei:hi[@rend='lettrine'][1]), 3))"/>
+      </xsl:if>
       <xsl:call-template name="transposition-attributes"/>
       <span class="ln"><xsl:if test="$show-number and $n mod 5 = 0"><xsl:value-of select="$n"/></xsl:if></span>
       <span class="line-text">
@@ -128,6 +144,27 @@
       </span>
     </p>
   </xsl:template>
+
+  <!-- Number of manuscript lines a lettrine spans: style="line-height:N", 2 by default -->
+  <xsl:function name="f:lettrine-lines" as="xs:integer">
+    <xsl:param name="hi" as="element()"/>
+    <xsl:sequence select="if (matches($hi/@style, 'line-height:\s*[0-9]+'))
+                          then xs:integer(replace($hi/@style, '^.*line-height:\s*([0-9]+).*$', '$1'))
+                          else 2"/>
+  </xsl:function>
+
+  <!--
+    How many lines of the page a lettrine in this <l> sits next to (at most 3),
+    counting the <l> itself unless it holds only the lettrine. 0 if none.
+  -->
+  <xsl:function name="f:lettrine-reach" as="xs:integer">
+    <xsl:param name="l" as="element()?"/>
+    <xsl:variable name="hi" select="$l/tei:hi[@rend='lettrine'][1]"/>
+    <xsl:sequence select="
+      if (empty($hi) or f:lettrine-lines($hi) le 1) then 0
+      else min((f:lettrine-lines($hi), 3))
+           + (if (empty(($l/node() except $hi)[self::* or normalize-space(.)])) then 1 else 0)"/>
+  </xsl:function>
 
   <!--
     Transposed words or lines (<seg>/<l> with xml:id and corresp pointing at
@@ -193,13 +230,11 @@
 
   <!--
     Lettrine: @style="line-height:N" is the number of lines it spans in the
-    manuscript (2 when not given). The CSS hangs it in the left margin.
+    manuscript (2 when not given). The CSS sets it at the start of the line
+    and moves the lines next to it to the right, as in the manuscript.
   -->
   <xsl:template match="tei:hi[@rend='lettrine']">
-    <xsl:variable name="lines"
-                  select="if (matches(@style, 'line-height:\s*[0-9]+'))
-                          then replace(@style, '^.*line-height:\s*([0-9]+).*$', '$1')
-                          else '2'"/>
+    <xsl:variable name="lines" select="string(f:lettrine-lines(.))"/>
     <span class="lettrine{if ($lines = '1') then ' lettrine-1' else ''}" style="--lines: {$lines}"
           title="lettrine ({$lines} ligne{if ($lines = '1') then '' else 's'})">
       <xsl:apply-templates/>
