@@ -899,6 +899,11 @@ footer .footer-links a:hover img {
   text-align: left;
 }
 
+/* a title inside the italic subtitle is set upright */
+#home-wrapper .subtitle em {
+  font-style: normal;
+}
+
 .entry-points {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
