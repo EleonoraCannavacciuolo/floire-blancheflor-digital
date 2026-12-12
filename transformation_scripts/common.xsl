@@ -79,14 +79,14 @@
     <div id="edition-title">
       <h2><xsl:value-of select="$edition-title"/></h2>
       <ul>
-        <li><a href="{$manuscriptCode}_{$other-view}.html" class="button-link"><xsl:value-of select="$other-label"/></a></li>
-        <li><a href="{$facsimileBase}{$first-facs}" target="_blank" rel="noopener noreferrer" class="button-link">Manuscrit numérisé<span class="sr-only"> (nouvel onglet)</span></a></li>
-        <li><a href="{$repository}/blob/main/files_xml/{$manuscriptCode}_{$this-view}.xml" target="_blank" rel="noopener noreferrer" class="button-link">XML-TEI<span class="sr-only"> (nouvel onglet)</span></a></li>
         <xsl:if test="//tei:body//tei:g[@ref]">
-          <!-- switched by js/edition.js -->
+          <!-- switched by js/edition.js; first, so the three buttons common to both views stay put -->
           <li><button type="button" id="toggle-abbreviations" class="button-link" aria-pressed="false"
                       title="Mettre en évidence les abréviations">Abréviations</button></li>
         </xsl:if>
+        <li><a href="{$manuscriptCode}_{$other-view}.html" class="button-link"><xsl:value-of select="$other-label"/></a></li>
+        <li><a href="{$facsimileBase}{$first-facs}" target="_blank" rel="noopener noreferrer" class="button-link">Manuscrit numérisé<span class="sr-only"> (nouvel onglet)</span></a></li>
+        <li><a href="{$repository}/blob/main/files_xml/{$manuscriptCode}_{$this-view}.xml" target="_blank" rel="noopener noreferrer" class="button-link">XML-TEI<span class="sr-only"> (nouvel onglet)</span></a></li>
       </ul>
     </div>
   </xsl:template>
