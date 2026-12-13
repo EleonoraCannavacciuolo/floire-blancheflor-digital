@@ -1,11 +1,11 @@
-// Diplomatic pages: the "Abréviations" button, and transposed words.
+// Diplomatic pages: the abbreviations switch (in the ≡ menu), and transposed words.
 (() => {
   // highlight every abbreviation glyph on/off
   const button = document.getElementById("toggle-abbreviations");
   if (button) {
     button.addEventListener("click", () => {
       const on = document.body.classList.toggle("show-abbreviations");
-      button.setAttribute("aria-pressed", String(on));
+      button.setAttribute("aria-checked", String(on));
     });
   }
 

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-  Parts shared by all the edition stylesheets: page head, site header and
-  footer, the edition title bar, the "back to top" button, and the templates
+  Parts shared by all the edition stylesheets: page head, site bar and its
+  menu, footer, the "back to top" button, and the templates
   for inline TEI elements. Included by diplomatic-to-html.xsl,
   normalised-to-html.xsl and normalised-text-only-to-html.xsl.
 
@@ -43,53 +43,113 @@
       <meta name="viewport" content="width=device-width, initial-scale=1"/>
       <title><xsl:value-of select="$edition-title"/> · <xsl:value-of select="$site-title"/></title>
       <link rel="preload" href="{$root}fonts/Junicode.woff2" as="font" type="font/woff2" crossorigin="anonymous"/>
+      <link rel="preload" href="{$root}fonts/SourceSans3.woff2" as="font" type="font/woff2" crossorigin="anonymous"/>
+      <script src="{$root}js/theme.js"></script>
       <link rel="stylesheet" href="{$root}style.css"/>
       <script src="{$root}js/layout.js" defer=""></script>
+      <script src="{$root}js/menu.js" defer=""></script>
     </head>
   </xsl:template>
 
+  <!--
+    The bar at the top of every edition page (the static pages have the same
+    one, written by hand): the menu, the title with the manuscript being
+    read, and the link to the other edition of the manuscript.
+    this-view: "diplomatic" or "normalised", the view of the current page.
+  -->
   <xsl:template name="site-header">
-    <!-- first stop for keyboard users: jump over the bars and the folio list -->
+    <xsl:param name="this-view" as="xs:string"/>
+    <xsl:variable name="other-view" select="if ($this-view = 'diplomatic') then 'normalised' else 'diplomatic'"/>
+    <!-- first stop for keyboard users: jump over the bar and the folio list -->
     <a class="skip-link" href="#edition-text">Aller au texte</a>
-    <header>
-      <h1><a href="{$root}index.html"><em><xsl:value-of select="$site-title"/></em></a></h1>
-      <nav>
-        <ul>
-          <!-- the version this edition belongs to (D is the only manuscript of the second, XIIIth-century, version) -->
-          <li><a href="{$root}xii.html">
-            <xsl:if test="$manuscriptCode != 'D'"><xsl:attribute name="aria-current">true</xsl:attribute></xsl:if>
-            <xsl:text>Première version</xsl:text></a></li>
-          <li><a href="{$root}xiii.html">
-            <xsl:if test="$manuscriptCode = 'D'"><xsl:attribute name="aria-current">true</xsl:attribute></xsl:if>
-            <xsl:text>Seconde version</xsl:text></a></li>
-        </ul>
-      </nav>
+    <header class="site-bar">
+      <xsl:call-template name="site-menu">
+        <xsl:with-param name="this-view" select="$this-view"/>
+      </xsl:call-template>
+      <h1 class="bar-title">
+        <a href="{$root}index.html"><em><xsl:value-of select="$site-title"/></em></a>
+        <!-- the full title for screen readers and print, the short one on screen -->
+        <span class="bar-context">
+          <span class="sr-only">, </span>
+          <span class="context-full"><xsl:value-of select="$edition-title"/></span>
+          <span class="context-short" aria-hidden="true"><b><xsl:value-of select="$manuscriptCode"/></b>
+            <xsl:text> · </xsl:text><xsl:value-of select="substring-after($edition-title, 'du manuscrit ')"/></span>
+        </span>
+      </h1>
+      <!-- js/folio-nav.js puts the "Folio" menu here on phones -->
+      <div class="bar-tools">
+        <a href="{$manuscriptCode}_{$other-view}.html" class="view-link">
+          <xsl:value-of select="if ($other-view = 'diplomatic') then 'Édition diplomatique' else 'Édition interprétative'"/>
+        </a>
+      </div>
     </header>
   </xsl:template>
 
   <!--
-    Title bar under the header.
-    other-view: "diplomatic" or "normalised", the view the first button links to.
-    this-view:  the view of the current page (used for the XML-TEI link).
+    The ≡ menu: a <details>, so it opens without JavaScript too (js/menu.js
+    closes it with Escape or a click elsewhere). The switches need
+    JavaScript and are hidden without it.
   -->
-  <xsl:template name="edition-bar">
+  <xsl:template name="site-menu">
     <xsl:param name="this-view" as="xs:string"/>
-    <xsl:param name="other-view" as="xs:string"/>
-    <xsl:param name="other-label" as="xs:string"/>
-    <div id="edition-title">
-      <h2><xsl:value-of select="$edition-title"/></h2>
-      <ul>
-        <xsl:if test="//tei:body//tei:g[@ref]">
-          <!-- switched by js/edition.js; first, so the three buttons common to both views stay put -->
-          <li><button type="button" id="toggle-abbreviations" class="button-link" aria-pressed="false"
-                      title="Mettre en évidence les abréviations">Abréviations</button></li>
-        </xsl:if>
-        <li><a href="{$manuscriptCode}_{$other-view}.html" class="button-link"><xsl:value-of select="$other-label"/></a></li>
-        <li><a href="{$facsimileBase}{$first-facs}" target="_blank" rel="noopener noreferrer" class="button-link">Manuscrit numérisé<span class="sr-only"> (nouvel onglet)</span></a></li>
-        <li><a href="{$repository}/blob/main/files_xml/{$manuscriptCode}_{$this-view}.xml" target="_blank" rel="noopener noreferrer" class="button-link">XML-TEI<span class="sr-only"> (nouvel onglet)</span></a></li>
-      </ul>
+    <details class="site-menu">
+      <summary title="Menu"><span class="burger" aria-hidden="true"></span><span class="sr-only">Menu</span></summary>
+      <div class="menu-panel">
+        <nav aria-label="Le texte">
+          <h2 class="menu-heading">Le texte</h2>
+          <ul>
+            <li><a href="{$root}index.html">Accueil</a></li>
+            <!-- D is the only manuscript of the second, XIIIth-century, version -->
+            <li><a href="{$root}xii.html">
+              <xsl:if test="$manuscriptCode != 'D'"><xsl:attribute name="aria-current">true</xsl:attribute></xsl:if>
+              <xsl:text>Première version </xsl:text><small>A · B · V · synoptique</small></a></li>
+            <li><a href="{$root}xiii.html">
+              <xsl:if test="$manuscriptCode = 'D'"><xsl:attribute name="aria-current">true</xsl:attribute></xsl:if>
+              <xsl:text>Seconde version </xsl:text><small>D</small></a></li>
+          </ul>
+        </nav>
+        <section class="menu-display" aria-label="Affichage">
+          <h2 class="menu-heading">Affichage</h2>
+          <xsl:if test="//tei:body//tei:g[@ref]">
+            <!-- js/edition.js -->
+            <div class="menu-row">
+              <span id="abbreviations-label">Mettre en évidence les abréviations</span>
+              <button type="button" id="toggle-abbreviations" class="switch" role="switch"
+                      aria-checked="false" aria-labelledby="abbreviations-label"></button>
+            </div>
+          </xsl:if>
+          <xsl:call-template name="theme-row"/>
+        </section>
+        <section aria-label="Ce manuscrit">
+          <h2 class="menu-heading">Ce manuscrit</h2>
+          <ul>
+            <li><a href="{$facsimileBase}{$first-facs}" target="_blank" rel="noopener noreferrer">
+              <xsl:copy-of select="$external-icon"/>
+              <xsl:text>Manuscrit numérisé </xsl:text>
+              <small><xsl:value-of select="if (contains($facsimileBase, 'vatlib')) then 'DigiVatLib' else 'Gallica'"/></small>
+              <span class="sr-only"> (nouvel onglet)</span></a></li>
+            <li><a href="{$repository}/blob/main/files_xml/{$manuscriptCode}_{$this-view}.xml" target="_blank" rel="noopener noreferrer">
+              <xsl:copy-of select="$external-icon"/>
+              <xsl:text>Fichier XML-TEI </xsl:text><small>GitHub</small>
+              <span class="sr-only"> (nouvel onglet)</span></a></li>
+          </ul>
+        </section>
+      </div>
+    </details>
+  </xsl:template>
+
+  <!-- light / dark colours, js/theme.js -->
+  <xsl:template name="theme-row">
+    <div class="menu-row theme-item">
+      <span id="theme-label">Mode sombre</span>
+      <button type="button" id="theme-switch" class="switch theme-switch" role="switch"
+              aria-checked="false" aria-labelledby="theme-label"></button>
     </div>
   </xsl:template>
+
+  <xsl:variable name="external-icon">
+    <svg class="icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M9.5 2.5h4v4M13.5 2.5 7.5 8.5M12 9.5v3a1 1 0 0 1-1 1H3.5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3"/></svg>
+  </xsl:variable>
 
   <xsl:template name="site-footer">
     <footer>

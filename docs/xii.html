@@ -5,80 +5,102 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Première version · Floire et Blancheflor</title>
     <link rel="preload" href="fonts/Junicode.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/SourceSans3.woff2" as="font" type="font/woff2" crossorigin>
+    <script src="js/theme.js"></script>
     <link rel="stylesheet" href="style.css" />
     <script src="js/layout.js" defer></script>
+    <script src="js/menu.js" defer></script>
 </head>
 <body>
     <a class="skip-link" href="#contenu">Aller au contenu</a>
     <div class="wrapper">
-    <header>
-          <h1><a href="index.html"><em>Floire et Blancheflor</em></a></h1>
-          <nav>
+    <header class="site-bar">
+      <details class="site-menu">
+        <summary title="Menu"><span class="burger" aria-hidden="true"></span><span class="sr-only">Menu</span></summary>
+        <div class="menu-panel">
+          <nav aria-label="Le texte">
+            <h2 class="menu-heading">Le texte</h2>
             <ul>
-              <li><a href="xii.html" aria-current="page">Première version</a></li>
-              <li><a href="xiii.html">Seconde version</a></li>
+              <li><a href="index.html">Accueil</a></li>
+              <li><a href="xii.html" aria-current="true">Première version <small>A · B · V · synoptique</small></a></li>
+              <li><a href="xiii.html">Seconde version <small>D</small></a></li>
             </ul>
           </nav>
-        </header>
+          <section class="menu-display" aria-label="Affichage">
+            <h2 class="menu-heading">Affichage</h2>
+            <div class="menu-row theme-item"><span id="theme-label">Mode sombre</span><button type="button" id="theme-switch" class="switch theme-switch" role="switch" aria-checked="false" aria-labelledby="theme-label"></button></div>
+          </section>
+        </div>
+      </details>
+      <h1 class="bar-title"><a href="index.html"><em>Floire et Blancheflor</em></a><span class="bar-context"><span class="sr-only">, </span><span class="context-full">Première version</span><span class="context-short" aria-hidden="true">Première version</span></span></h1>
+    </header>
 
     <main id="contenu">
       <section>
         <h2>Manuscrits de la première version (XII<sup>e</sup>&nbsp;siècle, dite «&nbsp;aristocratique&nbsp;»)</h2>
 
         <div class="manuscript-grid">
-          <!-- Card A -->
-          <div class="manuscript-card list-style">
+          <div class="manuscript-card">
             <div class="sigle">A</div>
             <div class="description">
-              <a href="https://gallica.bnf.fr/ark:/12148/btv1b10510319x/f506.item" target="_blank" rel="noopener noreferrer" class="digitized-link" title="Voir le manuscrit numérisé">
-                <svg class="icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M9.5 2.5h4v4M13.5 2.5 7.5 8.5M12 9.5v3a1 1 0 0 1-1 1H3.5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3"/></svg> Paris, Bibliothèque Nationale de France, français 375<span class="sr-only"> (nouvel onglet)</span>
-              </a>
+              <p class="ms-place">Paris, Bibliothèque nationale de France</p>
+              <p class="ms-shelfmark">français 375</p>
+              <p class="ms-meta">
+                <span class="ms-extent" data-ms="A">ff. 247v–254v</span>
+                <span class="ms-verses" data-ms="A">3 342 vers</span>
+                <a href="https://gallica.bnf.fr/ark:/12148/btv1b10510319x/f506.item" target="_blank" rel="noopener noreferrer" class="digitized-link"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M9.5 2.5h4v4M13.5 2.5 7.5 8.5M12 9.5v3a1 1 0 0 1-1 1H3.5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3"/></svg>Manuscrit numérisé<span class="sr-only"> (nouvel onglet)</span></a>
+              </p>
             </div>
-            <div class="card-buttons vertical">
+            <div class="card-buttons" role="group" aria-label="Éditions du manuscrit A">
               <a href="xii/A_diplomatic.html" class="edition-link">Diplomatique</a>
               <a href="xii/A_normalised.html" class="edition-link">Interprétative</a>
             </div>
           </div>
 
-          <!-- Card B -->
-          <div class="manuscript-card list-style">
+          <div class="manuscript-card">
             <div class="sigle">B</div>
             <div class="description">
-              <a href="https://gallica.bnf.fr/ark:/12148/btv1b10509655q/f11.item" target="_blank" rel="noopener noreferrer" class="digitized-link" title="Voir le manuscrit numérisé">
-                <svg class="icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M9.5 2.5h4v4M13.5 2.5 7.5 8.5M12 9.5v3a1 1 0 0 1-1 1H3.5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3"/></svg> Paris, Bibliothèque Nationale de France, français 1447<span class="sr-only"> (nouvel onglet)</span>
-              </a>
+              <p class="ms-place">Paris, Bibliothèque nationale de France</p>
+              <p class="ms-shelfmark">français 1447</p>
+              <p class="ms-meta">
+                <span class="ms-extent" data-ms="B">ff. 1r–20v</span>
+                <span class="ms-verses" data-ms="B">3 042 vers</span>
+                <a href="https://gallica.bnf.fr/ark:/12148/btv1b10509655q/f11.item" target="_blank" rel="noopener noreferrer" class="digitized-link"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M9.5 2.5h4v4M13.5 2.5 7.5 8.5M12 9.5v3a1 1 0 0 1-1 1H3.5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3"/></svg>Manuscrit numérisé<span class="sr-only"> (nouvel onglet)</span></a>
+              </p>
             </div>
-            <div class="card-buttons vertical">
+            <div class="card-buttons" role="group" aria-label="Éditions du manuscrit B">
               <a href="xii/B_diplomatic.html" class="edition-link">Diplomatique</a>
               <a href="xii/B_normalised.html" class="edition-link">Interprétative</a>
             </div>
           </div>
 
-          <!-- Card V -->
-          <div class="manuscript-card list-style">
+          <div class="manuscript-card">
             <div class="sigle">V</div>
             <div class="description">
-              <a href="https://digi.vatlib.it/view/MSS_Pal.lat.1971/0175" target="_blank" rel="noopener noreferrer" class="digitized-link" title="Voir le manuscrit numérisé">
-                <svg class="icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M9.5 2.5h4v4M13.5 2.5 7.5 8.5M12 9.5v3a1 1 0 0 1-1 1H3.5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3"/></svg> Roma, Biblioteca Apostolica Vaticana, palatino latino 1971<span class="sr-only"> (nouvel onglet)</span>
-              </a>
+              <p class="ms-place">Città del Vaticano, Biblioteca Apostolica Vaticana</p>
+              <p class="ms-shelfmark">Pal. lat. 1971</p>
+              <p class="ms-meta">
+                <span class="ms-extent" data-ms="V">ff. 85r–90v</span>
+                <span class="ms-verses" data-ms="V">1 156 vers</span>
+                <a href="https://digi.vatlib.it/view/MSS_Pal.lat.1971/0175" target="_blank" rel="noopener noreferrer" class="digitized-link"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M9.5 2.5h4v4M13.5 2.5 7.5 8.5M12 9.5v3a1 1 0 0 1-1 1H3.5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3"/></svg>Manuscrit numérisé<span class="sr-only"> (nouvel onglet)</span></a>
+              </p>
             </div>
-            <div class="card-buttons vertical">
+            <div class="card-buttons" role="group" aria-label="Éditions du manuscrit V">
               <a href="xii/V_diplomatic.html" class="edition-link">Diplomatique</a>
               <a href="xii/V_normalised.html" class="edition-link">Interprétative</a>
             </div>
           </div>
 
-          <!-- Card C -->
-          <div class="manuscript-card list-style">
+          <div class="manuscript-card unavailable">
             <div class="sigle">C</div>
             <div class="description">
-              <a href="https://gallica.bnf.fr/ark:/12148/btv1b104650798/" target="_blank" rel="noopener noreferrer" class="digitized-link" title="Voir le manuscrit numérisé">
-                <svg class="icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M9.5 2.5h4v4M13.5 2.5 7.5 8.5M12 9.5v3a1 1 0 0 1-1 1H3.5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3"/></svg> Paris, Bibliothèque Nationale de France, fr. 12562<span class="sr-only"> (nouvel onglet)</span>
-              </a>
+              <p class="ms-place">Paris, Bibliothèque nationale de France</p>
+              <p class="ms-shelfmark">français 12562</p>
+              <p class="ms-meta">
+                <a href="https://gallica.bnf.fr/ark:/12148/btv1b104650798/" target="_blank" rel="noopener noreferrer" class="digitized-link"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M9.5 2.5h4v4M13.5 2.5 7.5 8.5M12 9.5v3a1 1 0 0 1-1 1H3.5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3"/></svg>Manuscrit numérisé<span class="sr-only"> (nouvel onglet)</span></a>
+              </p>
             </div>
-            <div class="card-buttons vertical muted">
-              Édition non disponible 
-            </div>
+            <p class="card-buttons muted">Édition non disponible</p>
           </div>
         </div>
 

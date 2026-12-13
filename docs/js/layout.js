@@ -1,10 +1,11 @@
-// Every page: measure the sticky bars and tell the CSS how much room they take.
+// Every page: measure the sticky bar and tell the CSS how much room it takes.
 //
+// --header-height  height of the bar at the top (it wraps to two rows on
+//                  phones, and when the title is long)
 // --sticky-offset  height covered at the top of the screen once the page is
 //                  scrolled (used by anchors, the folio sidebar and labels)
-// --top-bars-top   on phones the site header scrolls away and only the title
-//                  bar stays: the bars stick at minus the header's height
-// --strip-height   on phones, the height of the horizontal folio strip
+// --strip-height   on phones without JavaScript, the height of the horizontal
+//                  folio strip (with this script, the "Folio" menu replaces it)
 //
 // Without this script, style.css falls back to the desktop sizes.
 (() => {
@@ -17,27 +18,17 @@
 
   function measure() {
     const header = document.querySelector("header");
-    const bar = document.getElementById("edition-title");
     const strip = document.getElementById("page-index");
     const h = header ? header.offsetHeight : 0;
-    const b = bar ? bar.offsetHeight : 0;
     px("--header-height", h);
-    px("--edition-title-height", b);
-    if (phone.matches) {
-      px("--sticky-offset", b);          // only the title bar stays (0 if none)
-      px("--top-bars-top", -h);
-      px("--strip-height", strip ? strip.offsetHeight : 0);
-    } else {
-      px("--sticky-offset", h + b);
-      px("--top-bars-top", 0);
-      px("--strip-height", 0);
-    }
+    px("--sticky-offset", h);
+    px("--strip-height", phone.matches && strip ? strip.offsetHeight : 0);
   }
 
   measure();
   if ("ResizeObserver" in window) {
     const ro = new ResizeObserver(measure);
-    ["header", "#edition-title", "#page-index"].forEach((sel) => {
+    ["header", "#page-index"].forEach((sel) => {
       const el = document.querySelector(sel);
       if (el) ro.observe(el);
     });

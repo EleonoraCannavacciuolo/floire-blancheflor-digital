@@ -26,7 +26,7 @@ pip install "saxonche~=13.1" "fonttools[woff]~=4.0"
 python build.py
 ```
 
-`python build.py --check` vérifie, sans rien modifier, que les pages publiées correspondent bien aux sources. Elle vérifie aussi que les polices du site contiennent tous les caractères employés. Cette vérification est aussi exécutée automatiquement par GitHub à chaque modification (onglet *Actions*).
+`python build.py --check` vérifie, sans rien modifier, que les pages publiées correspondent bien aux sources. Elle vérifie aussi que les polices du site contiennent tous les caractères employés. Les folios et le nombre de vers indiqués sur les fiches des manuscrits (`docs/xii.html`, `docs/xiii.html`) sont eux aussi recalculés à partir du TEI par `python build.py` et vérifiés par `--check`. Cette vérification est aussi exécutée automatiquement par GitHub à chaque modification (onglet *Actions*).
 
 ### Les éditions viennent des fichiers LaTeX
 
@@ -60,7 +60,7 @@ Si un fichier LaTeX contient une commande que le script ne connaît pas, il s'ar
 
 ### Polices
 
-Le site utilise la police Junicode (Peter S. Baker, licence SIL Open Font License 1.1). Les fichiers complets sont dans `fonts/` ; `python build.py` en tire des copies allégées au format WOFF2 dans `docs/fonts/`, qui ne gardent que les alphabets latins, les signes diacritiques, les lettres médiévales et tous les caractères présents dans les fichiers TEI. Si un nouveau caractère spécial apparaît dans le TEI, il suffit de relancer `python build.py`.
+Le site utilise la police Junicode (Peter S. Baker, licence SIL Open Font License 1.1). Les fichiers complets sont dans `fonts/` ; `python build.py` en tire des copies allégées au format WOFF2 dans `docs/fonts/`, qui ne gardent que les alphabets latins, les signes diacritiques, les lettres médiévales et tous les caractères présents dans les fichiers TEI. Si un nouveau caractère spécial apparaît dans le TEI, il suffit de relancer `python build.py`. Junicode sert aux textes, aux titres et à la présentation de la page d'accueil ; l'interface (menus, boutons, étiquettes, numéros de vers et de folio) utilise Source Sans 3 (Adobe, licence SIL Open Font License 1.1, voir `docs/fonts/SourceSans3-OFL.txt`), dont les fichiers WOFF2 dans `docs/fonts/` sont repris tels quels et ne sont pas régénérés par `build.py`.
 
 ## Licence
 

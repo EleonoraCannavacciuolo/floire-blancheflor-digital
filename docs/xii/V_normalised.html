@@ -5,26 +5,39 @@
       <meta name="viewport" content="width=device-width, initial-scale=1">
       <title>Édition interprétative du manuscrit BAV, pal. lat. 1971 · Floire et Blancheflor</title>
       <link rel="preload" href="../fonts/Junicode.woff2" as="font" type="font/woff2" crossorigin="anonymous">
-      <link rel="stylesheet" href="../style.css"><script src="../js/layout.js" defer=""></script></head>
+      <link rel="preload" href="../fonts/SourceSans3.woff2" as="font" type="font/woff2" crossorigin="anonymous"><script src="../js/theme.js"></script><link rel="stylesheet" href="../style.css"><script src="../js/layout.js" defer=""></script><script src="../js/menu.js" defer=""></script></head>
    <body>
       <div class="wrapper">
-         <div id="top-bars"><a class="skip-link" href="#edition-text">Aller au texte</a><header>
-               <h1><a href="../index.html"><em>Floire et Blancheflor</em></a></h1>
-               <nav>
-                  <ul>
-                     <li><a href="../xii.html" aria-current="true">Première version</a></li>
-                     <li><a href="../xiii.html">Seconde version</a></li>
-                  </ul>
-               </nav>
+         <div id="top-bars"><a class="skip-link" href="#edition-text">Aller au texte</a><header class="site-bar">
+               <details class="site-menu">
+                  <summary title="Menu"><span class="burger" aria-hidden="true"></span><span class="sr-only">Menu</span></summary>
+                  <div class="menu-panel">
+                     <nav aria-label="Le texte">
+                        <h2 class="menu-heading">Le texte</h2>
+                        <ul>
+                           <li><a href="../index.html">Accueil</a></li>
+                           <li><a href="../xii.html" aria-current="true">Première version <small>A · B · V · synoptique</small></a></li>
+                           <li><a href="../xiii.html">Seconde version <small>D</small></a></li>
+                        </ul>
+                     </nav>
+                     <section class="menu-display" aria-label="Affichage">
+                        <h2 class="menu-heading">Affichage</h2>
+                        <div class="menu-row theme-item"><span id="theme-label">Mode sombre</span><button type="button" id="theme-switch" class="switch theme-switch" role="switch" aria-checked="false" aria-labelledby="theme-label"></button></div>
+                     </section>
+                     <section aria-label="Ce manuscrit">
+                        <h2 class="menu-heading">Ce manuscrit</h2>
+                        <ul>
+                           <li><a href="https://digi.vatlib.it/view/MSS_Pal.lat.1971/0175" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                                    <path d="M9.5 2.5h4v4M13.5 2.5 7.5 8.5M12 9.5v3a1 1 0 0 1-1 1H3.5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3"></path></svg>Manuscrit numérisé <small>DigiVatLib</small><span class="sr-only"> (nouvel onglet)</span></a></li>
+                           <li><a href="https://github.com/EleonoraCannavacciuolo/floire-blancheflor-digital/blob/main/files_xml/V_normalised.xml" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                                    <path d="M9.5 2.5h4v4M13.5 2.5 7.5 8.5M12 9.5v3a1 1 0 0 1-1 1H3.5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3"></path></svg>Fichier XML-TEI <small>GitHub</small><span class="sr-only"> (nouvel onglet)</span></a></li>
+                        </ul>
+                     </section>
+                  </div>
+               </details>
+               <h1 class="bar-title"><a href="../index.html"><em>Floire et Blancheflor</em></a><span class="bar-context"><span class="sr-only">, </span><span class="context-full">Édition interprétative du manuscrit BAV, pal. lat. 1971</span><span class="context-short" aria-hidden="true"><b>V</b> · BAV, pal. lat. 1971</span></span></h1>
+               <div class="bar-tools"><a href="V_diplomatic.html" class="view-link">Édition diplomatique</a></div>
             </header>
-            <div id="edition-title">
-               <h2>Édition interprétative du manuscrit BAV, pal. lat. 1971</h2>
-               <ul>
-                  <li><a href="V_diplomatic.html" class="button-link">Édition diplomatique</a></li>
-                  <li><a href="https://digi.vatlib.it/view/MSS_Pal.lat.1971/0175" target="_blank" rel="noopener noreferrer" class="button-link">Manuscrit numérisé<span class="sr-only"> (nouvel onglet)</span></a></li>
-                  <li><a href="https://github.com/EleonoraCannavacciuolo/floire-blancheflor-digital/blob/main/files_xml/V_normalised.xml" target="_blank" rel="noopener noreferrer" class="button-link">XML-TEI<span class="sr-only"> (nouvel onglet)</span></a></li>
-               </ul>
-            </div>
          </div>
          <div class="with-sidebar">
             <main id="edition-text">
