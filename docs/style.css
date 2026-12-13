@@ -1266,6 +1266,113 @@ footer .footer-links a:hover img {
   color: var(--color-secondary);
 }
 
+/* home page: "Citer ce site" and "Licence", below the presentation */
+.about {
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--color-rule);
+  hyphens: none;
+}
+
+.about h3 {
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  margin: 1.8rem 0 0.6rem;
+  text-align: left;
+}
+
+.about h3:first-child {
+  margin-top: 0;
+}
+
+.cite-box {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  background: var(--color-panel);
+  border: 1px solid var(--color-border);
+  border-left: 3px solid var(--color-accent);
+  border-radius: 4px;
+  padding: 0.8rem 1rem;
+}
+
+.cite-box p,
+.cite-box pre {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.cite-box cite {
+  font-style: normal;
+}
+
+.cite-box pre {
+  font-size: 0.8rem;
+  overflow-x: auto;
+}
+
+.copy-button {
+  flex: none;
+  font: inherit;
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  background: none;
+  color: inherit;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  padding: 0.25rem 0.7rem;
+  cursor: pointer;
+}
+
+.copy-button:hover {
+  border-color: currentColor;
+}
+
+.bibtex {
+  margin-top: 0.6rem;
+}
+
+.bibtex summary {
+  cursor: pointer;
+  font-family: var(--font-ui);
+  font-size: 0.9rem;
+  color: var(--color-muted);
+  margin-bottom: 0.4rem;
+}
+
+.cite-hint {
+  font-size: 0.92em;
+  color: var(--color-muted);
+}
+
+.licence {
+  display: flex;
+  gap: 0.9rem;
+  align-items: flex-start;
+}
+
+.licence p {
+  margin: 0 0 0.6rem;
+}
+
+.cc-badge {
+  flex: none;
+  width: 64px;
+  height: 22px;
+  margin-top: 0.15rem;
+}
+
+footer .footer-licence {
+  color: inherit;
+  white-space: nowrap;
+}
+
 /*==========================================
   Narrow screens
 ==========================================*/
@@ -1283,6 +1390,12 @@ footer .footer-links a:hover img {
 @media screen and (max-width: 700px) {
   body {
     font-size: 1em;
+  }
+
+  /* home page: the CC badge goes above the licence text */
+  .licence {
+    flex-direction: column;
+    gap: 0.5rem;
   }
 
   /* the bar: ≡ and the title (two lines) on the first row, the folio menu
@@ -1534,6 +1647,8 @@ footer .footer-links a:hover img {
   #scrollToTop,
   .tap-tip,
   footer .footer-links,
+  .copy-button,
+  .bibtex,
   .edition-link,
   .synoptic-link {
     display: none !important;

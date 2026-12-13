@@ -1,4 +1,4 @@
-# *Floire et Blancheflor* : une archive numérique
+# *Floire et Blancheflor* : archive numérique
 
 
 
@@ -66,21 +66,28 @@ Le site utilise la police Junicode (Peter S. Baker, licence SIL Open Font Licens
 
 [![CC BY 4.0][cc-by-image]][cc-by]
 
- ## Pour citer ce projet
+Les transcriptions diplomatiques, les éditions interprétatives, les fichiers XML-TEI (`files_xml/`) et LaTeX (`files_tex/`), le schéma (`schema/`) et les textes du site sont publiés sous licence [Creative Commons Attribution 4.0 International][cc-by] (voir `LICENSE`).
 
-Eleonora Cannavacciuolo, *'Floire et Blancheflor' : une archive numérique*, Genève, Université de Genève.
+Le code (`build.py`, `tex2tei.py`, `transformation_scripts/`, `.github/`, `docs/js/` et `docs/style.css`) est distribué sous licence MIT (voir `LICENSE-MIT`).
+
+Les polices Junicode et Source Sans 3 restent sous leur propre licence (SIL Open Font License 1.1, voir plus haut). Les logos de l’Université de Genève et de l’Università degli Studi di Napoli Federico II appartiennent à ces institutions et ne sont couverts par aucune de ces licences. Les numérisations des manuscrits, vers lesquelles le site renvoie, appartiennent à la Bibliothèque nationale de France et à la Biblioteca Apostolica Vaticana.
+
+## Pour citer ce projet
+
+Eleonora Cannavacciuolo, *Floire et Blancheflor : archive numérique*, Genève, Université de Genève, 2025, https://eleonoracannavacciuolo.github.io/floire-blancheflor-digital/.
 
 ```bibtex
 @misc{digFB,
-  author={Cannavacciuolo, Eleonora},
-  title={'Floire et Blancheflor' : une archive numérique},
-  address={Genève},
-  publisher={Université de Genève},
-  url={https://eleonoracannavacciuolo.github.io/floire-blancheflor-digital},
+  author    = {Cannavacciuolo, Eleonora},
+  title     = {{Floire et Blancheflor} : archive numérique},
+  address   = {Genève},
+  publisher = {Université de Genève},
+  year      = {2025},
+  url       = {https://eleonoracannavacciuolo.github.io/floire-blancheflor-digital/},
 }
 ```
 
-[cc-by]: http://creativecommons.org/licenses/by/4.0/
+Le fichier `CITATION.cff` contient les mêmes informations : GitHub s’en sert pour le bouton « Cite this repository ». La page d’accueil du site les reprend aussi, dans la section « Citer ce site ».
+
+[cc-by]: https://creativecommons.org/licenses/by/4.0/deed.fr
 [cc-by-image]: https://i.creativecommons.org/l/by/4.0/88x31.png
-    
-    

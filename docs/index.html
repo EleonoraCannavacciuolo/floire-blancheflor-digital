@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="style.css" />
     <script src="js/layout.js" defer></script>
     <script src="js/menu.js" defer></script>
+    <script src="js/cite.js" defer></script>
 </head>
 <body>
     <a class="skip-link" href="#contenu">Aller au contenu</a>
@@ -53,12 +54,46 @@
             </p>
 
             <p>Pour signaler une erreur ou donner un conseil&nbsp;: <a href="mailto:eleonora.cannavacciuolo@unige.ch">eleonora.cannavacciuolo@unige.ch</a></p>
+
+            <section class="about" aria-labelledby="cite-heading">
+                <h3 id="cite-heading">Citer ce site</h3>
+                <div class="cite-box">
+                    <p id="cite-text">Eleonora Cannavacciuolo, <cite><em>Floire et Blancheflor</em>&nbsp;: archive numérique</cite>, Genève, Université de Genève, 2025, https://eleonoracannavacciuolo.github.io/floire-blancheflor-digital/ (<span data-today="text">date de consultation</span>).</p>
+                    <button type="button" class="copy-button" data-copy="cite-text" hidden>Copier</button>
+                </div>
+                <details class="bibtex">
+                    <summary>BibTeX</summary>
+                    <div class="cite-box">
+            <pre id="cite-bibtex">@misc{digFB,
+  author    = {Cannavacciuolo, Eleonora},
+  title     = {{Floire et Blancheflor} : archive numérique},
+  address   = {Genève},
+  publisher = {Université de Genève},
+  year      = {2025},
+  url       = {https://eleonoracannavacciuolo.github.io/floire-blancheflor-digital/},
+  urldate   = {<span data-today="iso">AAAA-MM-JJ</span>}
+}</pre>
+                        <button type="button" class="copy-button" data-copy="cite-bibtex" hidden>Copier</button>
+                    </div>
+                </details>
+                <p class="cite-hint">Pour citer une transcription en particulier, précisez le manuscrit, le type de transcription et le folio, par exemple&nbsp;: «&nbsp;Eleonora Cannavacciuolo, <em>Floire et Blancheflor</em>&nbsp;: archive numérique, ms.&nbsp;A (BnF, fr.&nbsp;375), transcription diplomatique, f.&nbsp;248r&nbsp;».</p>
+
+                <h3>Licence</h3>
+                <div class="licence">
+                    <svg class="cc-badge" viewBox="0 0 64 22" role="img" aria-label="CC BY 4.0"><rect x="0.5" y="0.5" width="63" height="21" rx="3" fill="none" stroke="currentColor"/><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.4"/><text x="11" y="14.2" font-size="8" text-anchor="middle" fill="currentColor" font-family="sans-serif" font-weight="700">cc</text><text x="40" y="15" font-size="10.5" text-anchor="middle" fill="currentColor" font-family="sans-serif" font-weight="700">BY 4.0</text></svg>
+                    <div>
+                        <p>Les transcriptions diplomatiques, les éditions interprétatives et les fichiers XML-TEI sont publiés sous licence <a href="https://creativecommons.org/licenses/by/4.0/deed.fr" rel="license noopener noreferrer" target="_blank">Creative Commons Attribution 4.0 International (CC&nbsp;BY&nbsp;4.0)<span class="sr-only"> (nouvel onglet)</span></a>&nbsp;: vous pouvez les copier, les redistribuer et les adapter, à condition de citer la source.</p>
+                        <p>Le code du site (scripts de conversion, feuilles XSLT, JavaScript et CSS) est distribué sous <a href="https://github.com/EleonoraCannavacciuolo/floire-blancheflor-digital/blob/main/LICENSE-MIT" target="_blank" rel="noopener noreferrer">licence MIT<span class="sr-only"> (nouvel onglet)</span></a>.</p>
+                        <p>Les numérisations des manuscrits, consultables sur Gallica et DigiVatLib, appartiennent à la Bibliothèque nationale de France et à la Biblioteca Apostolica Vaticana et relèvent de leurs propres conditions d’utilisation.</p>
+                    </div>
+                </div>
+            </section>
         </section>
     </main>
 
     <footer>
         <div class="footer-content">
-            <p>© 2025 Eleonora Cannavacciuolo, Université de Genève</p>
+            <p>© 2025 Eleonora Cannavacciuolo, Université de Genève · <a href="https://creativecommons.org/licenses/by/4.0/deed.fr" rel="license noopener noreferrer" target="_blank" class="footer-licence">CC BY 4.0<span class="sr-only"> (licence, nouvel onglet)</span></a></p>
             <div class="footer-links">
                 <a href="https://github.com/eleonoracannavacciuolo/floire-blancheflor-digital" target="_blank" rel="noopener noreferrer" title="Dépôt GitHub du projet">
                     <img src="assets/github-mark-white.svg" alt="Dépôt GitHub du projet"/><span class="sr-only"> (nouvel onglet)</span>

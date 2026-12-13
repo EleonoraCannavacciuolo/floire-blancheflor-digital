@@ -161,7 +161,7 @@
   <xsl:template name="site-footer">
     <footer>
       <div class="footer-content">
-        <p>© 2025 Eleonora Cannavacciuolo, Université de Genève</p>
+        <p>© 2025 Eleonora Cannavacciuolo, Université de Genève · <a href="https://creativecommons.org/licenses/by/4.0/deed.fr" rel="license noopener noreferrer" target="_blank" class="footer-licence">CC BY 4.0<span class="sr-only"> (licence, nouvel onglet)</span></a></p>
         <div class="footer-links">
           <a href="{$repository}" target="_blank" rel="noopener noreferrer" title="Dépôt GitHub du projet">
             <img src="{$root}assets/github-mark-white.svg" alt="Dépôt GitHub du projet"/><span class="sr-only"> (nouvel onglet)</span>
