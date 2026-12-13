@@ -44,6 +44,7 @@
       <title><xsl:value-of select="$edition-title"/> · <xsl:value-of select="$site-title"/></title>
       <link rel="preload" href="{$root}fonts/Junicode.woff2" as="font" type="font/woff2" crossorigin="anonymous"/>
       <link rel="preload" href="{$root}fonts/SourceSans3.woff2" as="font" type="font/woff2" crossorigin="anonymous"/>
+      <script src="{$root}js/theme.js"></script>
       <link rel="stylesheet" href="{$root}style.css"/>
       <script src="{$root}js/layout.js" defer=""></script>
     </head>
@@ -63,6 +64,9 @@
           <li><a href="{$root}xiii.html">
             <xsl:if test="$manuscriptCode = 'D'"><xsl:attribute name="aria-current">true</xsl:attribute></xsl:if>
             <xsl:text>Seconde version</xsl:text></a></li>
+          <!-- light / dark colours, js/theme.js (hidden without JavaScript) -->
+          <li class="theme-item"><button type="button" id="theme-switch" class="theme-switch" role="switch"
+                  aria-checked="false" title="Mode sombre"><span class="sr-only">Mode sombre</span></button></li>
         </ul>
       </nav>
     </header>

@@ -276,6 +276,61 @@ nav ul li a:hover {
   text-decoration: underline;
 }
 
+/* light / dark switch (js/theme.js): small and quiet, at the end of the
+   menu; hidden without JavaScript (theme.js sets data-theme) */
+.theme-item {
+  display: flex;
+  align-items: center;
+}
+
+html:not([data-theme]) .theme-item {
+  display: none;
+}
+
+.theme-switch {
+  position: relative;
+  width: 2em;
+  height: 1.1em;
+  padding: 0;
+  border: 1.5px solid currentColor;
+  border-radius: 1em;
+  background: transparent;
+  color: inherit;
+  opacity: 0.55;
+  cursor: pointer;
+  font-size: 1em;
+  transition: opacity 0.15s;
+}
+
+.theme-switch:hover,
+.theme-switch:focus-visible {
+  opacity: 1;
+}
+
+.theme-switch::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0.16em;
+  width: 0.62em;
+  height: 0.62em;
+  border-radius: 50%;
+  background: currentColor;
+  transform: translateY(-50%);
+  transition: transform 0.15s;
+}
+
+.theme-switch[aria-checked="true"]::before {
+  transform: translate(0.9em, -50%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-switch,
+  .theme-switch::before {
+    transition: none;
+  }
+}
+
 /* the page (or the version of the edition) being read */
 nav a[aria-current] {
   text-decoration: underline;
@@ -1208,8 +1263,16 @@ footer .footer-links a:hover img {
 /*==========================================
   Dark mode: follows the reader's system setting
 ==========================================*/
-@media screen and (prefers-color-scheme: dark) {
-  :root {
+/* Dark colours: chosen with the switch in the header, or the system setting
+   when the reader has not chosen (js/theme.js sets data-theme on <html>).
+   Screen only: printing stays black on white. */
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+@media screen {
+  :root[data-theme="dark"] {
+    color-scheme: dark;
     --color-primary: #e4e1ec;
     --color-secondary: #b9b5cc;
     --color-background: #1e1c28;
@@ -1229,9 +1292,9 @@ footer .footer-links a:hover img {
     --color-rubric: #e58c8c;
   }
 
-  .manuscript-card.list-style,
-  .synoptic .column,
-  .position-label {
+  [data-theme="dark"] .manuscript-card.list-style,
+  [data-theme="dark"] .synoptic .column,
+  [data-theme="dark"] .position-label {
     box-shadow: none;
   }
 }
