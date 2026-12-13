@@ -821,7 +821,8 @@ footer {
   background-color: var(--color-bar);
   color: var(--color-on-bar);
   text-align: center;
-  padding: 10px;
+  /* same side margins as the header: the two bars line up */
+  padding: 10px 20px;
   font-size: 0.9em;
   position: relative;
 }
@@ -830,9 +831,6 @@ footer .footer-content {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 20px;
 }
 
 footer .footer-links {
@@ -1272,10 +1270,13 @@ footer .footer-links a:hover img {
     font-size: 0.9em;
   }
 
+  footer {
+    padding: 10px 12px;
+  }
+
   footer .footer-content {
     flex-direction: column;
     gap: 0.4em;
-    padding: 0;
   }
 
   #scrollToTop {
@@ -1285,7 +1286,7 @@ footer .footer-links a:hover img {
 }
 
 /*==========================================
-  Dark mode: follows the reader's system setting
+  Dark mode: the switch in the header, or the system setting
 ==========================================*/
 /* Dark colours: chosen with the switch in the header, or the system setting
    when the reader has not chosen (js/theme.js sets data-theme on <html>).
