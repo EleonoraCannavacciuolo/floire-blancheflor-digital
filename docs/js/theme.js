@@ -2,7 +2,7 @@
 //
 // Loaded in <head>, before the page is drawn, so a dark page never flashes
 // light. Without a choice of the reader the page follows the system setting;
-// the switch in the header (#theme-switch) makes a choice, which is kept in
+// the switch in the ≡ menu (#theme-switch) makes a choice, which is kept in
 // localStorage for the next pages and visits. Without JavaScript the switch
 // stays hidden and the page is light.
 (() => {

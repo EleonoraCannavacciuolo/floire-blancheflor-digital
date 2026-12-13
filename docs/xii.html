@@ -9,20 +9,31 @@
     <script src="js/theme.js"></script>
     <link rel="stylesheet" href="style.css" />
     <script src="js/layout.js" defer></script>
+    <script src="js/menu.js" defer></script>
 </head>
 <body>
     <a class="skip-link" href="#contenu">Aller au contenu</a>
     <div class="wrapper">
-    <header>
-          <h1><a href="index.html"><em>Floire et Blancheflor</em></a></h1>
-          <nav>
+    <header class="site-bar">
+      <details class="site-menu">
+        <summary title="Menu"><span class="burger" aria-hidden="true"></span><span class="sr-only">Menu</span></summary>
+        <div class="menu-panel">
+          <nav aria-label="Le texte">
+            <h2 class="menu-heading">Le texte</h2>
             <ul>
-              <li><a href="xii.html" aria-current="page">Première version</a></li>
-              <li><a href="xiii.html">Seconde version</a></li>
-              <li class="theme-item"><button type="button" id="theme-switch" class="theme-switch" role="switch" aria-checked="false" title="Mode sombre"><span class="sr-only">Mode sombre</span></button></li>
+              <li><a href="index.html">Accueil</a></li>
+              <li><a href="xii.html" aria-current="true">Première version <small>A · B · V · synoptique</small></a></li>
+              <li><a href="xiii.html">Seconde version <small>D</small></a></li>
             </ul>
           </nav>
-        </header>
+          <section class="menu-display" aria-label="Affichage">
+            <h2 class="menu-heading">Affichage</h2>
+            <div class="menu-row theme-item"><span id="theme-label">Mode sombre</span><button type="button" id="theme-switch" class="switch theme-switch" role="switch" aria-checked="false" aria-labelledby="theme-label"></button></div>
+          </section>
+        </div>
+      </details>
+      <h1 class="bar-title"><a href="index.html"><em>Floire et Blancheflor</em></a><span class="bar-context"><span class="sr-only">, </span><span class="context-full">Première version</span><span class="context-short" aria-hidden="true">Première version</span></span></h1>
+    </header>
 
     <main id="contenu">
       <section>

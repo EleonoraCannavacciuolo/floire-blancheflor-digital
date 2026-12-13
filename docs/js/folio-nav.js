@@ -9,12 +9,12 @@
     links.set(decodeURIComponent(a.getAttribute("href").slice(1)), a);
   });
 
-  // Phones: a "Folio" menu at the start of the title bar replaces the sidebar
-  // (style.css hides the sidebar only when this menu exists).
+  // Phones: a "Folio" menu in the bar, before the link to the other edition,
+  // replaces the sidebar (style.css hides the sidebar only when this menu exists).
   let picker = null;
-  const bar = document.querySelector("#edition-title ul");
+  const bar = document.querySelector(".site-bar .bar-tools");
   if (bar) {
-    const item = document.createElement("li");
+    const item = document.createElement("div");
     item.className = "folio-picker";
     const label = document.createElement("label");
     label.append("Folio ");

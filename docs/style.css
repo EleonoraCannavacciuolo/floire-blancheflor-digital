@@ -93,12 +93,10 @@
   --color-rubric: darkred;
   color-scheme: light dark;
 
-  /* Heights of the sticky bars. These are the desktop values; js/layout.js
-     replaces them with the measured ones (the bars grow when they wrap). */
-  --header-height: 70px;
-  --edition-title-height: 60px;
-  --sticky-offset: calc(var(--header-height) + var(--edition-title-height));
-  --top-bars-top: 0px;
+  /* Height of the sticky bar. This is the desktop value; js/layout.js
+     replaces it with the measured one (the bar grows when it wraps). */
+  --header-height: 57px;
+  --sticky-offset: var(--header-height);
   --strip-height: 0px;
   /* where the text starts below everything that sticks to the top */
   --content-top: calc(var(--sticky-offset) + var(--strip-height));
@@ -142,7 +140,6 @@ body {
 /* what is set in Junicode rather than in the interface font */
 .line-text,
 .lettrine,
-header h1,
 main section > h2,
 #home-wrapper > p,
 .manuscript-card .sigle {
@@ -209,7 +206,10 @@ sup {
   outline-offset: 2px;
 }
 
-header :focus-visible,
+header > :focus-visible,
+header .bar-title :focus-visible,
+header .bar-tools :focus-visible,
+.site-menu > summary:focus-visible,
 footer :focus-visible,
 #page-index :focus-visible,
 .synoptic h2 :focus-visible {
@@ -227,95 +227,293 @@ footer :focus-visible,
 }
 
 /*==========================================
-  Header and Navigation
+  The bar at the top of every page
 ==========================================*/
+/* ≡ menu, title (with what is being read), and on edition pages the link
+   to the other edition. Sticky; js/layout.js measures its height. */
 header {
   position: sticky;
   top: 0;
   z-index: 1000;
-  min-height: 70px;
+  min-height: 56px;
   background-color: var(--color-bar);
   color: var(--color-on-bar);
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  padding: 0 20px;
+  gap: 0.4em 1rem;
+  padding: 0 20px 0 10px;
   border-bottom: 1px solid var(--color-border);
-}
-
-header h1 {
-  margin: 0;
-  font-size: 1.5em;
 }
 
 header a {
   color: inherit;
-  font-weight: bold;
   text-decoration: none;
 }
 
-header a:hover {
-  text-decoration: underline;
+/* Edition pages: the bar is wrapped in #top-bars (kept for the CSS and
+   scripts that refer to it) */
+#top-bars {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
 }
 
-nav ul {
+#top-bars > header {
+  position: relative;
+}
+
+/* ---- title: "Floire et Blancheflor | A · BnF, fr. 375" ---- */
+.bar-title {
   display: flex;
-  list-style: none;
-  gap: 20px;
+  align-items: baseline;
+  gap: 0.2em 0.9rem;
+  flex: 1 1 auto;
+  min-width: 0;
   margin: 0;
-  padding: 0;
+  font-size: 1em;
+  font-weight: normal;
 }
 
-nav ul li a {
-  color: inherit;
-  font-weight: bold;
-  text-decoration: none;
+.bar-title > a {
+  font-family: var(--font-text);
+  font-size: 1.35em;
+  white-space: nowrap;
 }
 
-nav ul li a:hover {
+.bar-title > a:hover {
   text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
 }
 
-/* light / dark switch (js/theme.js): small and quiet, at the end of the
-   menu; hidden without JavaScript (theme.js sets data-theme) */
-.theme-item {
+.bar-context {
+  min-width: 0;
+  padding-left: 0.9rem;
+  border-left: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  opacity: 0.85;
+}
+
+/* the full edition title is for screen readers and print */
+.context-full {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---- right-hand side: folio menu (phones), the other edition ---- */
+.bar-tools {
   display: flex;
   align-items: center;
+  justify-content: flex-end;
+  gap: 0.8rem;
+  flex: 0 0 auto;
 }
 
-html:not([data-theme]) .theme-item {
+.view-link {
+  padding: 4px 12px;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 35%, transparent);
+  font-size: 0.95em;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+header .view-link:hover {
+  background-color: var(--color-bar-hover);
+}
+
+/* ---- the ≡ menu (a <details>; js/menu.js closes it) ---- */
+.site-menu {
+  flex: 0 0 auto;
+}
+
+.site-menu > summary {
+  position: relative;
+  display: block;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  list-style: none;
+  cursor: pointer;
+}
+
+.site-menu > summary::-webkit-details-marker {
   display: none;
 }
 
-.theme-switch {
-  /* track and knob sizes; the knob carries a sun (light) or a moon (dark) */
+.site-menu > summary:hover,
+.site-menu[open] > summary {
+  background-color: var(--color-bar-hover);
+}
+
+/* three lines, a cross when open */
+.burger,
+.burger::before,
+.burger::after {
+  position: absolute;
+  left: 10px;
+  width: 20px;
+  height: 2px;
+  border-radius: 1px;
+  background-color: currentColor;
+  transition: transform 0.15s, background-color 0.15s;
+}
+
+.burger {
+  top: 19px;
+}
+
+.burger::before,
+.burger::after {
+  content: "";
+  left: 0;
+}
+
+.burger::before {
+  top: -6px;
+}
+
+.burger::after {
+  top: 6px;
+}
+
+.site-menu[open] .burger {
+  background-color: transparent;
+}
+
+.site-menu[open] .burger::before {
+  transform: translateY(6px) rotate(45deg);
+}
+
+.site-menu[open] .burger::after {
+  transform: translateY(-6px) rotate(-45deg);
+}
+
+.menu-panel {
+  position: absolute;
+  left: 10px;
+  top: calc(100% + 4px);
+  z-index: 1100;
+  width: 360px;
+  max-width: calc(100vw - 20px);
+  max-height: calc(100vh - var(--header-height) - 12px);
+  overflow-y: auto;
+  padding: 0.3rem 0;
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+  font-size: 0.95em;
+}
+
+.menu-panel > * {
+  padding: 0.45rem 1rem 0.55rem;
+}
+
+.menu-panel > * + * {
+  border-top: 1px solid var(--color-border);
+}
+
+.menu-heading {
+  margin: 0.2rem 0 0.25rem;
+  font-family: var(--font-ui);
+  font-size: 0.75em;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.menu-panel ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menu-panel a,
+.menu-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  margin: 0 -0.5rem;
+  padding: 0.4rem 0.5rem;
+  border-radius: 6px;
+  color: var(--color-primary);
+  font-weight: 500;
+}
+
+.menu-panel a:hover {
+  background-color: var(--color-panel);
+}
+
+.menu-row {
+  justify-content: space-between;
+  gap: 1em;
+}
+
+.menu-panel small {
+  margin-left: auto;
+  padding-left: 1em;
+  color: var(--color-muted);
+  font-size: 0.85em;
+  font-weight: normal;
+}
+
+/* the page (or the version of the edition) being read */
+.menu-panel a[aria-current] {
+  font-weight: bold;
+  box-shadow: inset 3px 0 0 var(--color-primary);
+}
+
+.menu-panel :focus-visible {
+  outline-color: var(--color-primary);
+  outline-offset: -2px;
+}
+
+/* the switches need JavaScript (theme.js sets data-theme) */
+html:not([data-theme]) .menu-display {
+  display: none;
+}
+
+/* ---- switches: dark mode, abbreviations ---- */
+.switch {
+  /* track and knob sizes; the knob carries an icon cut out of it */
   --track-w: 2.3em;
   --track-h: 1.3em;
   --knob: 1em;
   --gap: 0.1em;
   --border: 1.5px;
   position: relative;
+  flex: 0 0 auto;
   width: var(--track-w);
   height: var(--track-h);
   padding: 0;
   border: var(--border) solid currentColor;
   border-radius: 1em;
   background: transparent;
-  color: inherit;
-  opacity: 0.6;
+  color: var(--color-muted);
   cursor: pointer;
   font-size: 1em;
-  transition: opacity 0.15s;
+  transition: color 0.15s, background-color 0.15s;
 }
 
-.theme-switch:hover,
-.theme-switch:focus-visible {
-  opacity: 1;
+.switch:hover {
+  color: var(--color-primary);
 }
 
-/* the knob, and the icon cut out of it in the colour of the bar */
-.theme-switch::before,
-.theme-switch::after {
+.switch[aria-checked="true"] {
+  color: var(--color-primary);
+}
+
+.switch::before,
+.switch::after {
   content: "";
   position: absolute;
   top: 50%;
@@ -326,15 +524,25 @@ html:not([data-theme]) .theme-item {
   transition: transform 0.15s;
 }
 
-.theme-switch::before {
+.switch::before {
   border-radius: 50%;
   background: currentColor;
 }
 
+/* the icon, in the colour of the menu */
+.switch::after {
+  background: var(--color-surface);
+  -webkit-mask: var(--icon, none) center / 78% no-repeat;
+  mask: var(--icon, none) center / 78% no-repeat;
+}
+
+.switch[aria-checked="true"]::before,
+.switch[aria-checked="true"]::after {
+  transform: translate(calc(var(--track-w) - 2 * var(--border) - var(--knob) - 2 * var(--gap)), -50%);
+}
+
+/* dark mode: a sun, or a moon */
 .theme-switch::after {
-  background: var(--color-bar);
-  -webkit-mask: var(--icon) center / 78% no-repeat;
-  mask: var(--icon) center / 78% no-repeat;
   --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round'%3E%3Ccircle cx='8' cy='8' r='2.8' fill='%23000' stroke='none'/%3E%3Cpath d='M8 1.2v1.6M8 13.2v1.6M1.2 8h1.6M13.2 8h1.6M3.2 3.2l1.1 1.1M11.7 11.7l1.1 1.1M3.2 12.8l1.1-1.1M11.7 4.3l1.1-1.1'/%3E%3C/svg%3E");
 }
 
@@ -342,74 +550,25 @@ html:not([data-theme]) .theme-item {
   --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23000' d='M10.6 1.6a6.6 6.6 0 1 0 3.8 10.1A5.4 5.4 0 0 1 10.6 1.6z'/%3E%3C/svg%3E");
 }
 
-.theme-switch[aria-checked="true"]::before,
-.theme-switch[aria-checked="true"]::after {
-  transform: translate(calc(var(--track-w) - 2 * var(--border) - var(--knob) - 2 * var(--gap)), -50%);
+/* abbreviations: a plain knob when off, a tick when on */
+#toggle-abbreviations[aria-checked="false"]::after {
+  content: none;
+}
+
+/* abbreviations: a tick when on */
+#toggle-abbreviations[aria-checked="true"]::after {
+  --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 8.5l3 3 6-7'/%3E%3C/svg%3E");
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .theme-switch,
-  .theme-switch::before,
-  .theme-switch::after {
+  .switch,
+  .switch::before,
+  .switch::after,
+  .burger,
+  .burger::before,
+  .burger::after {
     transition: none;
   }
-}
-
-/* the page (or the version of the edition) being read */
-nav a[aria-current] {
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.3em;
-}
-
-/*==========================================
-  Sticky Edition Title
-==========================================*/
-/* Edition pages: the header and the title bar stick as one block */
-#top-bars {
-  position: sticky;
-  top: var(--top-bars-top);
-  z-index: 1000;
-}
-
-#top-bars > header,
-#top-bars > #edition-title {
-  position: relative;
-  top: auto;
-}
-
-#edition-title {
-  position: sticky;
-  top: var(--header-height);
-  z-index: 950;
-  min-height: 60px;
-  background-color: var(--color-background);
-  padding: 0 0.5em;
-  border-bottom: 1px solid var(--color-border);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  white-space: nowrap;
-  overflow-x: auto;
-  gap: 1em;
-  margin: 0; /* reset all margin */
-}
-
-#edition-title > h2 {
-  margin: 0;
-  font-weight: bold;
-  font-size: 1.1em;
-  line-height: inherit;
-  flex-shrink: 0;
-}
-
-#edition-title ul {
-  display: flex;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  gap: 10px;
-  flex-wrap: nowrap;
 }
 
 /*==========================================
@@ -472,6 +631,15 @@ nav a[aria-current] {
   border-radius: 5px;
   background-color: var(--color-surface);
   color: var(--color-primary);
+}
+
+/* in the bar (phones) */
+header .folio-picker label {
+  color: inherit;
+}
+
+header .folio-picker select {
+  border-color: transparent;
 }
 
 /* folio currently being read (set by js/folio-nav.js) */
@@ -708,49 +876,6 @@ main a:hover {
 .transposed-active {
   background-color: var(--color-mark);
   border-radius: 2px;
-}
-
-/* "Abréviations" button in the title bar (js/edition.js) */
-button.button-link {
-  border: none;
-  font-family: inherit;
-  line-height: inherit;
-  cursor: pointer;
-}
-
-#toggle-abbreviations {
-  background-color: transparent;
-  color: var(--color-primary);
-  box-shadow: inset 0 0 0 2px var(--color-primary);
-}
-
-#toggle-abbreviations::before {
-  content: "";
-  display: inline-block;
-  width: 0.75em;
-  height: 0.75em;
-  margin-right: 0.45em;
-  border: 2px solid currentColor;
-  border-radius: 2px;
-  vertical-align: -0.05em;
-}
-
-#toggle-abbreviations:hover {
-  background-color: var(--color-panel);
-}
-
-button.button-link[aria-pressed="true"] {
-  background-color: var(--color-accent);
-  color: var(--color-on-accent);
-}
-
-#toggle-abbreviations[aria-pressed="true"]::before {
-  content: "✓";
-  width: auto;
-  height: auto;
-  border-color: transparent;
-  line-height: 1;
-  font-weight: bold;
 }
 
 .show-abbreviations .abbreviation {
@@ -1134,20 +1259,6 @@ footer .footer-links a:hover img {
     width: 100%;
   }
 
-  #edition-title {
-    flex-wrap: wrap;
-    white-space: normal;
-    row-gap: 0.4em;
-    padding: 0.5em;
-  }
-
-  #edition-title ul {
-    flex-wrap: wrap;
-    /* stay right-aligned when wrapped below the title, so the buttons
-       keep their place when switching between the two views */
-    margin-left: auto;
-    justify-content: flex-end;
-  }
 }
 
 /* Phones */
@@ -1156,64 +1267,57 @@ footer .footer-links a:hover img {
     font-size: 1em;
   }
 
-  /* header: two short rows, and it scrolls away (see js/layout.js) */
+  /* the bar: ≡ and the title (two lines) on the first row, the folio menu
+     and the other edition on the second, right-aligned so that the link
+     to the other edition keeps its place */
   header {
-    position: static;
+    flex-wrap: wrap;
     min-height: 0;
-    flex-wrap: wrap;
-    gap: 0.2em 1em;
-    padding: 0.5em 12px;
+    padding: 6px 12px 8px 4px;
+    gap: 0.3rem 0.6rem;
   }
 
-  header h1 {
-    font-size: 1.25em;
+  .bar-title {
+    flex-direction: column;
+    gap: 0;
   }
 
-  nav ul {
-    gap: 0.4em 1em;
-    flex-wrap: wrap;
+  .bar-title > a {
+    font-size: 1.15em;
+  }
+
+  .bar-context {
+    padding-left: 0;
+    border-left: none;
     font-size: 0.85em;
-  }
-
-  /* title bar: one line of title, one scrolling row of buttons */
-  #edition-title {
-    min-height: 0;
-    flex-wrap: wrap;
-    padding: 0.4em 12px;
-    row-gap: 0.3em;
-  }
-
-  #edition-title > h2 {
-    flex: 1 1 100%;
-    font-size: 0.95em;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  #edition-title ul {
-    flex-wrap: nowrap;
-    margin-left: 0;
-    justify-content: flex-start;
-    overflow-x: auto;
-    scrollbar-width: none;
     max-width: 100%;
-    gap: 6px;
   }
 
-  #edition-title .button-link {
+  .bar-tools {
+    flex: 1 1 100%;
+    gap: 0.6rem;
+  }
+
+  .view-link {
     font-size: 0.8em;
-    padding: 4px 9px;
+    padding: 3px 10px;
   }
 
-  /* folio sidebar → the "Folio" menu in the title bar (js/folio-nav.js);
-     without JavaScript, a horizontal strip under the title bar */
+  .menu-panel {
+    left: 6px;
+    right: 6px;
+    width: auto;
+    max-width: none;
+  }
+
+  /* folio sidebar → the "Folio" menu in the bar (js/folio-nav.js);
+     without JavaScript, a horizontal strip under the bar */
   .has-folio-picker #page-index {
     display: none;
   }
 
   .has-folio-picker .folio-picker {
-    display: list-item;
+    display: block;
   }
 
   .with-sidebar {
@@ -1406,8 +1510,8 @@ footer .footer-links a:hover img {
 
   /* everything that is for clicking, not reading */
   .skip-link,
-  header nav,
-  #edition-title ul,
+  .site-menu,
+  .bar-tools,
   #page-index,
   #scrollToTop,
   .tap-tip,
@@ -1417,32 +1521,48 @@ footer .footer-links a:hover img {
     display: none !important;
   }
 
-  /* bars become a plain title block at the top of the first page */
+  /* the bar becomes a plain title block at the top of the first page:
+     the site title, then the full title of the edition */
   #top-bars,
-  header,
-  #edition-title {
+  header {
     position: static !important;
+    display: block;
     min-height: 0;
     background: none;
     color: #000;
     border: 0;
     padding: 0;
-    overflow: visible;
-  }
-
-  header h1 {
-    font-size: 12pt;
-    font-weight: normal;
-  }
-
-  #edition-title {
-    display: block;
-    white-space: normal;
     margin-bottom: 1em;
   }
 
-  #edition-title > h2 {
+  .bar-title {
+    display: block;
+  }
+
+  .bar-title > a {
+    font-size: 12pt;
+  }
+
+  .bar-context {
+    display: block;
+    padding: 0;
+    border: 0;
+    opacity: 1;
+    white-space: normal;
+  }
+
+  .context-full {
+    position: static;
+    width: auto;
+    height: auto;
+    clip: auto;
     font-size: 15pt;
+    font-weight: bold;
+    white-space: normal;
+  }
+
+  .context-short {
+    display: none;
   }
 
   a {
