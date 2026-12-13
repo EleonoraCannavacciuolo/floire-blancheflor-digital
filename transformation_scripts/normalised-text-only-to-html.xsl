@@ -31,8 +31,19 @@
     </xsl:call-template>
   </xsl:template>
 
+  <!-- the editor's notes (\footnote in the LaTeX) are not shown for now -->
+  <xsl:template match="tei:note"/>
+
+  <!-- runs of spaces become one, and a verse is trimmed at both ends: the
+       spaces between the words and the elements of a verse are kept -->
   <xsl:template match="text()">
-    <xsl:value-of select="normalize-space(.)"/>
+    <xsl:variable name="verse-text" select="ancestor::tei:l[1]//text()[not(ancestor::tei:note)]"/>
+    <xsl:variable name="spaced" select="replace(., '\s+', ' ')"/>
+    <xsl:variable name="start-trimmed"
+                  select="if (. is $verse-text[1]) then replace($spaced, '^ ', '') else $spaced"/>
+    <xsl:value-of select="if (empty($verse-text)) then normalize-space(.)
+                          else if (. is $verse-text[last()]) then replace($start-trimmed, ' $', '')
+                          else $start-trimmed"/>
   </xsl:template>
 
 </xsl:stylesheet>

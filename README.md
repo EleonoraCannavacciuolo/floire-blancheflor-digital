@@ -28,6 +28,36 @@ python build.py
 
 `python build.py --check` vérifie, sans rien modifier, que les pages publiées correspondent bien aux sources. Elle vérifie aussi que les polices du site contiennent tous les caractères employés. Cette vérification est aussi exécutée automatiquement par GitHub à chaque modification (onglet *Actions*).
 
+### Les éditions viennent des fichiers LaTeX
+
+Les sources des éditions sont les fichiers LaTeX de `files_tex/`. Le script `tex2tei.py` en tire le `<body>` des fichiers TEI de `files_xml/` (l'en-tête TEI de ces fichiers est conservé) :
+
+| Fichier LaTeX | Fichier TEI |
+| --- | --- |
+| `EdSinottica.tex` | `A_normalised.xml`, `B_normalised.xml`, `V_normalised.xml` et l'alignement du mode synoptique, `docs/alignment.json` |
+| `testo_roman.tex` | `D_normalised.xml` |
+| `375_trascrizione_diplomatica.tex` | `A_diplomatic.xml` |
+| `1447_trascrizione_diplomatica.tex` | `B_diplomatic.xml` |
+| `1971_trascrizione_diplomatica.tex` | `V_diplomatic.xml` |
+| `19152_TrascrizioneDiplomatica.tex` | `D_diplomatic.xml` |
+
+Il suffit donc de modifier un fichier LaTeX et de l'envoyer sur GitHub : l'action *Rebuild from the LaTeX edition* lance `tex2tei.py` puis `build.py` et enregistre elle-même les fichiers TEI et les pages régénérés. Il ne faut pas modifier à la main le `<body>` de ces fichiers TEI, qui serait écrasé.
+
+Éditions interprétatives. Un vers par ligne, terminé par `\\` ; les macros du préambule sont développées. Dans `EdSinottica.tex` (une colonne `paracol` par manuscrit : `\testoV`, `\testoB`, `\testoA`), les vers qui se trouvent sur la même ligne sont alignés dans le mode synoptique, les lignes vides `\\` comptent comme des vers absents, les lignes `\\%footnote`, qui ne font que laisser de la place aux notes d'une autre colonne, ne comptent pas. Les notes (`\footnote`) sont gardées dans le TEI (`<note>`) mais ne sont pas affichées sur le site.
+
+Transcriptions diplomatiques. Un environnement `paginamanoscritto` par page (`{248r}`, ou `{247v bc}` pour une partie des colonnes d'une page), `\columnbreak` entre les colonnes, une ligne du fichier par ligne du manuscrit ; les lignes qui ne contiennent que `\\` (la place d'une lettrine) ne comptent pas. Chaque macro du préambule devient une abréviation `<g ref="#abbr-nom">` qui porte le nom de la macro (`\qui` → `abbr-qui`, `\PAR` → `abbr-par`) ; pour une macro à argument (`\tit{a}`), seul le signe est dans l'abréviation. Les macros qui donnent un point souscrit (`\canc`), le signe ″ (`\invers`), § (`\parag`), † (`\crux`) ou des lettres seules (`\nt`) deviennent une lettre exponctuée, un signe de transposition, un pied-de-mouche, une croix ou une ligature ; `$\cdot$` et les points des polices MUFI deviennent une ponctuation `<pc>`, `\textsuperscript{s}` un ajout interlinéaire, `$[$...$]$` un passage gratté, `\lettrine[lines=N]{S}{ignor}` une lettrine de N lignes. La liste des abréviations du `<back>` est refaite à partir des macros employées. Quatre macros, définies dans le préambule de chaque transcription, ne servent qu'à l'édition numérique (elles s'impriment comme une lettre suscrite ou comme le texte lui-même) : `\sost[…]{\canc{z}}{s}` pour une correction (le texte barré, exponctué avec `\canc` ou gratté avec `$[$...$]$`, puis celui qui le remplace), `\agg[…]{s}` pour un ajout (options `marg`, dans la marge, et `mano`, d'une autre main, éventuellement `[marg,mano]`), `\transp{…}` pour chacun des deux passages qu'un signe de transposition `\invers` intervertit (le 1er et le 2e `\transp` du fichier vont ensemble, puis le 3e et le 4e…) et `\rubrica{…}` pour une rubrique. Le numéro des images du manuscrit numérisé se calcule à partir du premier folio (`DIPLOMATIC` dans `tex2tei.py`).
+
+En local :
+
+```
+python tex2tei.py                               # tous les fichiers LaTeX → TEI
+python tex2tei.py files_tex/testo_roman.tex     # un seul fichier
+python tex2tei.py --report   # signale aussi les endroits où une colonne de EdSinottica.tex semble décalée
+python build.py              # TEI → HTML
+```
+
+Si un fichier LaTeX contient une commande que le script ne connaît pas, il s'arrête en indiquant le numéro de ligne, et ce fichier TEI n'est pas modifié. Le code est dans `transformation_scripts/latex2tei/` (`interpretative.py`, `diplomatic.py`, et `latex.py` pour ce qu'ils partagent).
+
 ### Polices
 
 Le site utilise la police Junicode (Peter S. Baker, licence SIL Open Font License 1.1). Les fichiers complets sont dans `fonts/` ; `python build.py` en tire des copies allégées au format WOFF2 dans `docs/fonts/`, qui ne gardent que les alphabets latins, les signes diacritiques, les lettres médiévales et tous les caractères présents dans les fichiers TEI. Si un nouveau caractère spécial apparaît dans le TEI, il suffit de relancer `python build.py`.

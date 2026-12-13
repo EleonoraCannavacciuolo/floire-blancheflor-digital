@@ -26,6 +26,12 @@
   <xsl:variable name="edition-title" select="string(//tei:titleStmt/tei:title)"/>
   <xsl:variable name="facsimileBase" select="string(//tei:idno[@type='gallica'])"/>
   <xsl:variable name="manuscriptCode" select="string(//tei:idno[@type='manuscriptCode'])"/>
+  <!-- "Manuscrit numérisé" opens the facsimile at the first folio of the text;
+       the page breaks are in the diplomatic file only -->
+  <xsl:variable name="diplomatic-file"
+                select="resolve-uri($manuscriptCode || '_diplomatic.xml', base-uri(/))"/>
+  <xsl:variable name="first-facs"
+                select="string((doc($diplomatic-file)//tei:body//tei:pb/@facs)[1])"/>
   <xsl:variable name="repository"
                 select="'https://github.com/EleonoraCannavacciuolo/floire-blancheflor-digital'"/>
 
@@ -73,14 +79,14 @@
     <div id="edition-title">
       <h2><xsl:value-of select="$edition-title"/></h2>
       <ul>
-        <li><a href="{$manuscriptCode}_{$other-view}.html" class="button-link"><xsl:value-of select="$other-label"/></a></li>
-        <li><a href="{$facsimileBase}" target="_blank" rel="noopener noreferrer" class="button-link">Manuscrit numérisé<span class="sr-only"> (nouvel onglet)</span></a></li>
-        <li><a href="{$repository}/blob/main/files_xml/{$manuscriptCode}_{$this-view}.xml" target="_blank" rel="noopener noreferrer" class="button-link">XML-TEI<span class="sr-only"> (nouvel onglet)</span></a></li>
         <xsl:if test="//tei:body//tei:g[@ref]">
-          <!-- switched by js/edition.js -->
+          <!-- switched by js/edition.js; first, so the three buttons common to both views stay put -->
           <li><button type="button" id="toggle-abbreviations" class="button-link" aria-pressed="false"
                       title="Mettre en évidence les abréviations">Abréviations</button></li>
         </xsl:if>
+        <li><a href="{$manuscriptCode}_{$other-view}.html" class="button-link"><xsl:value-of select="$other-label"/></a></li>
+        <li><a href="{$facsimileBase}{$first-facs}" target="_blank" rel="noopener noreferrer" class="button-link">Manuscrit numérisé<span class="sr-only"> (nouvel onglet)</span></a></li>
+        <li><a href="{$repository}/blob/main/files_xml/{$manuscriptCode}_{$this-view}.xml" target="_blank" rel="noopener noreferrer" class="button-link">XML-TEI<span class="sr-only"> (nouvel onglet)</span></a></li>
       </ul>
     </div>
   </xsl:template>
@@ -95,6 +101,9 @@
           </a>
           <a href="https://www.unige.ch/" target="_blank" rel="noopener noreferrer" title="Université de Genève">
             <img src="{$root}assets/Uni_GE_logo.svg" alt="Université de Genève"/><span class="sr-only"> (nouvel onglet)</span>
+          </a>
+          <a href="https://www.unina.it/" target="_blank" rel="noopener noreferrer" title="Università degli Studi di Napoli Federico II">
+            <img src="{$root}assets/UniNA_logo.svg" alt="Università degli Studi di Napoli Federico II"/><span class="sr-only"> (nouvel onglet)</span>
           </a>
         </div>
       </div>
@@ -198,9 +207,20 @@
   -->
   <xsl:variable name="abbreviation-labels" as="map(xs:string, xs:string)"
                 select="map {
-                  'nasal-tilde' : 'n ou m (tilde)',
-                  'asuper'      : 'a suscrit',
-                  'xsuper'      : 'x suscrit'
+                  'nasal-tilde'  : 'n ou m (tilde)',
+                  'asuper'       : 'a suscrit',
+                  'asuperscript' : 'a suscrit',
+                  'csuper'       : 'c suscrit',
+                  'esuper'       : 'e suscrit',
+                  'isuper'       : 'i suscrit',
+                  'osuper'       : 'o suscrit',
+                  'rsuper'       : 'r suscrit',
+                  'ssuper'       : 's suscrit',
+                  'usuperscript' : 'u suscrit',
+                  'xsuper'       : 'x suscrit',
+                  'zsuper'       : 'z suscrit',
+                  'orr'          : 'or',
+                  'Quesec'       : 'Que'
                 }"/>
 
   <xsl:template match="tei:g[@ref]">
@@ -246,6 +266,13 @@
           title="lettrine ({$lines} ligne{if ($lines = '1') then '' else 's'})">
       <xsl:apply-templates/>
     </span>
+  </xsl:template>
+
+  <!-- a letter written above the line (\textsuperscript in the LaTeX) -->
+  <xsl:template match="tei:hi[@rend='sup']">
+    <sup class="hi-sup">
+      <xsl:apply-templates/>
+    </sup>
   </xsl:template>
 
   <xsl:template match="tei:hi[@rend='rubric']">

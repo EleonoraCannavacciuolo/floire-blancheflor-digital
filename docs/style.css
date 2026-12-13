@@ -113,6 +113,11 @@ body {
   max-width: 100%;
 }
 
+/* ordinals such as XIIe siècle: keep the line height even */
+sup {
+  line-height: 0;
+}
+
 /*==========================================
   Accessibility
 ==========================================*/
@@ -960,6 +965,10 @@ footer .footer-links a:hover img {
 
   #edition-title ul {
     flex-wrap: wrap;
+    /* stay right-aligned when wrapped below the title, so the buttons
+       keep their place when switching between the two views */
+    margin-left: auto;
+    justify-content: flex-end;
   }
 }
 
@@ -1006,6 +1015,8 @@ footer .footer-links a:hover img {
 
   #edition-title ul {
     flex-wrap: nowrap;
+    margin-left: 0;
+    justify-content: flex-start;
     overflow-x: auto;
     scrollbar-width: none;
     max-width: 100%;

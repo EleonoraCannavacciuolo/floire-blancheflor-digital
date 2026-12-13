@@ -1,0 +1,1445 @@
+
+% !TeX TS-program = lualatex
+\documentclass[13pt,onepage,a4paper]{article}
+
+\usepackage[french]{babel}
+
+% Colori vari
+\usepackage[usenames,dvipsnames,table]{xcolor}
+
+% Gestione font
+\usepackage[no-math]{fontspec}
+\usepackage[math-style=ISO, bold-style=ISO]{unicode-math}
+\setmainfont{Palemonas MUFI}
+%\usepackage[T1]{fontenc}
+%\usepackage[utf8]{inputenc}
+%\usepackage{ebgaramond}
+
+
+\usepackage{lineno}
+\usepackage{amsmath}
+\newcommand{\cd}{$\cdot$}
+\newcommand{\td}[1]{$\tilde{\mathrm{#1}}$}
+\newcommand{\cruxdesp}{$\dagger$}
+\usepackage{nopageno}
+\pagestyle{empty}
+
+
+%saremme meglio fare il comando \ment così poi si scioglie più facilmente 
+\newcommand{\tit}[1]{#1\char"0303}
+%%\newcommand{\titm}[1]{#1\char"0303}
+%%\newcommand{\titen}[1]{#1\char"0303}
+%%\newcommand{\titan}[1]{#1\char"0303}
+%%\newcommand{\por}{p\char"F1C2}
+%%\newcommand{\ment}{m\char"0303t}
+\newcommand{\qui}{q\char"0365}
+\newcommand{\Qui}{Q\textsuperscript{i}}
+\newcommand{\et}{\char"F158}
+\newcommand{\molt}{ml\char"02BCt}
+\newcommand{\Molt}{M l\char"02BCt}
+%%\newcommand{\olt}{l\char"02BCt}
+%%\newcommand{\quoi}{q\textsuperscript{o}i}
+\newcommand{\bien}{b\tit{n}}
+%\newcommand{\Bien}{B \tit{n}}
+%%\newcommand{\ien}{n\char"02BC}
+\newcommand{\quant}{q\char"1DD3nt}
+\newcommand{\Quant}{Q\char"1DD3{} nt}
+%%\newcommand{\uant}{n\char"0303t}
+\newcommand{\trop}{t\textsuperscript{o}p}
+%\newcommand{\gros}{g\textsuperscript{o}s}
+\newcommand{\OR}{\char"F1C2}
+\newcommand{\pur}{p\char"F1C2}
+%Non è fatto proprio così questo segno nel ms. Cambiare codice
+\newcommand{\Que}{Q\char"0303}
+\newcommand{\Quesec}{Q\char"035B}
+%è così a 1vb4 ma non sono sicura che sia sempre così. Verificare.
+\newcommand{\que}{q\char"0303}
+%%\newcommand{\Quar}{Q r\char"1DD3}
+%%\newcommand{\quar}{qr\char"1DD3}
+%\newcommand{\quan}{qn\char"1DD3}
+%\newcommand{\Quan}{Q n\char"1DD3}
+%%\newcommand{\ur}{\char"F1C2}
+\newcommand{\us}{\char"A770}
+%%\newcommand{\os}{\char"A770}
+\newcommand{\saint}{s\char"0304}
+\newcommand{\con}{\char"A76F}
+%%\newcommand{\cun}{\char"A76F}
+\newcommand{\pre}{p\char"0305}
+%%\newcommand{\Pre}{P\char"02BC}
+\newcommand{\isuper}[1]{#1\char"0365}
+\newcommand{\esuper}[1]{#1\char"0364}
+%%\newcommand{\osuper}[1]{#1\char"0366}
+%%\newcommand{\pra}{p\char"1DD3}
+\newcommand{\qua}{q\char"1DD3}
+%\newcommand{\Qua}{Q \char"1DD3}
+%%\newcommand{\Qua}{Q \char"1DD3}
+%%\newcommand{\ar}[1]{#1\char"1DD3}
+%%\newcommand{\gua}{g\char"1DD3}
+\newcommand{\ra}[1]{#1\char"1DD3}
+%\newcommand{\re}[1]{#1\char"0364}
+%%\newcommand{\ran}{n\char"1DD3}
+%%\newcommand{\quan}{qn\char"1DD3}
+%%\newcommand{\Quan}{Q n\char"1DD3}
+%%\newcommand{\re}[1]{#1\char"1DD3}
+\newcommand{\chevalier}{ch\char"02BCr}
+\newcommand{\Chevalier}{C h\char"02BCr}
+%%\newcommand{\chevalerie}{ch\char"02BCrie}
+%%\newcommand{\heflor}{h\char"02BC}
+%%\newcommand{\cheflor}{ch\char"02BC}
+%%\newcommand{\ihesu}{ih\char"02BCu}
+%%\newcommand{\e}[1]{#1\char"02BC}
+\newcommand{\er}[1]{#1\char"0315}
+\renewcommand{\ier}[1]{#1\char"0315}
+%\newcommand{\ER}[1]{#1\char"035B}
+%%\newcommand{\ir}[1]{#1\char"02BC}
+\newcommand{\pro}{\char"A753}
+\newcommand{\PAR}{\char"A751}
+%\newcommand{\Per}{\char"A750}
+%\newcommand{\Par}{\char"A750}
+\newcommand{\PER}{\char"A751}
+%\newcommand{\cri}{c\char"0365}
+\newcommand{\tri}{t\char"0365}
+%\newcommand{\tra}{t\char"035B}
+%\newcommand{\asuper}[1]{#1\char"035B}
+\newcommand{\xsuper}[1]{#1\char"036F}
+%\newcommand{\tre}{t\char"0364}
+%\newcommand{\bre}{b\char"0364}
+%\newcommand{\gre}{g\char"0364}
+%\newcommand{\tro}{t\char"0366}
+%\newcommand{\gro}{g\char"0366}
+%\newcommand{\dre}{d\char"0364}
+%\newcommand{\mer}{m\char"0364}
+\newcommand{\sont}{st\char"02BC}
+%\newcommand{\pri}{p\char"0365}
+%\newcommand{\gri}{g\char"0365}
+\newcommand{\vostre}{ur\char"0303e}
+\newcommand{\Vostre}{V r\char"0303e}
+\newcommand{\nostre}{nr\char"0303e}
+%\newcommand{\Nostre}{N r\char"0305e}
+%\newcommand{\ter}{t\char"035B}
+\newcommand{\asuperscript}[1]{#1\char"1DD3}
+\newcommand{\usuperscript}[1]{#1\char"0367}
+\newcommand{\ssuper}[1]{#1\char"1DE4}
+\newcommand{\zsuper}[1]{#1\char"1DE6}
+\newcommand{\rsuper}[1]{#1\char"036C}
+\newcommand{\csuper}[1]{#1\char"0368}
+\newcommand{\osuper}[1]{#1\char"0366}
+\newcommand{\nt}{nt}
+\newcommand{\de}{de}
+\newcommand{\st}{st}
+\newcommand{\dunc}{dc\char"0303}
+\newcommand{\est}{\char"223B}
+
+\newcommand{\invers}{\char"2033}
+\newcommand{\canc}[1]{#1\char"0323}
+\newcommand{\christi}{x\PAR i}
+\newcommand{\parag}{\textbf{\char"00A7}}
+
+%\char"F161
+%char"F160
+%\char"02BC
+%\char"E8B7 sold
+%\char"0111 denier
+
+
+
+\usepackage{lettrine}
+\setlength{\DefaultNindent}{0pt}
+\usepackage{multicol}
+
+\newenvironment{paginamanoscritto}[1]{
+	\begin{samepage}
+		\resetlinenumber
+		\vspace*{\fill} 
+		{\large#1}\par
+		\begin{multicols}{2}
+			\begin{linenumbers}
+			}{
+			\end{linenumbers}
+		\end{multicols}
+		\vfill
+	\end{samepage}
+	\newpage
+}
+
+\usepackage[left=1.5cm,right=1.5cm,top=1cm,bottom=1cm]{geometry}
+
+\setlength\parindent{0pt}
+
+
+\title{Edizione diplomatica V}
+\author{}
+\date{}
+
+% Macro per l'edizione digitale (lette da tex2tei.py, vedi README):
+%   \sost[opzioni]{testo cancellato}{testo che lo sostituisce}
+%   \agg[opzioni]{testo aggiunto}
+%       opzioni: marg (nel margine), mano (di un'altra mano), anche [marg,mano]
+%   \transp{...}  uno dei due passi scambiati da un segno di trasposizione
+%                 (\invers): vanno a coppie, il 1o con il 2o, il 3o con il 4o...
+%   \rubrica{...} una rubrica
+\newcommand{\sost}[3][]{#2\textsuperscript{#3}}
+\newcommand{\agg}[2][]{\textsuperscript{#2}}
+\newcommand{\transp}[1]{#1}
+\newcommand{\rubrica}[1]{\textcolor{red}{#1}}
+
+\begin{document}
+	
+		{\Large \textbf{V} (BAV, vat. lat. 1971)\footnote{$[$...$]$ = texte arasé ;
+			$[$\cruxdesp\cruxdesp\cruxdesp$]$ = texte qu'on ne lit pas.}}
+	
+\begin{paginamanoscritto}{85r}
+		e t pur la part de la rein 	e\\
+		D e reguart dune la meschin		e\\
+		L a reine mult se fait l\char"0119 \char"0119\\
+		e n ses chambres lad menee\\
+		S a lai li laisse bien guarder\\
+		S eruir la fait \et{} honureer\\ 
+		o d li suuent giue \et{} parole\\
+		\et{} franceis aprent de sa scole\\ 
+		L a meschine ert curtei\char"1DE4{} \et{} pruz\\
+		M ult se feseit amer a tuz\\
+		L a reine forme\nt{} serueit\\
+		c ume cele ki os asteit\\ 
+		V n iur auint \que{} la \christi{}$[$...$]$ne\\
+%		Probabilmente c'era scritto christiane (che però non rimava con reine)
+		V uerot as cambres la reine\\ 
+		V n gunfanun \'a os le rei\\ 
+		V ele peinst \et{} lu \et{} sei\\ 
+		L a reine la uit suue\nt{} palir\\ 
+		c ulur muer \et{} tressaillir\\ 
+		e t ase\sost{\canc{z}}{s}{} flan\textsuperscript{c}s sa main geter\\
+		S uuent frunchir $\cdot$ \et{} suspirer\\ 
+		D unc sot bien quele aueit\\
+		a son semblant \que{} \osuper{g}sse asteit\\
+		e li demande c\tit{u}{} ben illad\\
+		\Que{} le receut co dunt mal ad\\ 
+		c ele liad lu \er{t}me dit\\ 
+		\et{} la reine li respundit\\
+		\Que{} de cel fine iert preinz\\
+		\et{} en cel iur \et{} nent einz\\
+		L u iur de la pasche flurie\\
+		S i cume n\tit{u}{} cunte de lur uie\\
+		D unc sorent ben senz diuiner\\
+		L ur dreit \er{t}me del enfanter\\
+		V int li \er{t}mes \esuper{q}eles deueie\nt\\
+		e nfan\er{t}{} c\'o dunt grosses esteie\nt\\
+		\ra{T}{} uauz ourent \et{} dolur \ra{g}nc	z\\
+%		Dopo g(ra) e prima di Z c'è una lettera che pare una C. Forse una d mezza cancellata? 
+		T ant \que{} furent nez li enfanz\\ 
+		V allez fut nez de la paene\\ 
+		\et{} meschine out la \christi ene\\
+		L i dui enfant \quant{} furent ne\\ 
+		D e la feste furent apele\\
+		L a \christi{} ene pur lonur\\
+		D e la feste mist blancheflur\\
+		N um \'a sa fille \et{} li reis floire\\ 
+		a sun filz \quant{} sot la stoire\\ 
+		L i reis amat mult sun effa\nt \\
+		L a mere plus $\cdot$ u autre tant\\ 
+		c uman\de{} lunt \'a la rauie\\
+%		la prima parola non si legge bene
+		\pur{} c\'o quel ert \de{} suen guarnie
+		
+		\columnbreak \resetlinenumber
+		
+		a nurir \'e a meistrer\\
+		D el tut fors del aleter\\ 
+		V ne paene le leiteit\\ 
+		c har lur lei de autre ne cunsenteit\\
+		e le le nurist dulceme\nt \\
+		\'e guarde ententiueme\nt \\
+		p lus \que{} sa fille ele ne saueit\\ 
+		L u \que l des dous plus cher aueit\\
+		e n semble nurri les enfanz\\ 
+		T ant \que{} chescun ot $\cdot$iii$\cdot$ anz\\ 
+		V nches ne lur seurat manger\\ 
+		F ors solement li le\textsuperscript{i}ter\\ 
+		L a nuit ensemble les cuchot\\ 
+		A mdous pesseit \et{} embeurot\\ 
+		\Quant{} cinc anz ourent li enfa\nt \\ 
+		B ien furent nurri \et{} bien \ra{g}nt\\
+		D e lur ee en nule ter r e\\
+		p lus beaus enfanz nestuuereit \que re\\
+		\Quant{} li reis uit sun filz si bel\\ 
+		D e sun \'a\'age lu damoise l\\
+		e t sa \PER ceit \que il pot entendre\\ 
+		a letres se uolt fere \'a prendre\\ 
+		G aisdun le cuman\de{} un maist\esuper{}\\
+		M eudre \de{} lui ne poet nul es\esuper{t}\\
+		S is parenz ert de sa maisun\\ 
+		F undez de arz gandes out nun\\ 
+		L i reis cuman\de{} \dunc{} a la fa\nt \\ 
+		\Qui{} l a \pre nge \et{} il en plura\nt\\
+		L i respunt sire \que{} ferat\\
+		B lancheflur \char"F160{} dun naprendrat\\
+		S enz li ne sai io pas aprendre\\ 
+		N e ia ne saurai lecun \canc{a}rendre\\ 
+		L i rei li dit fllz \pur{} \vostre{} amur\\
+		V oill \que{} $\cdot$ aprenge blancheflur\\
+		e s les amdous ala scole\\
+		M ult de liure ourent parole\\
+		c hescun dous tant aperneit\\
+		\pur{} lau\esuper{t}{} $\cdot$ que merueille esteit\\
+		L i dui enfant mult sen\esuper{t} amou\nt \\
+		e t de beaute sen\esuper{t}{} semblou\nt\\
+		N ul dous conseill ne saueit\\
+		D e sai $\cdot$ quant lau\esuper{t}{} nauei		t\\
+		a l plus tost \que{} suffri nature\\ 
+		e n eus amer mis\esuper{t}nt g\ra{n}t cure\\
+		e n aprendre ourent bons sens\\ 
+		e n retenir meillur \pur pens\\
+		L iures sauent p\'aenur 	s\\
+		\'V aperneit parler damurs
+\end{paginamanoscritto}
+\begin{paginamanoscritto}{85v}
+
+		e n co grantment se delitount\\
+		e n cel liure ki il apernou\nt\\
+		c el lire les fist plus has\er{t}\\
+		en autre sens de eus en tramer\\ 
+		c har damur de nurreture\\
+		M ult l$[$...$]$ur aueit aste a cur		e\\
+%		c'è una cancellatura (?)
+		e n sul cinc anz \et{} \qui nce dis\\ 
+		F urent amdui si bien apris\\
+		\Que{} bien surent parler latin\\ 
+		\et{} bien escriure en parchemin \\
+		e t \con seiller oant la ge\nt \\
+		e n latin \que{} nus nes ate\nt\\
+		L i reis aperceit bien lamur\\
+		\Que{} sis filz ad a blancheflur\\
+		$[$G$]$ rantm\tit{e}t crent en sun curage\\
+		\Que{} quant sis ert del a\'age\\ 
+		\Que{} f\tit{e}me deiue espuser\\ 
+		\Que{} de li $[$...$]$ nel pouse turner\\
+%		Non riesco a vedere cosa c'è scritto sotto rasura
+		a s chambres uent $[$.\canc{.}.$]$a la reine\\
+		c unseil \pre ndre de la meschine\\
+		S i ele ne li dune a sun tale\nt \\
+		$[$O$]$ ccira la hastiuement\\
+		p us \que rrat sul\tit{u}c sun l\tit{i}gnage\\
+		a sun filz f\tit{e}me de parage\\
+		$[$\parag$]$L a reine ueit bien sun se\tit{i}gnur\\
+%		Prima di questo v. c'era probabilmente un segno di paragrafo, di cui si vede solo un pezzetto
+		I re bien pert en sa culur\\
+		K ar de sanc ot lu frunt \er{u}meill\\
+		I lla pele par g\ra{n}t cunseill\\
+		$[$\parag$]$ d am[e] fait il malem\tit{e}t uait\\ 
+%		Anche qui probabilmente segno di paragrafo
+		D e nos\esuper{t}{} filz \est{} mult mal plait \\
+		S aches \que{} astrus le \PAR dun\\ 
+		S i hastif cunseill ne \PER nun\\
+		e le dit cument \char"F160{} kar tel amur\\ 
+		a d \nostre{} filz \'a blancheflur\\
+		c ele fille \nostre{} caitiue\\
+		c o dient t\tit{a}t tut \tit{c}{} ele ert uiue\\
+		L am\OR{} de li ne changerat\\
+		N e au\esuper{t}{} f\tit{e}me nesposerat\\
+		a t\tit{a}t\textsuperscript{ment}{} ert \'auile\\
+		p ur li tut \nostre{} parente\\ 
+		c ertes fait il senz demurer\\
+		L i uoill fere lu chef coper\\ 
+		p uis durrai am\tit{u}{} filz oissur\\
+		F ille de rei \'u de almacur\\ 
+		L a reine sest purpenséé\\
+		P uis ad parle cum senee\\ 
+		a la pulcele uolt si aider\\
+		\et{} sun se\tit{i}gnur si cunseiller
+		
+		\columnbreak \resetlinenumber
+		
+		\asuperscript{Q}{} sun seignur puisse pleisir\\ 
+		e t $\cdot$ b $\cdot$ f $\cdot$ de mort guarir\\
+		\parag{} S ire fait ele bien deuum \que rre\\
+		\Que{} \nostre{} filz remaine en \er{t}re\\
+		\et{} \que{} il ne perde pas sonur\\
+		P ur lamur de blancheflur\\
+		M es ki si li purreit tolir\\ 
+		\Que{} ne li nestust pas murir\\
+		c \'o mest auis plus bel serreit\\
+		L i reis resp\tit{u}t la dame ad dreit\\
+		\parag{} d ame fait il \et{} iol te otrei\\
+		c unseillez \et{} uus \et{} me	i\\
+		\parag{} S ire fait ele en ue\tit{u}{} florie\\
+		$[$...$]$ \nostre{} filz \'a prendre \'a m\tit{u}torie\\
+		L éé en ert mult dame sibile\\
+		M a surur ki dame \est{} de la uile\\
+		d es $[$...$]$ \que le la cheisun saurat\\
+		p ar li si ele pout l\sost{\canc{e}}{u}blirat\\
+		L a \christi ene blancheflur\\
+		S e purchat a cun au\esuper{t}{} amur\\
+		M alada se feindrat gaidun\\
+		N e li purrat liurer l\tit{e}cun\\
+		e nus li facun bien entendre\\
+		\Que{} len ue\tit{u}{} pur aprendre\\
+		S e sis maistres seinz remaint\\
+		F loires bien tost le saureit\\
+		c har mult sunt ueir \de{} am\OR\\
+		T ul cil ki se crement dam\OR\\
+		I l ert dolent de la nuuele\\ 
+		S en uudrat meuz la pulcele\\
+		S a mere malada se refe\tit{i}gne\\
+		\et{} ele pur li guar\er{d}{} reme\tit{i}gne\\
+		e t uus bien len f\textsuperscript{e}re z\\
+		\Que{} einz \qui ncedis latrametrez\\
+		\parag{} a tant s\tit{u}t del c\tit{u}seill turne\\
+		L i reis ad sun filz demande\\ 
+		M es \isuper{p}mes ot apareille\\
+		S i cum il orent cunseille\\
+		\et{} puis li cumande \et{} ad dit\\
+		F loires lu rei respundit\\ 
+		\parag{} S ire fait il c\tit{u}{} pout co estr e\\
+		\Que{} $\cdot$ b $\cdot$ f $\cdot$ lais \et{} mun maistre\\
+		B $\cdot$ f $\cdot$ prie \que le aud od sei\\
+		d unc ben a seure le lirei\\
+		\Que{} \'uele murge \'u ele uiue\\
+		A l \er{t}me laurat senz eschiue\\ 
+		I llur otrei \'a quel \que{} peine\\
+		L i reis sun cham\er{b}lanc demeine
+	 \end{paginamanoscritto}
+	\begin{paginamanoscritto}{86r}
+		L i ad charge \et{} g\ra{n}t cunre		i\\
+		T el cum astut a filz de re		i \\
+		\parag{} e st le uus uenuz al chastel\\
+		d e m\tit{u}torie ki mult \est{} bel\\
+		L i dux goias \molt{} lez en fu	t\\
+		e a g\ra{n}t ioie lad receu	t\\
+		\et{} sante si refait g\ra{n}t ioie\\
+		M es lui ne chaut de \quant{} \qui l oie\\
+		p ur bl\tit{a}cheflur \qui l nat samie\\
+		e n tristur ad turne sa uie\\
+		\parag{} \'a prendre lad mene dame sibile\\
+		o d les pulceles de la uile\\
+		S aueir se li ublireit\\
+		N e en la scole au\esuper{t}{} amereit\\
+		M eis nul oir ne nul uéér\\
+		N e li pout faire ioie aueir\\
+		\parag{} I l oit asez mes rien ne pre\nt \\
+		c har gr\tit{a}t $[$...$]$ dol ali sentent\\
+		$[$...$]$ a mur li ad liure entente\\
+		a l qu\cruxdesp\cruxdesp{} li ad plante unente\\
+		K i en tuz tens flurie esteit\\
+		\et{} t\tit{a}t dulcement li uleit\\
+		\Que{} ne encenzs ne zodoal\\ 
+		N e girofre $\cdot$ ne galengal\\ 
+		I cel odor rien ne \pre issout\\
+		T ut au\esuper{t}{} ioie ubliout\\
+		L e fruit decel ente ent\tit{e}deit\\
+		M eis li \er{t}me \molt{} lung asteit\\
+		c o li ert uis del fruit \qui llir\\
+		\Quant{} $\cdot$ B $\cdot$ f $\cdot$ uerrat gesir\\
+		I uste sai \et{} la beiserat\\
+		L u fruit del ente \dunc{} cuildrat\\
+		\parag{} F loires \'atent \'a \que l \que{} peine\\
+		T ut le \er{t}me de la \qui ntanie\\
+		M ais \quant{} il uit \que{} le uie\nt \\
+		d \tit{u}c sot ben \que{} gabe esteit\\
+		\et{} si redute forment \et{} crent\\ 
+		\Que{} mort seit \quant{} ele ne ue\nt\\
+		a tant lait lu man\er{g}{} es\er{t}\\
+		L u rire ad turne al plurer\\
+		L e beiure lait $\cdot$ \et{} le dormir\\
+		c il se crement mult del murir\\
+		L i c\textsuperscript{h}am\esuper{b}lans al rei leman\de\\
+%		non sono sicura della seconda lettera sovrascritta
+		c il en ad dol \et{} ire g\ra{n}de\\
+		de uenir li dune cunge\\
+		L a reine apele tut ire\\
+		\parag{} certes fait il co \est{} nuuele\\
+		M ar acuintai la damaisele
+		
+		\columnbreak \resetlinenumber
+		
+		p ot cel estre par sorcerie\\
+		a d demun filz la druerie\\ 
+		F aites le mai tost deman\er{d}\\
+		S ili ferai lu chef coper\\
+		\Quant{} mi filz mort la saurat\\
+		e n poi de tens lublirat\\
+		\parag{} \Quant{} la reine co ad oi\\
+		p oez sauer \molt{} \est{} marri\\
+		L asse fait ele \tit{c}{} fait damage\\
+		S i cist hom siut sun curage\\
+		G rant dolur \et{} g\ra{n}t peche\\
+		S e si en siut sa uolunte\\
+		\pur{} pense sad \molt{} francheme\nt \\
+		c um li toudra cest mautale\nt \\
+		\parag{} S ire fait ele cha entendez\\
+		S i io di sens sil ascultez\\ 
+		e n repru\er{u}{} dit h\tit{u}{} beau sire\\
+		\Que{} chi la oite maluenge saire\\
+		M ult dut \que si uus locciez\\ 
+		N e nus toille plu\textsuperscript{s}{} li pechez\\ 
+		c har co dient rei \et{} cunte\\
+		\Que{} ueuz peche fait nuuele hunte\\ 
+		B eaus sire reis ele ne pot meis\\ 
+		n e \PER nez pas sur u\us{} le feis\\
+		d e co ne pot ele pas guar\er{d}\\
+		\Que{} il ne aint $\cdot$ ne esforcer\\
+		D es\esuper{t}innez \vostre{} mautale\nt\\
+		e n choiez si io ne me\nt \\
+		\Quant{} en auerat eu ses aises asez\\
+		e t \'a compli ses uoluntez\\ 
+		\Qui{} l larrat iol uus a f 	i\\
+		T ut senz esforz \et{} senz chasti\\ 
+		N el chastier un \que s damer\\ 
+		K ar tant se uerrez pl\us{} anguisser\\
+		d estrez ce esforz chastieme\nt\\
+		c ho s\tit{u}t damur enticeme\nt\\
+		S uffrez \qui l en ait uantage\\
+		e n cest sun \isuper{p} merain \'a\'a ge\\
+		p uis larrat u\us{} le uerrez\\
+		\Quant{} il laurat ou asez\\
+		é si $[$...$]$ uus co$[$...$]$ne uolez faire\\
+%		Ha scritto prima COME, poi ha cancellato con rasura la 1 barra della M per trasformarla in una N
+		I a n\tit{e}{} serrai a u\us{} cun\ra{t}ire\\
+		è n ueiet la uendre ul\esuper{t}{} mer\\
+		I a norrez mais de li parler\\ 
+		\'a cel port ad \molt{} marchant\\
+		d e babilonie bien mana\nt\\
+		L \'a l\'a faites mener $\cdot$ \et{} uendre\\
+		G rant aueir en \pur  ra h\tit{u}{} \pre ndre
+\end{paginamanoscritto}	
+\begin{paginamanoscritto}{86v}
+		c il len menerent kar \molt{} \est{} bele\\
+		I \'a norrent \de{} \transp{li}\invers{} \transp{mais}\invers{} nuuele\\
+		I ssi en serr\tit{u}{} ben de liures\\
+		S ine serr\tit{u}{} pas homicides\\
+		\parag{} \'A cest cunseill so tent li reis\\ 
+		S i lad liure a un burgei	s\\
+		p ur \quant{} en uiz lé otraie\\ 
+		p ar un burgeis la enueie\\
+		a l port $\cdot$ ki demarche fud sage\\
+		\et{} sout parler demeit language\\
+		N e la fait pas par cuue\textsuperscript{i}tise\\
+		V endre li reis en nule wise\\
+		M eusz amast sa mor auair\\
+		\Que{} cent mars dor pur li auair\\
+		M ais les peches crent \pur{} cele lait\\
+		L i march\tit{a}t al port sen uait\\
+		\'a u teus uent la pulcele\\
+		k i lachatant $[$...$]$ kar \molt{} \est{} bele\\
+		T rente mars dor \et{} u\'int de ar\tit{g}\nt\\
+		\et{} $\cdot$xx palies de boneue\nt\\
+		\et{} dis mantauls ueir\textsuperscript{s}{} osterins\\
+		\et{} dis $[$...$]$ blians nide pur\isuper{p}ns\\
+		\et{} une chere cupe de $[$...$]$ fin or\\
+		k i fu emble del tresor\\
+		a l riche em\PER eur de rume\\
+		V nc de plus chere ne but hume\\
+		a g\ra{n}t{} \er{m}uelle fud bien faite\\ 
+		\et{} \molt{} fut subtillement \pur \ra{t}ite\\
+		p ar $[$m$]$enue neilur	e\\
+		W lcan la fist si mist g\ra{n}t{} cure\\
+		\de{} l hanap peinst tut en uirum\\
+		\osuper{T}{} ie \et{} le reial dun iun\\
+		\et{} c\tit{u}{} li griu de hors lasaill\er{e}nt\\
+		\et{} \tit{c} me al mur pichent \et{} maillent $\cdot$\\
+		\et{} c\tit{u}{} cil dedenz ben se defende\nt\\
+		c ailluns \et{} peuz \'aguz lur rendent\\
+		\parag{} E n lurle apre\textsuperscript{s}{} fut peinte heleine\\
+		\et{} c\tit{u}{} paris li dux la meine\\ 
+		D une blanc esmal out fait la mag\tit{i}e\\
+		p lus fut chere \que{} tute kartagine\\
+		a pres i\est{} cum sis mar	riz\\
+		L a siut par mer dire farsiz\\
+		\et{} lost desgrius cume noiot\\
+		\et{} aga\tit{m}non ki amenot\\
+		e t al cuuercle de de sus\\
+		L a ert depeint cume uenus\\ 
+		p allas \et{} iuno enseme\nt
+		
+		\columnbreak \resetlinenumber
+		
+		V indrent oir le iugeme\nt\\
+		d e paris char estrif ere\nt\\
+		d e la pome \que{} les oure\nt\\
+		d e fin or $\cdot$ \'u ascrit estei	t\\
+		\Que{} la bele deles laurei	t\\
+		\et{} puis sur fei lui ruue\nt\\
+		\Que{} a la plu\textsuperscript{s}{} bele le duna\st\\
+		\et{} cele quil meuz \pre isa\st\\
+		C hescune li \er{\pro}met \ra{g}ntment\\
+		\Que{} ueirs lui seit al iugement\\
+		I uno plente de g\ra{n}t aueir\\
+		p allas \pro uese \et{} saueir\\
+		\et{} uen\us{} lui \pro met la f\tit{e}me\\
+		\Que{} de tutes autres \est{} gemme\\
+		\parag{} P aris la pume li dunat\\
+		\et{} de sa f\tit{e}me \molt{} lastat\\ 
+		a sez la uoleit meuz aueir\\
+		\Que{} gr\tit{a}t \pro esce ne saueir\\
+		\et{} tres bien mustrot la pe\tit{i}ture\\
+		L am\OR{} paris \et{} sa g\ra{n}t cure\\
+		\et{} \tit{c}{} ses nefs aparaillot\\
+		\et{} \tit{c}{} pur lui parmer nai$[$o$]$t\\
+		L i pomeaus ert riche \et{} uaillant\\ 
+		D e une scarbuncle relu\sost{\canc{e}}{s}ant\\
+		N ad suz cel tant orbe celer\\
+		S \'e lui aueit le butillier\\
+		N \'e puist senz autre clarte\\
+		c unustre uin \et{} fort herbe\\
+		d e or aueit de sus un oisel\\ 
+		T riforie $\cdot$ chi mult par ert bel\\ 
+		e n sez peiz tenei\textsuperscript{t} $[$...$]$ une g\tit{e}me\\
+		p lus bele ne uit filz de femme\\ 
+		c o ert uis chi la guardout\\
+		\Que{} uis esteit si uoletout\\ 
+		L i reis eneas len portat\\
+		d e \osuper{t}ie \quant{} il sen alat\\ 
+		S i la dunat en l\tit{u}bardie\\ 
+		L \'auine \qui{} fut sami	e\\
+		p uis lorent \cruxdesp ut li ancheisur\\
+		\Qui{} furent de rume seignur\\
+		d esque cesar a\qui{} lemblat\\
+		L i leres \qui{} la portat\\
+		\'V li marchant la chatere\nt\\
+		k i pur $\cdot$ B $\cdot$ F $\cdot$ la dunerent\\
+		c o len dunent \PER dreit marchez\\ 
+		\et{} si sen f\tit{u}t ioiant \et{} lez \\
+%		l'aggiunta sopra a fut è di mano sembra più recente
+		c har a duble \qui dent guain\er{n}
+\end{paginamanoscritto}
+\begin{paginamanoscritto}{87r}
+		S i sen pount b\sost{\canc{o}}{e}n repeirer\\
+%		correzione di mano successiva
+		L i march\tit{a}t out bon ore\\
+		e n lur pais sen s\tit{u}t ale\\
+		\et{} illat tant bien achatee\\
+		a f\'in or dis feiz pese 	e\\
+		e l ad gent cors \et{} cler uisage\\
+		B ien pert quele \est{} de g\ra{n}t parage\\
+		\pur{} sa beautet \molt{} lamat\\ 
+%		forse allora questa è l'abbreviazione per PAR? 
+		e t bien guarder la cumandat\\ 
+		L i marchant en s\tit{u}t tut lé\\
+		c har \'a sez \'iunt guainne\\
+		\parag{} E t li burgeis \est{} reuen	u\\
+		a l rei ad tut lauer \sost{\canc{t}}{r}endu\\
+		\et{} li reis fait \'aparailler\\
+		V ne tumbe al muste	r\\
+		\et{} desus une pere mi\st\\
+		e n qui un epitaffe escrist\\
+		\parag C i est la bele $\cdot$ B $\cdot$ 	F $\cdot$\\
+		a \qui{} floires ot g\ra{n}t amur\\
+		\parag{} a tant est floires repeire\\
+		\Quant{} de sun pere en ot $[$...$]$ \con ge\\
+		I l decent ius del palefrai\\
+		e n la s\sost{\canc{e}}{a}le deuant lu rei\\
+		L u rei \et{} sa mere sal	ue\\
+		p uis lur demande \de{} sa drue\\
+		c il se targ\tit{n}t de resp\tit{u}s rendre\\
+%		targent? 
+		I l ua auant aschambre\textsuperscript{s}{} en\esuper{t}\\
+		L a mere \'a la pulcele troue\\
+		a chi sun curage descoure\\
+		\'a dame fait il \'u \est{} ma drue\\
+%		Questo è palesemete un errore, ma dure per m'amie, che rima con il v. seguente. errore probabilmente indotto dal sa drue di qualche verso prima
+		\Qui{} tant ai ame én tute ma uie\\
+		\'V \est{} \char"F160{} ne sai $\cdot$ uus lapelez\\
+		N e sai \que l part \char"F160{} uus me gabez\\
+		c elez la uus \char"F160{} sire na nal\\ 
+		p ar deu fist il cist gas \est{} mal\\
+		\Quant{} ele mais nel puet celer\\
+		d e g\ra{n}t pite lestuet plurer\\
+		d e tort ses puinz plure guai\tit{m}te\\
+		\et{} en plurant mult se demente\\ 
+		L aisse fait ele triste é pensiue\\
+		a b\tit{o}{} dreit me cl\'aime l\tit{u}{} chaitiue\\
+		e n \molt{} mal \'ure fu io ne	e\\
+		\et{} \molt{} oi dure destine	e\\
+		M ult ai plus mal \que{} io ne di\\
+		d ame fait il pur deu \er{m}ci\\
+		p ur quei \est{} c\'o \que{} uus plurez\\
+		S ire fait ele uus le saure	z\\
+		I a ni ad nient de \vostre{} drue
+		
+		\columnbreak \resetlinenumber
+		
+		\et{} \'u \est{} dunc \char"F160{} ia est perd	u\\
+		p ur deu cheles cume\nt\\
+		e st ele emble \char"F160{} nenil ne\nt\\
+		e n plurant dit lui morte est\\ 
+		\Que{} dite u\us{} $\cdot$ sire issi e\st\\
+		\'V \est{} li cors $\cdot$\'u \char"F160{} al muster\\
+		\et{} \quant{} fut morte $\cdot$viij$\cdot$ iurz oter\\ 
+		\Que{} si \est{} morte blancheflur\\
+		S ire ueire pur \vostre{} amur\\ 
+		e le lui ment tut ascient\\ 
+		c har al rei out fait serement\\
+		\Quant{} floires ot \que{} ele \est{} morte\\
+		e issi forment se descunforte\\
+		L a culur pert li quor li ment\\
+		T ut pasme chet al paueme\nt\\
+		L a \christi ene ses bah 	i\\
+		D e pour getat un cri\\
+		L i criz fut haut \que{} li reis l$[$...$]$ot\\
+		c urant \'iuint \tit{c}{} plus tost po	t\\
+		e t lamere \'i uint ensement\\
+		\ra{G}{} nt dul un fait delur enfant\\
+		I l se \est{} pasme e mul\char"02BCt $[$...$]$poi$[$...$]$dure\\
+		T reis feiz $\cdot$ \quant{} reue\nt{} \molt{} \de mure\\
+		\invers \Quant{} ele nad mene mamie\\
+		c heles fait il kar me menez\\
+		\invers L a mort fait il \'a quei \de mure\\
+		a sa tumbe si la sauez\\
+		L i reis ala tumbe le meine\\
+		F loires \'i uait \'a \que l \que{} peine\\
+		I l uit les\isuper{c}t co \est{} blanche flur\\
+		a \qui{} floires out g\ra{n}t amur\\
+		D unc le restut tres feiz pasmer\\
+		a \'inz \qui l sul mot pout parler\\
+		a pres sa set li iuuencel\\
+		s ur la pere del tumbel\\
+		T endrem\tit{e}t cumence a plurer\\
+		\et{} blanche flur a regreter\\
+		h \'o\'i bele $\cdot$ B $\cdot$	F\\
+		I a fumes nez en un iur\\
+		e t en un nuit en gendre\\ 
+		S i cume no\textsuperscript{s}{} meres unt ac\tit{u}te\\
+		N urri au\tit{u}{} este ensemble\\
+		b ien deuss\tit{u}{} sic\tit{u}{} mesemble\\
+		e n un iur issir de	 uie\\
+		s i la mort fust \PER dreit partie\\
+		h \'o\'i blancheflur cler uisage\\
+		D e \que l \que{} \transp{fu\invers issez}\invers \transp{u\us{}} parage\\
+		V nches dame \de{} nul \'a\'age
+\end{paginamanoscritto}
+\begin{paginamanoscritto}{87v}
+		N e \transp{pl\invers us} \transp{f\invers ud} bele ne plus sage\\
+		M ort \est{} \pre ciose gemme\\
+		I amais ne nert plus bele f\tit{e}me\\
+		B ele $\cdot$ nus ne purrat ascriure\\
+		\Vostre{} beaute ne buche dire\\
+		c har la materie tele astreit\\
+		\Que{} nus a chef ne latrarreit\\
+		S un chef $\cdot$ sun cr\'in $\cdot$ sun uisage\\
+		k il dels\isuper{c}uereit \trop{} sereit sage\\
+		h \'a tendre face culuree\\
+		M eudre de u\us{} ne fut unche\textsuperscript{s}{} néé\\
+		L u \isuper{p}s \pur rez estre de beaute\\
+		e len seigne de cast	e\\
+		h umble estiez \et{} honurab le\\
+		\et{} \'a busuig succurable\\
+		p etit \et{} g\ra{n}t tut uus amou\nt\\
+		p ur la bunte \que n u\us{} truuou\nt\\
+		B ele nus nus entre amium\\
+		\et{} en es\isuper{c}uant cunseillum\\
+		L i uns al au\esuper{t}{} sen bon diseit\\
+		e n latin $\cdot$ nuls nentendeit\\ 
+		h \'o\'i morte enu\'ius	e\\
+		d e pute part cun\asuperscript{t}rius	e\\
+		I a apeléé ne uendra	s\\
+		N e ceus ki tame\tit{i}t ne amaras\\
+		c es ki plus te heent plus aimes\\ 
+		e ul\esuper{t}{} lur uoill les é meine 	s\\
+		N e se pot defendre saueir\\
+		d e $[$t$]$ei $\cdot$ pruez ne \canc{s}aueir\\
+		\Quant{} h\tit{o}{} plus uaut \et{} menz deit ui\esuper{u}\\
+		D \tit{u}c tentremez de lui occir	e\\
+		\Quant{} h\tit{o}{} deit ioie en sun u\'iua\nt\\
+		a uair $\cdot$ tu li tous sudaineme\nt\\
+		M ais \quant{} u\us{} aucun mendia\nt\\
+		c hi de uiellete uait trembla\nt\\
+		\et{} il tapele \PER{} g\ra{n}t tristece\\
+		N e uousoir sa g\ra{n}t uoillece\\
+		\Quant{} tu mamie me tollis\\
+		\Que{} uiure uoleit tort me fesis\\
+		O r refeis tort \quant{} uoil murir\\
+		\et{} io tapel ne uus uenir\\
+		M ort tu me fuis io te siurai\\
+		T u repuns io te querra i\\
+		\'a fai \que{} de quor uout murir\\
+		N e li poes guaires guandir\\
+		\parag{} Q u\tit{a}t aucun dolurs tapele\\
+		d \tit{u}c turnez bien ta ruele\\
+		T u uoirz auer regrez \et{} \pre iez
+		
+		\columnbreak \resetlinenumber
+		
+		I dunt te cheent ben tes de\sost{\canc{c}}{z}\\
+		p  arfai mais ne te preirai\\ 
+		a inz \qui l seit uespre io murrai\\
+		c har de sur main chaste uie\\
+		\Quant{} \PER du ai ma c\tit{u}pa\tit{i}gnie\\
+		M alme la sualme siurat\\
+		e n ch\tit{a}p fluri la truuerat\\
+		\'V ele cuntre cuilt flur	s\\
+		c har \molt{} sa fie en noz amurs\\
+		S enz demurer io la siurai\\ 
+		\et{} co ert c\tit{u}{} einz purrai\\
+		e n cui me uerrat \er{c}teinnement\\
+		e n ch\tit{a}p fluri u ele metent\\ 
+		\parag{} a tant sest drece en asta\nt\\
+		d euant le pere li anfa\nt\\
+		V n gref treist des\tit{u}{} greffer\\
+		d argent $\cdot$ ki \molt{} aueit cher\\
+		p ur $\cdot$ B $\cdot$ F $\cdot$ ki li dunat\\
+		d erainement \quant{} od lui \PAR lat\\
+		\Quant{} il alat \'a m\tit{u}torie\\
+		\sost[marg]{$[$...$]$}{d} unc ad parle al gref florie\\
+%		Inizialmente aveva scritto Q con sopra a, probabilmente sbagliandosi con il v. precedente stava scrivendo Quant, poi si accorge, cancella da Q e aggiunge una d a lato sx
+		G ref fait il \'a co fus f$[$ei$]$t\\
+		\Que{} fin meisses a cest pleit\\
+		M ei te dunad \pur{} remembrer\\
+		d e sei $\cdot$ \et{} a sun ous guarder\\
+		B lancheflur me\textsuperscript{s}ore fei \que{} deiz\\
+		M ai li en ueie kar co \est{} dreiz\\
+		\parag{} M ult me chalange $\cdot$ B $\cdot$ F \\
+		e n ma uie trop \'i de mur\\
+		e n sun quor buter le uoleit\\
+		\Quant{} sa mere le a\PER ceueit\\
+		S ur l\'ui curt le gref prent\\
+		P \'uis le chastia dulceme\nt\\
+		\parag{} M ere \textsuperscript{fait il}{} ia pur murir\\
+		n e purrai meis cest dol suffrir\\
+		B eau filz fait ele \molt{} $[$...$]$ es \tit{e}fanz\\
+		\Quant{} $[$...$]$ tamort es desiran	z\\
+		N ad sucel \textsuperscript{hom}{} si a murir\\
+		d e la mort po\textsuperscript{u}st resortir\\
+		M euz ne uousist estre mesauz\\
+		\et{} od lazeres uiure en b\sost{\canc{a}}{o}rdauz\\
+		c har trespasser de mort le pas\\ 
+		F ilz \de mort suffrir nest mie gas\\
+		\et{} si uus uus occie	z\\
+		e n ch\tit{a}p fluri pas ne uendrez\\
+		N e ne uerrez $\cdot$ B $\cdot$ 	$\cdot$ F\\
+		c el ch\tit{a}p ne receit pecheur\\
+		e n fer senz chal\tit{a}ge \'i metreit
+\end{paginamanoscritto}
+\begin{paginamanoscritto}{88r}
+		L a en irrez beau filz tut dreit\\
+		\parag{} M inos $\cdot$ thoas $\cdot$ ad am\tit{a}t\us\\
+		c il sunt iugeur de la \sost{$[$...$]$}{i}us\\
+%		prima c'era scritto sus, poi la s è stata cancellata ed è stata aggiunta la i sopra la u
+		e n enfern funt les iugemenz\\
+		c il uus metreient enturmenz\\ 
+		L a \'u \est{} dido \et{} bibli	s\\
+		c hi pur amur furent occis\\ 
+		p ur am\OR{} en ennfern dol fesanz\\
+		L ur druz en dulur \que ranz\\
+		M es il les \que rent \et{} querrunt\\
+		T uz iurz \et{} ia nes t\agg[mano]{r}uerru\nt\\
+%		Non è che sia molto chiara quella r sovrascritta
+		\parag{} M eis cher filz or te rec\tit{u}{} forte\\
+		a inz lauras uiue \que{} morte\\
+		I o \qui{} trouer ta$[$...$]$ medicine\\	
+		p ar \que{} re uiurat la meschine\\
+		\parag{} e le \est{} uenue plurante al rei\\
+		S ire fait ele entent a mai\\
+		I o te \textsuperscript{re}quer pur deu le g\ra{n}t\\
+		\Que{} aies \er{m}ci de tun enfant\\
+		L a se fust occis \quant{} le parchui\\
+		o d un greffe $\cdot$ mais tant \pre s fui\\
+		\Que{} ainz \qui l fust guarn	i\\
+		d es mains lu greffe li toli\\
+		\parag{} D ame fait il encore suffrez\\
+		c est doil lairrat u\us{} le uerre	z\\
+%		si vede che prima aveva scritto verraz, poi cambia la a in una e. 
+		\'a{} fai fait ele uaire \pur{} murir\\
+		k ar il murrat par c\'o{} suffrir\\
+		d e tuz enfanz mais nul nau\tit{u}\\
+		\et{} cestui degre occi $[$.\canc{.}.$]$ um 		$[$...$]$\\
+%		sotto la seconda rasura c'era scritto z
+		\Que{} dirrat l\tit{u}{} par le pai	s\\
+		\Que{} nus la ur\tit{u}{} de gre occi s\\
+		\parag{} D ame fait il \que n uolez uus\\
+		D ir\tit{u}{} li dunc $\cdot$ beau sire \'e uu\textsuperscript{s}\\
+		c har \'uen semble les auerez\\
+		\'V ambedous \PAR{} lun \PAR{} drez\\
+		\parag{} B eau filz fait ele \PAR{} engeien\\
+		p ar le tum pere \et{} \PAR{} le men\\
+		F e\'imes cest tumbe ici\\
+		e le ni est pas mais tut issi\\
+		V uli\tit{u}{} \que{} tu l ubliasses\\
+		\et{} de tun parage espussasses\\
+		F emme fille de alcun $[$...$]$rai\\
+		k i onurast \et{} nus \et{} tai\\
+%		le abbreviazioni per ET sono qui diverse dal solito
+		n e uuliums \que{} blancheflur\\
+		e n auant eust tamur\\
+		\pur{} co que \christi ene esteit\\
+		p oure chose de bas en dreit\\
+		M archant lunt achate	e\\
+		e t \canc{l}au\esuper{t}{} lenunt mene	e
+		
+		\columnbreak \resetlinenumber
+		
+		\parag{} B eau filz dit ele pur deu merci\\
+		c har tut \est{} ueirs sic\tit{u}{} io di\\
+		\Que{} tu cest dol ne me\er{n}{} mais\\
+		e n cest pais remeing en pais\\
+		\parag{} D ame fait il dites uus ueir\\
+		B eaus fait ele tul poz ueir\\
+		\'a tant la pere unt remue\\
+		\Quant{} il desuz ne\textsuperscript{nt}nad \osuper{t}ue\\
+		D eu rent \ra{g}ces silén mercie\\
+		\Quant{} sot \que{} uiue ert samie\\
+		\Quant{} co ueit dit \qui lla \que rra\\
+		\et{} si deu pleist enchore laura\\
+		D e co seuante \qui l lirrat \que rre\\
+		I a nert en si estrage terre\\
+		\Quant{} laura \usuperscript{t}ue puis reuendra\\
+		\'a \'ag\ra{n}t \'io\'ie la remerra\\
+		\parag{} L a ioie li fait oblier\\
+		T ut le \ra{t}uaill de li \usuperscript{t}uer\\
+		\parag{} S e\tit{i}gnurs ne u\us{} es\er{m}ueillez\\
+		c har si dam\OR{} \est{} iustisie	z\\
+		c o \qui de faire \er{c}tainneme\nt\\
+		d unt se \er{m}ueill\tit{e}t tute g\tit{n}t\\
+		c o dist caldes \et{} platun\\
+		\Que{} pas ne \qui dereit nus hom\\
+		Q uestre poust co \que{} fer	a\\
+		c il ki damur destreit serra\\
+		\parag{} D e co \que{} uiue \est{} feit g\ra{n}t ioie\\
+		\et{} dit \que{} lui nechaut \qui l \'o\'ie\\
+		L i reis purnient se penereit\\ 
+		I a autre f\tit{e}me ne espusereit\\
+		a tant en \est{} al rei uenu\\
+		L i reis lez \et{} ioiant en fu\\
+		\Quant{} il le uit \et{} puis ire\\
+		\Quant{} il li deman\de{} cunge\\
+		d aler \que rre la damoissele\\
+		c har il de li ne set nuuele\\
+		n e ne set dire en \que le terre\\
+		I lla deuie aler querre\\
+		\parag{} L e cunseill blasme a la re\'ine\\
+		p ar chi il uendi la meschine\\ 
+		L u \colorbox{yellow}{\cruxdesp\cruxdesp\cruxdesp} maudit kele fud u\tit{e}due\\
+%		chiedere un consulto
+		c har sun filz \PAR rt \quant{} lad \PER due\\
+		M il mars dargent \pur{} li durreit\\
+		\et{} \quant{} \qui l il \isuper{p}st ouoc g\ra{n}terere\textsuperscript{i}t\\
+		S il la trouast mais ne fra\\
+		V oille \tit{u}{} nun sen c\tit{u}siura\\
+		\parag{} F ilz fait li reis char remanez\\
+		S ire fait il peche auez\\
+		c \tit{u}{} m\tit{u}{} aler plus hasterez
+\end{paginamanoscritto}
+\begin{paginamanoscritto}{88v}
+		\et{} mei \et{} li plus tost reuerrez\\
+		\parag{} F ilz \quant{} remein\esuper{d}{} ne uule	z\\
+		D ites c\tit{u}{} errer uuldre	z\\
+		c har \vostre{} uolunte fera	i\\
+		\Quant{} \que{} ous uus ert u\us{} \usuperscript{t}uera	i\\
+		c heres pal\textsuperscript{i}es $\cdot$ \et{} or $\cdot$ \et{} arg\tit{n}t\\
+		B ons dras $\cdot$ cheuaus $\cdot$ \et{} bele g\tit{n}t\\
+		\parag{} S ire dit floires or oie	z\\
+		\et{} si u\us{} plaist \sost{$[$...$]$}{si}{}  mescute 	z\\
+%		c'era prima scritto ORE, cancellato e sostituito con SI
+		o ume marchant la \que rra i\\
+		c har set sumer\textsuperscript{s}{} od mai \er{m}rai\\
+		L es dous $[$...$]$ chargiez \de or \et{} \de arg\tit{n}t\\
+		\et{} de ueissele a muntale\nt\\
+		L e terz de\de ners munaie 	z\\
+		a tant en auer\tit{u}{} nus ase	z\\
+		L es dous puis de chers dra	s\\
+		L es meillurs \que{} tu auera	s\\
+		D e beiures \et{} de marterin	s\\
+		S et humes ait od les vii$\cdot$ sumers\\
+		\et{} io ot mai tres esquer	s\\
+		c hi \nostre{} man\er{g}{} pur querru\nt\\
+		e t nos cheuaus guarderu\nt\\
+		V os\textsuperscript{tre}cham\er{b}lanc sire re	i\\
+		V us pri \que en ueiez od ma	i\\
+		c har ben set uendre \et{} acha\er{t}\\
+		\et{} a busi\tit{u}g cunseill duner\\ 
+		p ur tut serra \nostre{} achaisun\\
+		\et{} \nostre{} escu \'a tut busu\tit{i}gnun\\
+		\et{} si la poums reuai	r\\
+		p ar aucun marche \de{} \nostre{} auair\\
+		N us en du\textsuperscript{r}r\tit{u}{} largeme\nt\\
+		p uis reuendr\tit{u}{} leeme\nt\\
+		\parag{} L i emphes fine sa rei sun\\
+		\et{} li sire c\tit{u}{} prudum\\
+		T restut li ad apparaille\\
+		\Quant{} uendrat pr\tit{e}dre le conge\\
+		a d li reis la cupe demandee\\ 
+		k i pur $\cdot$ B $\cdot$ F $\cdot$ fud dunee\\
+		c este fait il emportera 	s\\
+		p oet cel estre par li raura	s\\
+		S ele \invers \transp{pur} \transp{chi} \invers li fud uendu	e\\
+		S ire $\cdot$ chi \char"F160{} B $\cdot$ F $\cdot$ ta dru	e\\
+		\et{} sen demaine pale fra 	i\\
+		L i ad feit en seler li re	i\\
+		c hi del une part fud tut blanc\\
+		d el au\esuper{t}{} ruge cume sanc\\
+		L a susceles ert de palies cheres\\
+		S i ert urlee tut ascheccher	s\\
+		T ute la sele é li arcun
+		
+		\columnbreak \resetlinenumber
+		
+		s unt de la cost de un peissun\\
+		L a culur est inde \er{u}meille\\
+		N auturaum\tit{e}t ag\ra{n}t \er{m}ueille\\
+		e n \est{} faite la taillur	e\\
+		\et{} li or asis par g\ra{n}t cur	e\\
+		L a cuuerture de la sele\\ 
+		e st de un brun palie de castele\\
+		T ute floccheé a fil dor frai	s\\
+		k ar tele la uuleit li rei	s\\
+		L es estriues $\cdot$ \et{} les cengle 	s\\
+		D e sei $\cdot$ neis les cun\esuper{t}cengle	s\\
+		L aceos merueillusement\\
+		T utes les bucles s\tit{u}t darg\tit{n}t\\
+		L i estriu ualent un chastel\\
+		d or fin s\tit{u}t uuree anee	l\\
+		L i freins \est{} \molt{} ben fait $\cdot$ \et{} chers\\
+		V nc ne uit plus bel cheualer s\\
+		L e cheuechal \est{} de fin or\\
+		L es peres ualent un tresor\\ 
+		c hi al blanc esmal \sont{} assis\\
+		e smal en lor par en\esuper{t}{} mi	s\\
+		L i frains fut $[$...$]$ tut \de lor \de spa\tit{i}gne\\
+		\et{} sacez meuz en uaut lu fraigne\\
+		\Que{} lor ne les peres ne fu\nt\\
+		\Que{} tutes \pre cioses sun	t\\
+		L es re\tit{i}gnes de fil dor esteien	t\\
+		D issi la \'u del frein parteie\nt\\
+		T restut eissi \'a paraille\\
+		L ad li reis a sun filz baille\\
+		e la re\'ine sun ane	l\\
+		a l deit ad mis al iuuencel\\
+		F ilz fait ele cest guardez ben\\
+		T ant \tit{c}{} laurez mar crendrez ren\\
+		F er ne uus pot entamer\\ 
+		n e fou ardeir $\cdot$ ne ewe naer\\
+		F ilz cest \transp{g\ra{n}\invers t} anel \invers \transp{ad} puissance\\
+		S ien poez auoir fiance\\
+		\Que{} uus larien \que{} querrie	z\\
+		\Que{} tost u tart tut nel aie	z\\
+		\parag{} I l \pre nt lanel sil en \er{m}ci	e\\
+		\et{} dit \que{} u$[$n$]$core laurat samie\\
+		\parag{} a tant lur deman\de{} cunge\\
+		L i reis li ad plurant dune\\
+		a sa mere \'i ad cunge \isuper{p}{} s\\
+		e le plure \et{} dit mis chers amis\\
+		a deu u\us{} seiez cumand	e\\
+		\isuper{p}{} st len sil ad seit feiz beise\\
+		\et{} fesist plus sen fust ais	e\\
+		L i reis li tout \esuper{t}is feiz le beise
+\end{paginamanoscritto}
+\begin{paginamanoscritto}{89r}
+		L a les uerrez amdous plurer\\
+		T ortre les puinz lur \isuper{c}ns tirer\\
+		e t tel dol faire al partir\\
+		c ume sile ueissent id\tit{u}c murir\\
+		c har il dutount co \qui l en uirent\\
+		M ais ne uerr\tit{u}t neil nel fire\nt\\
+		\parag{} a tant lur ad dit en plura\nt\\
+		S i cume cil \qui{} pite rad grant\\
+		L i damoiseaus lur dit uale\\ 
+		e t il lunt \'a de\textsuperscript{u}{} cumand	e\\
+		e s le uus fors de la cit	e\\
+		o d lur sumer\textsuperscript{s}{} ben \'a rute\\
+		I l \et{} sis cham\er{b}lans cunseilla\nt\\
+		\et{} lur iurnéés \'apparaille\nt\\
+		a l port uolent \isuper{p}mes aler\\
+		\'V $\cdot$ B $\cdot$ F $\cdot$ entrat en me	r\\
+		T ant sunt erre l\'a s\tit{u}t uenu\\
+		C hes un burgeis sunt descendu\\
+%		L'ultima U è molto srana
+		C hi maisuns out larges \et{} g\ra{n}z\\
+		k ar her\er{b}ger soleint marchanz\\
+		\Quant{} li cheual s\tit{u}t \'a stable\\
+		F ein \et{} aue\'ine unt a plente\\
+		e t cil \qui{} fu cumand	e\\
+		a s astaus al burc sunt ale\\
+		c hars achatent des plus cheres\\
+		c har il eu trouent \de maneres\\
+		e t li sires lad ben cumand	e\\
+		\Que{} il en aient a plent	e\\
+		p a\'in \et{} u\'in funt aporter\\
+		M ult a\pre stent cher super\\
+		M archant dient quil sunt\\
+		p ur cel mes\er{t}{} mer passeru\nt\\
+		F loires dient \que st lur se\tit{i}gnur\\
+		S ons \est{} li aueirs nest meillur\\ 
+		\Quant{} il furent ase$[$...$]$ur 	e\\
+		e t lur mar\er{g}{} fut aprest	e\\
+		N apes funt metre \et{} uunt lauer\\
+		p uis sastst\textsuperscript{r}ent al manger\\
+		L iostes \est{} pruz \et{} uaillan	z\\
+		d e iuste sei aseit lenfan	z\\
+		M ult lonure \et{} tient che	r\\
+		\et{} sumunt le \molt{} \de l manger\\
+		L a table fu mult marcheande\\ 
+		\ra{G}{} nt plent unt de uiand	e\\
+		T res ben le seruent li serga\nt\\
+		V \'in lur muissent \'a espandant\\
+		e n cupes dor hanaps darge\nt\\
+		M uissent cher u\'in \er{h}be piment\\
+		L i marchant \ra{t}uaille fure\nt
+		
+		\columnbreak \resetlinenumber
+		
+		\'a seiz mangerent \et{} ben bure\nt\\
+		S uuent dient pur le bon uin\\
+		Q uil $[$...$]$unt lostel sein martin\\
+%		c'era una "l" prima di "unt" che è stata poi erasa, anche se non benissimo
+		c il se deduent leement\\
+		F $\cdot$ a $\cdot$ b $\cdot$ ad sunt tale\nt\\
+		p ur bon uin pas nel ublie\\
+		M ult \isuper{p}se poi senz li sauie\\
+		p ur li suuent sen\esuper{t}{} ubliot\\
+		\et{} par fundement suspirot\\
+		e t ne dunot guarde \'a sa main\\ 
+		S e il \PAR neit \'u char \'u pain\\
+		L a ostesead bien tut asguarde\\
+%		La A di LA è stata aggiunta pare in un secondo momento 
+		d el$[$...$]$cute ad sun$[$...$]$seinu\OR{} bute\\
+		S ire fait ele auez uou\\
+		c um cist enfes sest cuntenu\\
+%		Anche questa U è come quella di prima
+		S un main\er{g}{} lait \pur le penser\\
+		S uuent lui uei mult suspirer\\
+		p ar m\tit{u}{} chef nest pas march\tit{a}t\\
+		G entiz h\tit{u}{} \est{} el uait \que rant\\
+		D unc ad lenfant a réisun mis\\
+		S ire fait ele \molt{} es pensi	s\\ 
+		a cest man\er{g}{} tai \'a guard	e\\
+		p oi \'as mange \molt{} as pens		e\\
+		c \'o \esuper{q}n aspris serreit leger\\
+		a aquiter decest manger\\
+		a utel \'ui \'io lautre iu	r\\
+		d a damoisele blancheflur\\
+		e issi se numa ele a mai\\
+		e le te resemble par ma fai\\
+		B ien poez estre dun \'a\'age\\
+		V us resemblez \de{} uisage\\
+		e nsement al man\er{g}{} pensot\\
+		\et{} un sun ami regretout\\
+		F loire \qui{} amie ele $[$...$]$asteit\\
+		\pur{} \qui{} tolir lum la uuleit\\
+		c il chi la ca\er{t}ent diseient\\
+		\Que{} n babilonie la \er{m}reient\\
+		a l amirall tant la uen\esuper{d}ient\\
+		\Que{} a duble \'i guanereient\\
+		d e la ioie si ses bah	i\\
+		Q unc ne sot si a bat	i\\
+		L u uin $\cdot$ \que{} deu\tit{a}t lui esteit\\
+		o d sun cutel \qui l tenei	t\\
+		L i ostes si crie il \est{} forfe\textsuperscript{i}t\\
+		a mende n\us{} serrat cist plait\\
+		\et{} il dient co \est{} dreit tuit\\
+		c har lez en s\tit{u}t \pur{} le deduit\\
+		F loires une cupe dor fin\\
+		e mplir ad fait de bon u\'in
+\end{paginamanoscritto}
+\begin{paginamanoscritto}{89v}
+		a d soste ad fait le prese\nt\\
+		p uis li dit dame icest u\us{} re$[$...$]$nt\\
+		p ur co \que{} maues dit nuuele\\
+		d e blancheflur la domoisele\\
+		p ur li ert \que{} pensou	e\\
+		a cest manger \et{} suspirou	e\\
+		\et{} \pur{} co que io ne sauei	e\\
+		Q uel part \que rre la deuei	e\\
+		o r le siurai en babiloni	e\\
+		p lui ne uent ne mer essoni	e\\
+		a \pre s dit $\cdot$ li uins aspandu	z\\
+		S eignur\textsuperscript{s}{} \est{} dreiz \que{} seit renduz\\
+		T ant en faites sur mai uenir\\
+		c \tit{u}{} uus uendrat \'a plaisir\\
+		a tant es uus quatre escuers\\
+		\Qui{} aportent \qua tre sesters\\
+		L ui en mist uin \isuper{p}mes \'a\'amende\\
+%		La T di MIST è aggiunta dopo 
+		p uis li dient le hanap rendre\\
+		a l ost \quant{} laurad bu	u\\
+		I l beit $\cdot$ \et{} puis li ad rendu\\ 
+		\et{} li au\esuper{t}{} par la maisun\\
+		d el u\'in beiuent \'a tencun	t\\
+		L i plus poure setent \'a riche\\
+		\et{} de hardement \molt{} sa fiche\\
+		c il se deduent lééme\nt\\
+		a tant es u\us{} turne li ue\nt\\
+		L i uespres ert b\textsuperscript{i}en \'a uesprez\\
+		\et{} li floz tuit al port muntez\\ 
+		L i \cruxdesp rs est clers les nues series\\
+		a l est tu\textsuperscript{r}nent les wirewite s\\
+		c o dient li meistre des nefs\\
+		\Que{} uent aurunt ple\'ins lur trefs\\
+		L ungement sur iur ne \'iunt\\
+		\et{} del passer desirant sunt\\ 
+		\parag{} D unc funt crier li notener\\ 
+		p ar la uile qua gent charger\\
+		T ut cil \que{} en babilonie irrunt\\ 
+		V en ces terres \qui{} de la sunt\\ 
+		\parag{} F loires loit \molt{} sen fait le\\
+		d errer sest \'aparaille	e\\
+		\Quant{} sunt cunrai out \'aquite\\
+		a sun ost ad del sun dun	e\\
+		p uis prent par bon am\OR{} conge\\
+		a snes uenent si \sont{} charge\\
+		S un asturman ad \molt{} \pre ie\\
+		\et{} illi ad ben otri	e\\
+		\asuperscript{Q}{} \'icel port lé riuer	a\\
+		d unt il plus tost uenir purra
+		
+		\columnbreak \resetlinenumber
+		
+		e n babilonie la cite\\
+		c har h\tit{u}{} li dit \et{} ad cunte\\
+		\Que{} di cel iur en un mais\\ 
+		L a sembler\tit{u}t tut li reis\\
+		c hi del amirall \er{t}res tenent\\
+		\et{} \'asa curt as festes uene\nt\\
+		\'a une feste \que{} il tendra\\
+		S e d\tit{u}c fait il esteie la\\
+		M es \usuperscript{t}ssaus pot estre \'i uend\asuperscript{i}e\\
+		\et{} \qui{} que io i guainnerei	e\\
+		L i uenz fud bons \et{} li eris cler\\
+		a tant se sunt en\esuper{t}{} en mer\\
+		a l re\ra{t}it \et{} al $[$...$]$uent nor	t\\
+		L es nefs tutes eissent \de l port\\
+		L ur tref unt tut deshanaches\\
+		\et{} sus desques tup\textsuperscript{s} sache	s\\
+		S is fert li uenz \qui s fait errer\\ 
+		é suus florie en haute mer\\
+		e n la nef out tel cunra	i\\
+		c \tit{u}{} il fust \'u \sost[mano]{\canc{c}\canc{u}\canc{n}\canc{s}}{ques}{} \'u ra	i\\
+%		La correzione è posteriore
+		V int iurz plener\textsuperscript{s}{} \PAR{} mer erra\\
+		\Que{} nule \er{t}re ne truu	a\\
+		a l nofme iur \est{} ariu	e\\
+		S uz baudac une g\ra{n}t cit	e\\
+		c hi fut sur une roche bise\\ 
+		d e sus le port en haut \'asise\\
+		d ei loc pot h\tit{u}{} \quant{} fait cler\\
+		c ent lius lung ueer en mer\\
+		\parag{} B ien un tenu li notener\\
+		a la cite lur dreit senter\\
+		c o \'u \est{} porz dunt le re\qui st\\
+		L i emfes \que{} la le mesist\\
+		\parag{} D ei loc purrat a \qua tre iurz\\
+		d eices diuern \et{} des plus curz\\ 
+		e n babilonie od ses sumers\\
+		V enir sil nad desturber	s\\
+		\parag{} S a \pro messe \et{} sen fret demande\\
+		\et{} illi dune \et{} bone \et{} \ra{g}nd	e\\
+		V int mars dor fin \et{} xx$\cdot$ darge\nt\\
+		L i fait liurer ioius\tit{e}me\nt\\
+		c har uis li ert\textsuperscript{q}en parai		s\\
+		L ait mis \quant{} ert al pai	s\\
+		\'V samie quidot truue	r\\
+		Q uil siut \PAR{} tere \et{} \PAR{} mer\\
+		a tan deschar\tit{g}nt les \usuperscript{t}sseaus\\
+		d el deschar\er{g}{} \sont{} \molt{} igneaus\\
+		e t sunt uenu ala cite\\
+		d esuz \qui il sunt \'ariu	e		
+	\end{paginamanoscritto}
+
+	\begin{paginamanoscritto}{90r}
+		c hes un burgeis sunt herberge\\
+		c hi \molt{} ert riches de marche\\
+		\et{} par mer sun marche menout\\
+		\Quant{} charge aueit mer passeout\\
+		e n la sue nef passere\nt\\
+		L i march\tit{a}t \qui{} la chatere\nt\\
+		F loires \qui{} blancheflur \que rrei	t\\
+		\et{} pur \invers \transp{si} \invers \transp{qui} dolenz esteit\\
+		\et{} en sa maisun la nuit uirent\\
+		\Quant{} fors de mer eissu furent\\
+		p ar lui co \qui t reorra nuuelle\\
+		F loires iloc de la pulcel	e\\
+		L i cham\er{b}la\'ins fait les \usuperscript{t}sseaus\\
+		d eschar\er{g}{} $\cdot$ \et{} puis les cheuaus\\
+		B ien astabler $\cdot$ \et{} afferrer\\
+		\et{} de litere \et{} de manger\\
+		e n cel ostel trestut truuerent\\
+		\asuperscript{Q}{} n\que{} al \agg[marg,mano]{lur} os $[$...$]$ demandere\nt\\
+%		rasura dopo os. La cosa cancellata è sostituita sul margine sx da lur.
+		F ain \et{} au\'eine $\cdot$ \et{} \molt{} bon\textsuperscript{s}{} u\'ins\\
+		c har $[$s$]$alee fresche \et{} poucins\\
+		L u man\er{g}{} \invers \transp{fait} \invers \transp{unt} \molt{} has\er{t}\\
+		c har \ra{t}uaille sunt \molt{} \PAR{} mer\\
+		L i port esteit al amiraill\\
+		M eint hom \'i ad \'u\'u trauaill\\
+		\'V seit a dreit \'u seit \'a tor 	t\\
+		T ut lur estout duner al port\\
+		L a siste part de lur aueir\\
+		\et{} puis iurer \que{} il dient ueir\\
+		\et{} rendre tut \'ad\tit{a}marsile\\
+		c il \qui{} maistres \est{} \de{} la uile\\
+		\Quant{} cel aueir ourent rendu\\
+		\et{} lur man\er{g}{} a \pre ste F	u\\
+		d unc unt laue \et{} s\tit{u}t assi	s\\
+		e l plus bel liu unt $\cdot$ F $\cdot$ mis\\
+		I l un\textsuperscript{t}{} \'a{} man\er{g}{} richeme\nt\\
+		\et{} si maniument leeme\nt\\
+		\parag{} M ais floires \molt{} poi mangat\\
+		p ur samie dunt il pensat\\
+		L i ostes sest \'a parceu	t\\
+		\Qui{} l nest pas lez \quant{} l$[$a$]$t ueut\\
+		S ire fait co mest \'a uis\\
+		\pur{} \vostre{} auair estes pensis\\
+		p ur la custume \que{} \trop{} \est{} g\ra{n}t\\
+		I o pens del sire dist lenfant\\
+		L i ostes dit tut autre tel\\
+		V i io lautrer en cest ostel\\
+		c i uint lautrer une \con paigne\\
+		d e marchanz co \qui d despa\tit{i}gne
+		
+		\columnbreak \resetlinenumber
+		
+		M ener par mer ai cest port\\
+		c o mest uis si dreit recort\\
+		V ne pulcele ki si duleit\\
+		\et{} ensement se cunteneit\\
+		I o loi nu\er{m}{} blancheflur\\
+		\et{} en ma nef menot g\ra{n}t dolur\\
+		Y ci al man\er{g}{} suspirout\\
+		V n sun ami regretout\\
+		F loires \est{} lez de la nuuele\\
+		\'V mane\sost[mano]{\canc{i}}{in}t fait il la pulcele\\
+%		la correzione è di mano successiva
+		c il respunt \quant{} sen alere\nt\\
+		e n babilonie la menerent\\
+		F loires len dune unbon m\tit{a}tel\\
+		\et{} un hanap dargent bel\\
+		S ire fait il co uoill\que{} aiez\\
+		\et{} $\cdot$ B $\cdot$ gre en sa \sost[mano]{$[$...$]$}{c} e	z\\
+%		mi pare che la lettera cancellata è una g. Anche qui la correzione è successiva, l'inchiostro è diverso 
+		k ar li sui ci uenu \que rre\\
+		\Que{} \transp{emble} \invers \transp{fu} \invers me de materre\\
+		\Quant{} del man\er{g}{} s\tit{u}t suffisant\\
+		L es napes ostent li seriant\\
+		d unc funt lur liz \'aparaillier\\
+		L as sunt si se u\tit{u}t cu\sost[mano]{\canc{g}\canc{e}\canc{r}}{cher}\\
+%		correzione di mano successiva
+		\Quant{} floires dort sun q\textsuperscript{or}{} ueille\\
+%		la o di floire è molto strana. or sopra q è di mano diversa
+		o d $\cdot$ B $\cdot$ giue \et{} cunseille\\
+		M eis sun dormir \tit{e}{} mult petit\\
+		a l matin \quant{} le iur u\tit{i}t\\
+%		Il titulus su I è di mano successiva
+		S es c\tit{u}pa\tit{i}gn\tit{u}s ad asueillez\\
+		\Quant{} il se s\tit{u}t aparaille	z\\
+		a l dreit chem\tit{i}{} s\tit{u}t ale\\
+		V ers babilonie la cite\\
+		c ele nuit a un chastel u\tit{i}drent\\
+		\'V il mult herbege fure\nt\\
+		\et{} le dema\textsuperscript{i}n$[$...$]$ ben \PAR{} matin\\
+		S e remetent en lur chemin\\
+		L a nuit se resunt herbege\\
+		e n un uile queout marche\\
+		\'V il reoient de li parler\\
+		p ar iluc la uit hum passer\\
+		a l terz iur deuant uesprer\\
+		p ar uindrent \'a un braz de mer\\
+		L enfer la num\tit{e}t el pai	s\\
+		d el autre part \est{} munt felis\\
+		\'V n chastel riche $\cdot$ \'u cil maneit\\
+		k i la g\tit{n}t utre cunueit\\
+		c har ert reide \et{} par fu\nt\\
+		I l ni aueit ne planche ne punt\\
+		M ais al riuache un corn aueit\\
+		k i aun pel pendu asteit		
+	\end{paginamanoscritto}
+	\begin{paginamanoscritto}{90v}
+		O d \qui{} li uenant cornouent\\
+		k i le notoner \'apelouent\\
+		V n deus le corne $\cdot$ \et{} illes ot\\
+		a eus uint si tost cum pot\\
+		L i meistre sist en un batel\\ 
+		o d sei quill\sost{$[$...$]$}{i}{} lu iuuencel\\
+		e t li serianz les noteners\\
+		e n la nef \ra{t}ient les sumer s\\
+		\'a tant cumencent a nage r\\
+		e t marcheant \et{} notene	r\\
+		L i meistre esguarde uer\textsuperscript{s}{} lenfa\nt\\
+		G entilz h\tit{o}{} semble ensun s\tit{e}bla\nt\\
+		p uis li dit sire c\tit{u}{} errez uus\\
+		M archant sui ial ueez uu s\\
+		e n babilonie uoill aler\\
+		p ur uendre \et{} pur acha\er{t}\\
+		S i en cest chastel mesun auez\\ 
+		\'a nuit mais n\us{} \er{h}berge	z\\
+		p ar fei fait il sire si ai\\
+		V ol\tit{u}tiers uus \'i herbe\er{g}ra	i\\
+		M ais fait il baus \pur{} co le diseie\\
+		\Que{} murne \et{} pensif u\us{} uei	e\\
+		t ut ensement u\'i{} \'io u an\\
+		e n tur la feste seint iohan\\
+		c einz une pulcele entrer\\
+		\et{} tut ensement fort plurer\\
+		M ais \molt{} fait il la resemblez\\
+		S un frere estre bi\tit{e}{} purrie	z\\
+		\Quant{} il loid sun chef drecha\\
+		S ire fait il \'u ennala\\
+		e n babilonie fud menee\\
+		L amiraill lad achate e\\
+		F loires lad \quant{} \qui l poet celee\\
+		\et{} \quant{} il furent a riu	e\\
+		o d lui la nuit sunt her\er{b}ge\\
+		L en \de{} main \quant{} il \pre nt cunge\\
+		a sun ost cent souz duna\\
+		e n apres \molt{} li preia\\
+		\tit{Q}{} n si babilonie oust\\
+		a mi ki aider li poust\\
+		k e par enseignes lui mandast\\
+		\asuperscript{Q}{} sun busu\tit{i}g le cunseillast\\
+		S ire dit il ainz ke uengez\\
+		e n babilonie $\cdot$ si truuere	z\\
+		V n flod deewe \molt{} \PAR fund\\
+		\Quant{} en aurez passe le pund\\
+		d \tit{u}c \usuperscript{t}uerez lu pontene	r\\
+		M is c\tit{u}paig \est{} si mad \molt{} cher
+		
+		\columnbreak \resetlinenumber
+		
+		e n babilonie \est{} riches hom\\
+		G rant tur \'i ad \et{} forte maisun\\
+		d e nos dous porz sum\us{} \con painz\\
+		\PAR{} mi part\tit{u}{} tuz nos gain	z\\
+		c est men anel li portere	z\\
+		d e mai part si li dirre	z\\
+		\Qui{} l uus c\tit{u}seillt c\tit{u}{} meuz purrad\\
+		I o \qui d quil uus herber\er{g}ra	d\\
+		a \'i{} tant sest \de{} lui part	i\\
+		a l pund \est{} uenu ainz mid	i\\
+		L e pund passent si uunt aua\nt\\
+		L e puntener \usuperscript{t}uent sea\nt\\
+		a l ped del pund desucz un ar\esuper{b}\\
+		s ur un perrun ki fud \de{} marbre\\
+		I l est \molt{} richement ue\st u\\
+		\pro{} dom lur \PAR rt \quant{} lunt ueu\\
+		I a h\tit{u}{} al punt ne passast\\
+		\asuperscript{Q}{} tre deners ne li duna\st\\
+		\et{} autre tant de cheua	l\\
+		F loires salue l\'u{} uassa	l\\
+		d e tut ses \tit{ds}{} lad salu	e\\
+		\et{} plus li ad lanel dun	e\\
+		e n se\tit{i}gnes de sun \con pa\tit{i}gniur\\
+		\Qui{} l le herberge en sa maisun\\
+		\et{} \'a sun busu\tit{i}g li c\tit{u}seillt\\
+		S i c\tit{u}{} samur auer uulei t\\
+		I l ad lanel ben cune	u\\
+		R eceu lad ben lenf	u\\
+		L e son anel li ad$[$...$]$baill	e\\
+		\'a sa f\tit{e}me lad enue	e\\
+		\Que{} ben le herbeit pur samur\\
+		\et{} puis li ad mustre $[$...$]$ sa tur\\
+		e s le uus al ostel uen	u\\
+		p ur anel sunt ben rece	u\\
+		I l se herbergent leeme\nt\\
+		\'a{} stables truuent \'a tale\nt\\
+		o r \est{} floires en lacite\\
+		\'V estre auait tant desir	e\\
+		h erberge c\textsuperscript{h}es le ponte\er{n}\\
+		d e cunseill ad \molt{} g\ra{n}t mes\er{t}\\
+		c har ia seit co \que{} uenu soit\\
+		L a \'u tant uenir desireit\\
+		I l ne set si cunseill nanad\\
+		c onfaitement se cun\textsuperscript{ten}drad\\
+		S auei\textsuperscript{r}{} se met en sun curage\\
+		\Que{} lui remem\esuper{b}{} sun parag	e\\
+		\et{} c\tit{u}{} il erre folement\\
+		f ait ele char ten tent
+	\end{paginamanoscritto}
+
+	
+\end{document}

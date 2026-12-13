@@ -1,0 +1,52 @@
+# When a LaTeX file of files_tex/ changes, rewrite the TEI files (and the
+# synoptic alignment) from it (tex2tei.py), regenerate the HTML pages
+# (build.py) and commit the result on the same branch.
+name: Rebuild from the LaTeX edition
+
+on:
+  push:
+    branches: ["**"]
+    paths:
+      - "files_tex/**"
+      - "tex2tei.py"
+      - "transformation_scripts/latex2tei/**"
+      - ".github/workflows/tex-to-site.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# two pushes in a row: the second run waits for the first one
+concurrency:
+  group: tex-to-site-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install "saxonche~=13.1" "fonttools[woff]~=4.0"
+
+      - name: LaTeX → TEI
+        run: python tex2tei.py --report
+
+      - name: TEI → HTML
+        run: python build.py
+
+      - name: Commit the regenerated files
+        run: |
+          git add files_xml docs
+          if git diff --cached --quiet; then
+            echo "The TEI and the pages were already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898729+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Regenerate the TEI and the pages from the LaTeX edition" \
+                     -m "Made by the 'Rebuild from the LaTeX edition' workflow from ${GITHUB_SHA::7}."
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"

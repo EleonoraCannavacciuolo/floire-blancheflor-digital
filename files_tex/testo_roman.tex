@@ -1,0 +1,3557 @@
+% !TeX TS-program = lualatex
+
+\documentclass[12pt,onepage,a4paper]{scrartcl}
+\usepackage[left=3cm,right=3cm,top=3cm,bottom=3cm]{geometry}
+
+% Gestione font
+\usepackage[no-math]{fontspec}
+\usepackage[math-style=ISO, bold-style=ISO]{unicode-math}
+\setmainfont{EBGaramond}[Numbers=OldStyle]
+
+\usepackage{amsmath}
+\newcommand{\cd}{$\cdot$}
+\newcommand{\td}[1]{$\tilde{\mathrm{#1}}$}
+\newcommand{\cruxdesp}{$\dagger$}
+\usepackage{nopageno}
+\pagestyle{empty}
+
+\newcommand{\isuper}[1]{#1\char"0365}
+\newcommand{\osuper}[1]{#1\char"0366}
+\newcommand{\canc}[1]{#1\char"0323}
+\newcommand{\crux}{\char"2020}
+\newcommand{\csuper}[1]{#1\char"0368}
+\newcommand{\tit}[1]{#1\char"0303}
+
+
+\setlength\parindent{0pt}
+
+\usepackage{lineno}
+
+\setkomafont{section}{\normalfont\Large\scshape}
+
+\usepackage[strict]{changepage}
+\setlength\linenumbersep{-3cm}
+
+
+\begin{document}
+	
+
+
+	\begin{adjustwidth}{3.5cm}{}
+	\begin{linenumbers}
+		\modulolinenumbers[5]
+		
+		
+		Seignor baron, or entendeiz\\
+		Faites pais et si escoutez\\
+		Bone estoire, par tel senblant\\
+		Que Dieus vos soit a toz garant\\
+		Et nos deffende de toz maus\\
+		Et nos doint enunit bons ostaus.\\
+		Ge vos vueil dire de l'amor\\
+		De Floire et de Blancheflor,\\
+		Qui molt ot et travail et paine \\
+		Ainz lor amor ne fu vileine.\\
+		Mais deviser vos vueil ençois\\
+		Con homs qui est proz et cortois\\
+		Puet conquerre honor et proece,\\
+		Des qu'il a et sens et largesce,\\
+		Et con avoir par covoitise\\
+		Est deceuz, et par quel guise.\\
+		Icest raison dont ge vos di\\
+		Dont la raison conmence ici\\
+		Por la soufrance de sa mere\\
+		Soufri travail au tens son pere.\\
+		En Espaigne ot un riche roi,\\
+		saige et prodome de la loi \\
+		toz le reaume d'Aumarie\\
+		fu siens quites en sa baillie.\\
+		et la meisme prist moillier\\
+		con l'ot fait novel chevalier\\
+		bele et gente, cortoise et saige\\
+		la li quistrent de haut parage.\\
+		Quant li rois jut o la ro\"ine\\
+		en sa chambre, soz sa cortine,\\
+		tel pramesse fist a sa drue,\\
+		qui cherement li fu vendue :\\
+		il li pramist qu'il li donroit\\
+		un crestien, ja n'i faudroit,\\
+		qui bien françois li aprenra.\\
+		La ro\"ine l'en mercia \\
+		N'i ot noient du deloier\\
+		une nef fist apareillier\\
+		Galeriens un riche roi\\
+		M. chevaliers mena o soi.\\	
+		Desore Saint Jasque au perron\\
+		ilucques s'arma el sablon \\
+		et quant li rois fu arrivez\\
+		ses conpaignons a apelez \\
+		Gaitier envoie les chemins\\
+		por desrober les pelerins.\\
+		Une aventure molt pesant\\
+		vos veil dire d'or en avant.\\
+		Uns frans hom est de France issuz,\\
+		nobles vassaus et conneuz\\
+		bon vassal i ot et hardi\\
+		et si l'apeloit on Henri\\
+		d'Olenois tint la duscheez\\
+		novelement fu mariez \\
+		moillier avoit a son talant,\\
+		mais n'avoit encor nul enfant,\\
+		mais la duscoise estoit ençainte\\
+		un poi avoit la coulor tainte.\\
+		Li bons dux avuec sa moillier\\
+		firent lor oirre apareillier \\
+		a Saint Jasque vuelent aler\\
+		lor conpaignon font atorner.\\
+		De ses frans homes i mena,\\
+		mais au movoir lor conmanda\\
+		qu'il facent les haubers porter\\
+		et dedenz la male trosser.\\
+		Cil firent son conmandement\\
+		quar il les hastoit durement \\
+		maintenant trossent lor hernois.\\
+		Un neveu ot preu et cortois\\
+		tote sa terre li laissa.\\
+		<< Beaus nies >> dist il << or i parra \\
+		pri vos de ma terre garder\\
+		et de mes frans homes gaitier >>.\\
+		Par ses jornees tuit alant\\
+		qu'a Saint Jasques vinrent errant\\
+		icele nuit lor voile firent\\
+		et au matin la messe o\"irent.\\
+		Un pui descendent et un val \\
+		en la descensse d'un costal\\
+		un pelerin ont encontré\\
+		qui au paiens ert eschapé.\\
+		Quant il le virent si usé\\
+		si l'ont un petit ravisé\\
+		por sa viellece le laisserent\\
+		les piez et les mais li lierent\\
+		sel giterent sor un roschier\\
+		por la nostre loi vergoignier.\\
+		Le plus de la nuit et du jor\\
+		soffri en paine et en doulor,\\
+		mais Saint Jasque le desloia\\
+		et de cest perill li geta.\\
+		Quant il se trova deslié\\
+		par les deserz s'en fuit tot lié.\\
+		%		s'en fuit o s'enfuit?
+		Le duc encontra au matin\\
+		<< Sire >> ce dit le pelerin\\
+		<< vos n'alez mie saigement\\
+		en cest pais a male gent \\
+		cil sarrazin n'ont point de foi\\
+		molt heent vos et vostre loi.\\
+		Il m'ont robe et deslié\\
+		et tote nuit tenu lié,\\
+		mais Saint Jasques m'a fet merci\\
+		or m'en covient aler d'ici ! >>.\\
+		Tuit en ploroient de pitié\\
+		quant le virent mesaesié\\
+		revestu l'ont por amor Dé\\
+		tuit en ploroient de pitié\\
+		molt l'en envoient lieement.\\
+		Li dux en apela sa gent\\
+		<< Seignor >> fait il << ge de vos deman\\
+		cil pelerins n'est pas truant\\
+		conseilliez moi que nos feron >>.\\
+		<< Sire >> ce dient li baron\\
+		<< ja por poor de Sarrazin\\
+		ne gerpirons nostre chemin\\
+		ja nus de nos ne nos faudra,\\
+		et Saint Jasques nos conduira ! >>\\
+		Ez les en terre descenduz,\\
+		si ont les blans hauberz vestuz\\
+		çaignent les espees tranchanz\\
+		et lacent cez heaumes luisanz\\
+		et sont sor les chevaus puiez\\
+		et pranent les forbiz espiez\\
+		et le hernois et sa moillier\\
+		fist li dus devant chevauchier.\\
+		Sarrazin sont en la montaigne\\
+		quant il virent nostre conpaigne\\
+		sore lor corent li Paien,\\
+		qui ainz n'amerent crestien.\\
+		Tantost ocient les premiers,\\
+		qui conduisoient les somiers,\\
+		lors ont la duschoise saisie.\\
+		Quant li dux volt prenre s'amie\\
+		o tant con il a de sa gent\\
+		les va rescorre maintenant\\
+		li Sarrazin sont bien armé\\
+		si ne sont mie redouté\\
+		des lances fierent li felon,\\
+		et li pelerin des bordon.\\
+		De .ii. parz tant en i moroit\\
+		que nus le nonbre n'en savoit.\\
+		Quant li dus voit sa conpaignie\\
+		et sa mesniee afoiblie\\
+		estal lor rent en un pendant\\
+		quant il ne pot plus en avant.\\
+		%		enavant o en avant? Lo stesso sopra dorenavant
+		Desor senestre a regardé \\
+		un chastel gaste i a trouvé\\
+		cele part vet a quelque paine\\
+		le remanant de sa gent moine.\\
+		Quant el chastel furent entré\\
+		et cil les ont environé,\\
+		tantost conmencent lor assaut\\
+		que de nule hore ne lor faut.\\
+		.iii. jorz et .iii. nuiz lor dura\\
+		lor assaut c'onques ne fina.\\
+		Li dus le vit mal aesié,\\
+		et la faim l'a molt angoissié\\
+		l'erbe menjuent por le jus\\
+		dedenz les murs ne truevent plus.\\
+		Or ait Saint Jasque d'aus pitié\\
+		quar il sont molt mesaesié !\\
+		Quant paien voient lor mesnie\\
+		cheue morte et affeblie,\\
+		si envoierent por le roi\\
+		et il i vont a grant desroi.\\
+		.v\char"0368. chevaliers i mena\\
+		molt fierement lor escria\\
+		<< Rendez vos tost, gel vos conmant,\\
+		vos ne poez avoir garant >>.\\
+		De geuner et de veillier\\
+		se virent molt affebloier \\
+		vueillent ou non se sont rendu\\
+		quar tuit estoient confondu.\\
+		Jusqu'a la nef les enmena\\
+		li rois, quar molt grant joie en a,\\
+		et piez et mains lor fist loier,\\
+		ses giterent sor un clochier.\\
+		Ençainte estoit la pelerine\\
+		mestre la fist en la sentine\\
+		iluec la conmande a garder\\
+		puis si se fist desaencrer.\\
+		Drescent les voiles, si s'en vont\\
+		tant ont coru qu'arrivé sont\\
+		en Aummarie la cité\\
+		la dom il estoient torné.\\
+		La ro\"ine estoit en la tor\\
+		bien connut la nef son seignor\\
+		lor fu molt tost apareilliee\\
+		avuec lui fu ot riche mesniee.\\
+		Contre le roi vint au rivaige\\
+		li rois amena son barnaige\\
+		et vint encontre la ro\"ine\\
+		grant joie en font la marine.\\
+		Ses prisons a fait amener\\
+		en sa chartre la fist giter,\\
+		mais la duchoise a retenue\\
+		quant la ro\"ine l'ot ve\"ue\\
+		feme la vit et molt l'ama\\
+		que son seignor la demanda.\\
+		Por sa pramesse la li rent\\
+		a la ro\"ine doucement\\
+		par le conmandement le roi\\
+		en ses chanbres l'enmoine o soi.\\
+		Cele laisse son duel ester\\
+		d'autre chose l'estuet garder.\\
+		Oez que la dame faisoit\\
+		por son seignor que sent destroit\\
+		quant ses mangiers li est livrez\\
+		et devant lui est aportez\\
+		en .iii. parties le partoit\\
+		la menor part en retenoit\\
+		les .ii. parz donoit son seignor\\
+		qu'an la chartre muert a doulor.\\
+		Quant li rois velt du dois partir\\
+		ele vait le relief coillir\\
+		de ce vivoient li baron\\
+		et li dus et si conpaignon.\\
+		Saint Jasques lor a\"ist, lor sire,\\
+		quar il soeffrent trop grant martire.\\
+		Repairier doi a ma raison\\
+		nostre estoire conmenceron.\\
+		Des .ii. dames qui erent ençaintes\\
+		en un terme furent ataintes\\
+		le jor d'une Pasque Florie\\
+		que tote riens est esjoie\\
+		se sont les dames delivrees\\
+		quar lor terme sont arrivees.\\
+		La ro\"ine ot un fill molt gent\\
+		li rois en ot joie et sa gent\\
+		Flore l'avoient apelé\\
+		por le haut jor ou il fu né.\\
+		La duschoise ot une meschine\\
+		or a\"ist Dieus a l'orfeline !\\
+		Por la hautece et por le jor\\
+		l'ont apelee Blancheflor.\\
+		Por la hautesce et por la feste\\
+		o ce qu'il sont de bone geste\\
+		li mist Amors tote sa cure\\
+		il s'entramerent sanz mesure.\\		
+		Lors furent né li dui enfant\\
+		qui puis furent travaillié tant\\
+		ainz tel amor ne fu oo\"ie\\
+		li rois en fist grant felonie\\
+		qui par envie les seura,\\
+		mais chierement le conpara\\
+		il en perdi toute s'onnor,\\
+		puis en morut a grant doulor.\\ 
+		Molt estoit beaus li damoiseaus\\
+		plus estoit blans que nus critaus\\
+		sor la blanchor fu le vermeil\\
+		tres bien asis par grant conseil\\
+		qui bien le vosist esgarder\\
+		bien se pooist en lui mirer.\\
+		Cortos et saiges de bons dis\\
+		ses aages estoit petiz\\
+		si senti ja les trez d'amors.\\
+		Tot autresi fait Blancheflor,\\
+		qui assez ert cortoise et bele\\
+		jamais n'en ert nule pucele\\
+		de la soe beauté ve\"ue\\
+		tost l'ot Amors aperce\"ue.\\
+		Li rois qui ot felon coraige\\
+		des que il vinrent en aage\\
+		a fait son fill apareillier\\
+		a l'escole velt envoier\\
+		por desseurer icel amor\\
+		que il avoit a Blancheflor.\\
+		A un bon mestre le charia\\
+		molt fu bons clers si li pria\\
+		Flores en apele le roi\\
+		<< Peres >> fait il << entendez moi\\
+		conbien serai en cest estaige ? >>\\
+		<< .lx. jors est nostre usaige,\\
+		puis revenrons si vos verrons\\
+		entendez bien a la leçon >>.\\
+		Lors gita Flores un soupir\\
+		<< Ge ferai tot vostre plaisir >>\\
+		encor ne set mot Blancheflor\\
+		ja la metra en grant error.\\
+		En la chanbre est venuz errant\\
+		la pucele trueve seant\\
+		de ses cheveus un laz faisoit\\
+		que son ami doner voloit.\\
+		Quant ele vit celui venir\\
+		le cuer se volt por lui jo\"ir\\
+		dolent le vit et enbruchié\\
+		et de plorer le vit moillié.\\
+		Molt saigement l'araisona\\
+		si li demande que il a,\\
+		et il li conmence a conter\\
+		q'a l'escole l'estuet aler\\
+		<< Li rois me fait apareillier\\
+		au mestre et paier son loier >>\\
+		<< Irai o vos ge ? >> << Non, par foi >>\\
+		<< Et por quoi donc ? >> << Ne velt le roi >>\\
+		<< Et porroiz vos sanz moi garir ? >>\\
+		<< Bele, molt m'ert grief a soffrir >>.\\
+		Lors s'entranbracent li enfant\\
+		.c. foiz se baisent maintenant\\
+		et quant il furent relevé\\
+		en baisant chairent pasmé.\\
+		Baisent soi, puis pranent congié\\
+		si se departent tuit irié.\\
+		Floires est venuz el palais\\
+		la ou li rois tenoit ses plais.\\
+		Vient a son maistre, si l'apele\\
+		ja priera por la pucele\\
+		<< Maistre, ge sui livrez a toi.\\
+		Por Dieu, aiez merci de moi !\\
+		S'avuec moi ne moines m'amie\\
+		tu feras trop grant felonie.\\
+		Or la va au roi demander,\\
+		et se il la te velt doner\\
+		ge devenrai tes homes liges,\\
+		de moi avras molt bon service >>.\\
+		Ambedui sont venuz au roi\\
+		dist li maistres << Entendez moi\\
+		Ge vos vueil demander un don\\ 
+		ne vos en venra se bien non.\\
+		Faites amener la meschine\\
+		qui sert es chanbres la ro\"ine \\
+		aprenrai la, por amor Dé >>.\\
+		Li rois a Floire regardé\\
+		sot que le maistre en ot prié.\\
+		Li rois respondi toz iriez\\
+		<< Ele ne vos ert ja vaee,\\
+		mais el est trop desatornee\\
+		alez vos en jusqu'a quart jor\\
+		vos envoierai Blancheflor\\
+		molt richement apareilliee\\
+		au loement de ma mesniee >>.\\
+		Cil ne porent vers lui plus prenre\\
+		lor covent lor covient atendre.\\
+		Vait s'en Floire, si laist s'amie\\
+		ne la verra mais en sa vie\\
+		s'en avra eu grant doulor\\
+		et de sa mor molt grant paor.\\
+		Li rois fait porchacier sa mort,\\
+		a grant pechié et a grant tort.\\
+		Son seneschal apele a soi\\
+		<< Amis >> ce li a dit le roi\\
+		<< estrangement sui corrociez,\\
+		et trop m'a fait mes filz iriez\\
+		qu'anamee a cele dolente\\
+		et en lui met tote s'entente.\\
+		Et or l'en velt o soi mener\\
+		quar il ne s'en puet consirrer\\
+		trop seroit li hontaiges forz\\
+		certes, mielz volroie estre morz\\
+		que il de lui feist ro\"ine\\
+		povre chosse est et orfenine !\\
+		Desoz Saint Jasque pris son pere,\\
+		ençainte en amenai sa mere\\
+		ne sai soz ciel con ge l'ocie,\\
+		quar çaienz a esté norrie.\\
+		Se me saviez conseillier\\
+		ge vos en avroie molt chier >>.\\
+		<< Sire >> ce a dit Maydien\\
+		<< ge vos en conseillerai bien.\\
+		La ro\"ine l'aime forment,\\
+		si ne vos sofferroit noient\\
+		que entre nos fust vergondee ;\\
+		mais la chose ert si atornee :\\
+		qu'ele morra par jugement,\\
+		et ses cors ert mis a torment.\\
+		Ençois que Floires l'ait se\"u\\
+		ne de l'escole soit venu,\\
+		nos en covenra delivrert\\
+		que il n'en o\"ie mais parler >>.\\
+		Et li rois li a dit itant\\
+		<< Or en penssez de maintenant >>.\\
+		Li seneschaus se part du roi\\
+		por Blancheflor mestre en effroi.\\
+		Jusqua .ii. jors s'est porchaciez,\\
+		o\"iez que fist li desvoiez :\\
+		un lardez prist, si le toucha\\
+		et en venin l'envelopa.\\
+		Puis apela un sien serjant\\
+		<< Pinel >> fait il << ge te conmant :\\
+		cest mes porteras mon seignor,\\
+		si li diras que Blancheflor\\
+		li a cest presant envoiez ;\\
+		ge cuit qu'il en sera molt liez >>.\\
+		Et cil s'en est tornez atant,\\
+		el palais est venuz errant\\
+		ou li rois seoit au mengier.\\
+		Ez vos venu le messagier,\\
+		le roi salue hautement\\
+		<< Sire >> fait il << icest present\\
+		vos a envoié Blancheflor >>.\\
+		Lors s'apercust l'empereor,\\
+		de la traison li menbra ;\\
+		la damoisele en mercia.\\
+		Li rois regarde le lardé,\\
+		a un damoisel l'a doné.\\
+		Une coupe d'or et d'argent\\
+		dona Pinel por le present\\
+		qui devant lui li aporta ;\\
+		molt lieement l'en envoia.\\
+		Li damoiseaus tint le lardé\\
+		que li rois li avoit doné.\\
+		Molt fist que fous qu'il en menja !\\
+		Or o\"iez qu'il i gaaigna :\\
+		quant il en ot un mors gouté\\
+		endui li hueil li sont volé,\\
+		et chiet toz morz entre la gent,\\
+		toz estanduz el pavement.\\
+		Lors leva li rois du mengier\\
+		et tuit li autre chevalier,\\
+		grant senblant fist qu'il soit iriez,\\
+		mais en son cuer estoit toz liez.\\
+		<< Seignor >> ce dit l'ampereor\\
+		<< avez ve\"u de Blancheflor\\
+		que nos avon çaienz norrie.\\
+		Ell a fait trop grant felonie,\\
+		qui tel present nos a tramis,\\
+		bien me quida avoir ocis !\\
+		Mon fill quide avoir a seignor\\
+		et estre dame de m'anor.\\
+		Jugiez la tost, gel vos comant,\\
+		vos qui de moi estes tenant >>.\\
+		<< Sire >> ce dient li vassal,\\
+		qui la vuelent faire loial\\
+		<< Or envoiez por la pucele,\\
+		qui ne set mot de la novele\\
+		Droiz est qu'ele soit au jugier >>.\\
+		Et dist li rois << Ce n'a mestier : \\
+		bien o\"istes conmunalment\\
+		que de par lui vint le present.\\
+		De noz encesors le tenons\\
+		et en nostre loi le trouvons :\\
+		qui est repris de felonie\\
+		que il en doit perdre la vie >>.\\
+		Lors s'aperçurent li plusor\\
+		que il n'amoit pas Blancheflor.\\
+		Par jugement ont esgardé\\
+		que molt fu grant la crualté,\\
+		qu'ele sera el fu gitee,\\
+		q'or sera arse et enbrasee.\\
+		Li rois oo\"i le jugement,\\
+		si en mercie molt sa gent ;\\
+		le feu conmandent alumer\\
+		et la pucele amener.\\
+		<< Sire >> ce dient li baron\\
+		<< vos nos dites grant mesprison \\
+		Bien doit enuit avoir respit,\\
+		ja veez vos qu'il anuitit >>.\\
+		Et li rois lor a ostroié\\
+		tant que li jors soit esclairié.\\
+		Defors les murs, loig du portal,\\
+		ot une place principal\\
+		ou se soloient deporter\\
+		et escuier et chevalier.\\
+		A li rois .x. chars envoiez,\\
+		chascun fu de busche chargiez.\\
+		Un ré i conmencent molt grant,\\
+		puis i ont mis le feu ardant.\\
+		.iiii. serjanz en apela,\\
+		por  Blancheflor les envoia.\\
+		<< Ge coumant bien >> ce dit li rois\\
+		<< qu'el ameint sa mere avuec soi >>.\\
+		Cil i alerent a enviz\\
+		quar por lui fu chascun marriz.\\
+		Lors ont trovee la meschine,\\
+		qui servoit devant la ro\"ine.\\
+		Ne la vorrent saisir noient,\\
+		ainz li distrent molt doucement\\
+		<< Damoisele, venez au roi >>\\
+		<< Mande me il ? >> << Oo\"il, par foi,\\
+		et vostre mere i amenez,\\
+		savroiz qu'il velt et si l'orres >>.\\
+		Lors s'apareille la pucele,\\
+		qui ne sait mot de la novele. \\
+		Quide qu'il la vueille mostrer\\
+		a ses barons por esgarder.\\
+		Lors vesti un bliaut d'orfroiz,\\
+		la char ot blanche conme nois ;\\
+		molt li sist bien li cercles d'or,\\
+		sor les cheveus qui tant sont sor.\\
+		Et ele vait desaffublee,\\
+		la duschoise l'a amenee.\\
+		Por la pucele tuit ploroient,\\
+		tote la gent qui l'esgardoient,\\
+		tuit disoient << Dieus, quel domaige\\
+		de pucele de son aage.\\
+		Tant mar i fustes Blancheflor,\\
+		encui morroiz a grant doulor >>.\\
+		Li rois meisme, qui la voit,\\
+		en son coraige le disoit\\
+		<< tant mar i fu ceste pucele\\
+		qu'an cest monde n'en a plus bele.\\
+		Or l'estovra encui morir,\\
+		ne vueil ma loi laissier honir.\\
+		Molt me poise de cest amor,\\
+		devenir me fait trahitor >>.\\
+		Cele vint a son jugement,\\
+		mais n'en savoit encor noient.\\
+		Estez la vos es rens entree,\\
+		et vit la gent si abosmee,\\
+		ni a celui qui mot li die,\\
+		tote la char li est fremie.\\
+		Et dit li rois << Venez avant.\\
+		Le jor fui ge molt nonsachant\\
+		que j'amai onques vostre bien,\\
+		mielz me venist norrir un chien\\
+		que vos servir ne alever.\\
+		Vos deviez mon fill amer,\\ 		
+		sanblant li monstriez d'amor,\\
+		et queriez sa deshennor.\\
+		Poi aime voir l'enfant petit\\
+		cil qui son pere li ocit.\\
+		A grant pechié et a grant tort\\
+		aviez porchacié ma mort,\\
+		si m'envoiastes un present,\\
+		bien le virent tote ma gent,\\
+		dont mes damoiseaus est ocis :\\
+		Grant duel m'avez en mon cuer m[is].\\
+		Par jugement ont esgardé\\
+		que vos seroiz arse en un ré.\\
+		Ce poise moi, grant duel en ai\\
+		por ce que norrie vos ai,\\
+		et vos avez mort deservie,\\
+		mes filz vos tenoir por amie >>.\\
+		La pucele se vit jugier\\
+		et vit sa fin si aproschier.\\
+		Devant le roi s'ageloigna,\\
+		molt doucement l'arresona \\
+		<< Hai !>> fait ele << Gentill roi,\\
+		ainz faus coraige n'o vers toi,\\
+		de vos trahir ne engignier\\
+		ne de vostre mort porchacier.\\
+		Quant il vos plaist que ge ci muere,\\
+		a vos me rent con a mon pere.\\
+		Quant vos volez que l'en m'ocie,\\
+		vos m'avez tant soef norrie !\\
+		De moi faites vostre talant\\
+		conme pere de son enfant >>.\\
+		Li rois esgarde la pucele,\\
+		qui si tres simplement l'apele :\\
+		ne set soz ciel que il li die,\\
+		molt doit hair sa felonnie.\\
+		La duschoise voit et entent\\
+		l'angoisseus feu et le torment\\
+		ou sa fille est a mort jugiee ;\\
+		sa joie est a duel changiee.\\
+		Devant le roi s'agenoilla,\\
+		ambe .ii. les piez li baisa.\\
+		<< Rois, >> dist ele << Por Dieu, merci !\\
+		Ja vos ai ge tant jor servi !\\
+		Laissiez en Blancheflor aler\\
+		et si li faites forjurer\\
+		a toz jors mais vostre contree,\\
+		et ge soie arse et enbrasee :\\
+		por lui souferrai le torment >>.\\
+		Li rois respont irieement\\
+		<< L'une ne puet l'autre garir,\\
+		an .ii. vos covenra morir >>.\\
+		Lors est la ro\"ine venue\\
+		qui la parole a entendue.\\
+		Par le palais vint simplement\\
+		et plora molt grevagement.\\
+		Denant le roi vint, si l'apele\\
+		%		Denant o Deuant? 
+		<< Sire, merci de ma pucele !\\
+		La cheitive m'avez donee,\\
+		qui soz Saint Jasque fu proié.\\
+		Ne soffrez pas que l'en l'ocie,\\
+		trop feriez grant felonie >>.\\
+		Li baron voient la ro\"ine\\
+		qui si ert vers le roi encline.\\
+		Tuit li escrient hautement\\
+		cil ne li velt dire noient\\
+		<< Quar li otroiez gentius ber\\
+		si la nos laissiez racheter\\
+		.vii. foiz la vos peserons d'or\\
+		bien en croistroiz vostre tresor >>.\\
+		Et dist li rois << Ce n'a mestier\\
+		proiere ne li a mestier\\
+		volez vos ma loi vergonder ?\\
+		Ge vos pri, laissiez moi ester >>.\\
+		Lors en jure son seirement\\
+		que ni a nul de cele gent\\
+		se huimais en avoit parlé\\
+		que ja ne fust desherité.\\
+		Atant issent de la cité\\
+		les dames ambe .ii. au ré\\
+		en moinent por mielz esploitier\\
+		se le feu fust apareillié\\
+		li rois volt fussent enz gitez\\
+		si remanroient cez criez\\
+		or en penst Dieus li toz puissanz\\
+		que li tormenz est assez granz.\\
+%		FLOIRE INCONTRA IL PAROIL
+		Oo\"ir devez du fill le roi\\
+		qui molt estoit en grant effroi.\\
+		Quant il ne voit venir s'amie\\
+		sachoiz segurs ne fu il mie.\\
+		Vient a son maistre, prent congié,\\
+		puis est el palefroi puié\\
+		puiant en vient vers la cité\\
+		un gentill home a encontré\\
+		prodons estoit et bien du roi\\
+		Floire paroils ert lez la loi.\\
+		<< Paroils >> dist il << Dont venez vos ? >>\\
+		<< De la cité tot coroçous\\
+		merveilles i poez veoir :\\
+		li rois velt Blancheflor ardoir\\
+		ersoit le volt enpoisoner\\
+		ardoir la volt et tormenter >>.\\
+		Quant Floire la novele entent\\
+		onques mais ne fu si dolent.\\
+		Du palefroi cha\"i pasmez\\
+		et quant il se fu relevez\\
+		se lors l'o\"issiez dementer\\
+		et la pucele regreter.\\
+		<< Hai ! Blancheflor, bele amie,\\
+		por m'amistié perdroiz la vie\\
+		grant felonie fait li rois >>\\
+		<< Parois >> dist il << Conseilliez moi >>\\
+		cil dist << Filz, ge te di itant\\
+		il n'en prenra or ne argent >>\\
+		et Flores li a dit itant :\\
+		%		Sciolgo Flores sulla base delle occorrenze precedenti
+		<< Or ne argent ne vos demant,\\
+		fors c'unes armes me prestez\\
+		de ce estes bien aesiez >>\\
+		<< Sire >> ce li dist li vassaus\\
+		<< Trop est vostre pere cruaus\\
+		ge nel m'oseroie pensser\\
+		il me feroit desheriter >>\\
+		Floire li est ch\"aoiz as piez\\
+		%		Qua non sciolgo niente nonostante il punto 
+		ja li eust an .ii. baisiez,\\
+		mais sa paroilz sel releva\\
+		plorer le vit, molt l'en pesa.\\
+		Puis li a dit << Beaus doz amis\\
+		se ge devoie le pais\\
+		vuidier, si seroiz vos armez,\\ 
+		mais molt est joenes vostre aez >>.\\
+		Flores n'avoit que seul .xv. anz,\\
+		%		sciolgo Florese
+		mais a merveilles estoit granz\\
+		por escremir ne por lancier\\
+		ne doutoit il nul chevalier.\\
+		L'en li aporta une broigne\\
+		qui fu au roi de Mageloigne\\
+		fort et legier et bien tenant\\
+		un heaume li lacent luisant\\
+		qui fu a l'amiral de Perse\\
+		que li dona le roi d'Averse\\
+		.ii. ymaiges ot el nasal\\
+		une pucele et un vassal.\\
+		Flores le vit, molt l'ot plus chier\\
+		%		Scioglio Flores
+		senblant faisoient de baisier.\\
+		Et li aporta une espee\\
+		qui fu a l'amustal enblee\\
+		les letres dient qui i sont\\
+		que il a reliques el pont\\
+		se hom la porte qui ait droit\\
+		ne douter que vaincuz soit.\\
+		Puis li a dit molt doucement\\
+		<< Filleus, ne la bailliez noient\\
+		vostre pere vos a molt chier\\
+		quant il vos fera chevalier\\
+		o vos en fera .c. armez\\
+		dont vos seroiz molt hennorez >>.\\
+		Et Flores li respont iriez\\
+		%		Sciolgo Flores
+		<< Se l'espee ne me çaigniez\\
+		que puisse a tens au chanp venir\\
+		ge doi bien m'amie garir\\
+		dont serai ge en fin honiz\\
+		çaigniez la moi, vostre merciz,\\
+		quar ne se doit nul escuier\\
+		armer encontre chevalier >>.\\
+		Lors li a ceint le branc d'acier\\
+		et fist amener un destrier\\
+		un sor baucent bien acesmé\\
+		enmi le front fu estelé\\
+		sele ot de molt riche façon\\
+		d'ivuire furent li arçon\\
+		les auves sont d'autre maniere\\
+		la coverture fu molt chiere\\
+		d'un riche paile volatine\\
+		jusque la terre li traine\\
+		li frains estoit a or ovrez\\
+		les pierres gietent grant clartez\\
+		quar a conpas furent assises\\
+		et par engig i furent mises.\\
+		Quant il l'ot fermé en la teste\\
+		nus hom ne vit si bele beste.\\
+		Floires a la regne saisie\\
+		%		Qua c'era scritto inizialmente Flores e poi è stata aggiunta una "i" sopra 
+		qui molt se haste por s'amie\\
+		montez i est par grant vertu,\\
+		et l'en li aporte un escu\\
+		ou il ot point .iii. lionceaus\\
+		d'or et d'argent molt furent beaus\\
+		li borz flamboie conme feu,\\
+		et li lion sont en mileu\\
+		%		EN MILEU o ENMILEU?
+		la guiche fu d'un paile frois\\
+		bien taillié d'or sarrazinois\\
+		molt richement apareillie.\\
+		Lors li ont la lance baillie\\
+		par tel vertu l'a cil brandie\\
+		qui l'en fait voler les esclices.\\
+		<< Sire >> fait il << tel me bailliez\\
+		dont ge soie apareilliez\\
+		et doner puisse grant colee\\
+		se la bataille est assanblee >>.\\
+		Un espié li fist aporter\\
+		ou il se pot molt bien fier\\
+		la hante fu d'un frois pomier,\\
+		et li fers d'un tranchant acier.\\
+%		FLOIRE RIPARTE
+		Armez est Floire, si s'en part\\
+		%		Qua sciogliamo Floire sulla base dell'ultima correzione, ma resta piuttosto arbitraria come scelta
+		li esploiter li est molt tart\\
+		molt chevauche par grant vigor\\
+		sovent regrete Blancheflor.\\
+		Crient que ni viegne a tens james\\
+		<< Hai ! >> fait il << Cheval que fes\\
+		efforce toi et esvertue\\
+		se m'amie n'est secorue\\
+		que devenra cest pecheor\\
+		jamais n'avra joie nul jor >>.\\
+		Molt se haste d'esperoner\\
+		forment le covenoit haster\\
+		se il i velt a tens venir\\
+		quar el est molt pres de morir.\\
+		Madiens est venuz au roi\\
+		<< Sire >> fait il << entendez moi :\\
+		li feus est toz apareilliez >>\\
+		et dist li rois << Or esploitiez >>.\\
+		Les .ii. dames pranent menois\\
+		%		"prenent" o "pranent"? Pelan mette prenent
+		puisque conmandé l'ot li rois\\
+		tot droit en sont au feu venuz\\
+		onques tel duel ne fu veuz.\\
+		Conme la ro\"ine faisoit\\
+		desus les dames se pasmoit\\
+		molt ploroient tote la gent\\
+		plus en i pasmerent de .c..\\
+		Quant Blancheflor sa mere voit\\
+		%		Blancheflor è scritto due volte? Segnalare la correzione
+		qui devant lui au feu aloit\\
+		estrangement fu deshetiee,\\
+		mais molt parla con ensaigniee\\
+		<< Hai ! >> fait el << droiz emperere\\
+		grant pechié faites de ma mere\\
+		faites m'avant el feu giter\\
+		ne puis son torment esgarder.\\
+		Soffrez un poi, danz seneschaus,\\
+		ne soiez mie si cruaus\\
+		laissiez moi faire une oroison\\
+		%		un o une?
+		que Dieus nos face verai pardon >>.\\
+		Dist Madiens << Ge l'otroi bien,\\
+		mais ne vos i vaudra ja rien\\
+		que vos seroiz arse et brulee,\\
+		et au vent la poudre ventee >>.\\
+%		PREGHIERA DI BLANCHEFLOR
+		A la terre s'agenoilla\\
+		et contre le ciel esgarda\\
+		<< Dieus >> dist elle << Glorious rois\\
+		qui donastes totes les lois\\
+		le ciel et la terre feistes\\
+		et tot le monde beneistes.\\
+		Oiseax et bestes et poissons\\
+		establistes par devisons.\\
+		Sire, quant li angle pechierent\\
+		qui encontre vos s'orguillirent\\
+		descendre les estuet aval\\
+		en un si doulerous hostal\\
+		plus que cuers ne porroit pensser\\
+		ne bouche dire ne parler\\
+		la destrece ne la doulor\\
+		le martire ne la puor.\\
+		Sire, por cel siege emplir\\
+		que Luciabel feis gerpir\\
+		faites home, si vos plot,\\
+		mais d'engig garder ne se sot.\\
+		Vos li feistes conpaignie :\\
+		sa feme et s'espose et s'amie\\
+		d'une des costes del baron\\
+		faistes a vostre faiçon.\\
+		Conmandastes lui a servir\\
+		et a voz conmanz obeir,\\
+		et en un seint leu furent mis\\
+		qui est apelez Paradis.\\
+		Un seint vergier lor demonstrastes\\
+		et un arbre lor conmandastes\\
+		que, si l'en menjuent noient,\\
+		ce seroit a lor dampnement.\\
+		Quant Deable e sot verité,\\
+		qui hom fu et faiz et formez,\\
+		que les sieges devoit remplir\\
+		et son conmandement tenir\\
+		ainz de riens tant ne li pesa\\
+		a plus tost qu'il pot se hasta.\\
+		A la feme premerement\\
+		vint en figure de serpent\\
+		dist li s'il menjue du fruit\\
+		que de la joie et du deduit\\
+		porroient estre parçonier\\
+		et porroient o vos regner.\\
+		El en menja, si fist folie\\
+		et quant se trova escharnie\\
+		a Adan vint, si l'en dona\\
+		mangier le fist, trop li greva.\\
+		Molt richement erent vestu\\
+		des vestemenz qui erent la sus.\\
+		Tantost se trouverent tuit nu\\
+		de Paradis furent issu\\
+		et du sieges furent fors mis\\
+		ou vos les aviez assis.\\
+		Sire, por icel premier pere\\
+		et por la premeraine mere\\
+		qui trespasserent booan\\
+		et au Deable furent soen\\
+		esté avons en lor eissil\\
+		et en torment et en peril.\\
+		Deable qui nos ravisoit\\
+		le vif avoit quant il voloit.\\
+		por amender icel forfet\\
+		en conmençastes un tel plet\\
+		ne voliez perdre vostre home\\
+		qu'aviez perdu par la pome\\
+		vostre sainte loi nos dona\\
+		et par bautesme conmença\\
+		que tuit cil qui en vos croiroient\\
+		et vostre saint cors recevroient\\
+		en avroient tuit sauvement\\
+		sel recevroient dignement.\\
+		Si con ge di voir, beau doz sire,\\
+		apareilliez hui mon martire\\
+		haiez hui merci de mon pere\\
+		ge pri por lui et por ma mere >>.\\
+		De s'oroison est redreciee\\
+		de sa mein destre s'est seigniee\\
+		derriere soi regarda\\
+		vit sa mere, si se pasma.\\
+		Quant sa mere la vit pasmee,\\
+		lors fu forment desconfortee\\
+		a ceus parla puis dist itant\\
+		<< Seignor, merci de mon enfant\\
+		laissiez la avant repairer,\\
+		puis en faites vostre plaisir.\\
+		Ha ! Bele fille, Blancheflor,\\
+		encui morroiz a grant doulor\\
+		beaus sire pere, Jhesu bons,\\
+		quar nos deffent par tes sainz nons\\
+		tu en sez bien la verité\\
+		c'onques ne li vint en pensse\\
+		a Blancheflor le roi ocire,\\ 
+		mais il a vers nos trop grant ire\\
+		molt nos heent cil trahitor\\
+		encui morron a grant doulor.\\
+		Sainte Marie, douce mere,\\
+		quar priez a Dieu nostre pere\\
+		qu'an la chartre muert a doulor\\
+		et lui et toz ses conpaignons\\
+		les mete toz avuec les bons >>. \\
+		Atant a sa raison fenie\\
+		et Blancheflor s'est asperie,\\
+		et le tapiz ont aporté\\
+		li serjant furent apresté\\
+		por la pucele el feu lancier\\
+		sor le tapi l'ont fait couschier.\\
+		Ja l'eussent el feu lancie.\\
+		Quant es rans est la gent fremie\\
+		venir voient le damoisel\\
+		sor le cheval fort et isnel\\
+		lance sor fautre, tint l'escu\\
+		toz enbrunchiez sor l'eaume agu\\
+		voie li font, laissent l'aler\\
+		por la pucele delivrer.\\
+		Au seneschal s'est eslaissie\\
+		ferir le quide de l'espie\\
+		cil a la pucele gerpie\\
+		quar paor avoit de sa vie\\
+		cil qui tenoient le tapi\\
+		fuiant s'en vont, si l'ont gerpi.\\
+		Lors fist Floire grant baronie,\\
+		par la mein destre prist s'amie\\
+		si l'a molt du feu esloigniee\\
+		quar trop en estoit aproschiee.\\
+		Puis li a dit << Ci vos estez.\\
+		Segurement vos contenez\\
+		vos ne morroiz huimais sanz moi\\
+		ne mais que bien en poist au roi >>.\\
+		<< Sire >> dist ele << grant merciz >>\\
+		li seneschaus fu molt marriz,\\
+		lors apela l'ampereor\\
+		<< Avez ve\"u d'un lecheor\\
+		qui vostre cort a desjugiee\\
+		et honie vostre maisniee ?\\
+		Les dames cuide garantir\\
+		et toz nos velt por fous tenir.\\
+		Or deust estre li gloz pris\\
+		et devant eles el feu mis >>.\\
+		Floire s'est vers le roi tornez,\\
+		%		La R di tornez è superscritta
+		si l'apela conme senez\\
+		<< Hai, >> fait il << Empereor !\\
+		ne creez ja cest trahitor\\
+		ja sui ge issuz de ma terre\\
+		si aloie aventure querre\\
+		si chevauchoient .v. baron\\
+		qui tuit erent mi conpaignon\\
+		por ceste merveille esgarder\\
+		dont j'oi ton seneschal blasmer\\
+		sor aus as fait ton jugement\\
+		livrer les velz a grant torment.\\
+		Grant pechiez est de la pucele\\
+		%		i di pechiez è sovrascritta
+		s'el i moroit, que trop est bele\\
+		sui ci venuz por li deffendre\\
+		se nus velent la bataille prendre >>.\\
+		Tote la gent s'est esjo\"ie\\
+		quant il ont la parole oo\"ie\\
+		<< Danz seneschaus >> ce dit li rois\\
+		<< il est escrit en nostre lois\\
+		que ne puet morir par raison\\
+		des qu'el troeve deffenssion :\\
+		ou tote quite la leroiz\\
+		ou contre lui vos conbatroiz >>.\\
+		Et cil respont celeement\\
+		<< Sire, ne li demant noient\\
+		bien porroie querre ma mort\\
+		vos savez bien que n'i ai tort >>.\\
+		Et dist li rois << porquoi doutez ?\\
+		Hardiement vos conbatez\\
+		cil vallez de joene aage\\
+		molt poi durra son vasselaig\\
+		%		Probabilmente vi era una [e] alla fine che è stata rifilata. Aggiungere a testo critico.
+		ja voz .ii. cous ne sofferra\\
+		ne .ii. cous ne vos atendra.\\
+		Ne set li musarz qu'il se fet\\
+		onques mais ne fu en tel plait >>.\\
+		<< Sire >> ce dit li seneschaus\\
+		<< por vos ai esté trop crueaus\\
+		et por vostre loi essaucier\\
+		conment la leroi abaissier\\
+		totes voies me conbatrai,\\
+		mais a grant paine le ferai >>.\\
+		Ses garnemenz fait aporter\\
+		en la place se fait armer\\
+		desor un bliaut de samit\\
+		vesti un bon hauberc treslit,\\
+		fort et legier et bien tenant\\
+		un heaume li lacent luisant.\\
+		Madien ot çainte une espee\\
+		il n'ot si bone en la contree\\
+		fors c'une que Floires en a\\
+		que ses paroilz li presenta.\\
+		L'en li amoine un vairon\\
+		toz fu coverz d'un siglaton.\\
+		Li seneschaus i est puié,\\
+		lors li ont un escu baillié\\
+		qui fu coverz d'or et d'argent\\
+		a floretes avenanment.\\
+		Hante ot molt riche en son espié\\
+		un penon vert i ot lié.\\
+		La ro\"ine venir le voit\\
+		bien sot que bons vassaus estoit.\\
+		Du vallet crient que s'esmaiast\\
+		et la bataille redoutast.\\
+		Trait soi pres de l'escu vermeil\\
+		au damoisel dist en conseil :\\
+		<< Conbatez vos segurement\\
+		que eles n'ont forfet noient\\
+		se la bataille est bien fornie >>.\\
+%		manca un verso 
+		Floire regarde un poi sa mere\\
+		forment douta lui et son pere\\
+		ne velt que il soit conneuz\\
+		tant que li chans soit toz vaincuz.\\
+		Madiens est es rens entré\\ 
+		si a le vallet apelé\\
+		<< Or me dites, Sire vassaus >>\\
+		ce li a dit li seneschaus\\
+		<< Volez vos celui delivrer\\
+		qui le roi volent enpoisoner ?\\
+		Se vos veissiez le present\\
+		que li rois fist et l'autre gent\\
+		ja ne vos penssissoiz de rien\\
+		une chose sachoiz vos bien\\
+		se vos en estes au peor\\
+		ce sera vostre deshennor.\\
+		Joenes estes, ne savez rien\\
+		quar me creez, si feroiz bien >>.\\
+		Cil li dist << Sire, et ge de quoi\\
+		se vos voliez et le roi\\
+		connoistre vostre felonie\\
+		et la pucele fust garie\\
+		Ge la leroie ainsi ester,\\
+		et se cel plait ne puis trover\\
+		la bataille ne remaroit\\
+		por trestot l'or qui jamais soit >>.\\
+		Et Madiens a respondu\\
+		<< Cist plez n'en ert ja conneu\\
+		or ni a plus gardez vos bien\\
+		ne vos affi huimais de rien >>.\\
+		Li rois fist les rens eslargir\\
+		et les .ii. vassaus departir.\\
+		A s'armes sist Floires si bien\\
+		que amender ni puet de rien.\\
+		Chascun disoit << De son aé\\
+		ne vit onques si bel armé >>.\\
+		Quant il orent les escuz pris\\
+		et les espiez el fautre mis\\
+		bien s'aloignierent un arpent\\
+		il broschent irieement.\\
+		Floire feri le cop premier\\
+		%		sciogliamo Floire ma forse è meglio Floires
+		qui voloit s'amie vengier\\
+		l'escu et l'auberc li faussa\\
+		de son espie qu'il aporta\\
+		el cors li mist par tel air\\
+		qui ne pot la broigne garir.\\
+		Bien l'en poist sel giete el sablon\\
+		par les rens dient li baron\\
+		<< Cist vallez est de grant vertu\\
+		ja ert li seneschaus vaincu\\
+		ceste bataille ert tost fenie >>.\\
+		Li rois qui sot la seignorie\\
+		fu molt dolenz du seneschal\\
+		quant le vit jus de son cheval\\
+		molt volentiers le remontast\\
+		se por honte ne le laissast.\\
+		Li seneschaus s'est relevez\\
+		feru se sent molt s'est hastez\\
+		quant de soi vit le pré	vermeil\\
+		s'il ot poor ne m'en merveil\\
+		devant lui vit Floire venir\\
+		%		sciogliamo floire
+		tot apresté de lui ferir.\\
+		Lors se conmence a porpensser\\
+		conment le porra vergonder\\
+		molt l'aresone belement\\
+		<< Vallet >> fait il << mien escient\\
+		petit avez besoig ve\"u\\
+		ge m'en sui bien aperce\"u\\
+		a moi volez joster a pié\\
+		vostre pris en ert abaissié,\\
+		mais laissiez moi quoi mon cheval,\\
+		et quant nos serons parigal\\
+		se poez avoir le meillor\\
+		tornera vos a grant henor >>.\\
+		Et Floire li dist belement\\
+		<< Ge n'ai de vilonner talent\\
+		ge nel vos vié nel je deffent\\
+		alez, montez segurement >>.\\
+		Maidien monte tot haitié\\
+		qui le vallet a anganné\\
+		li rois et tote l'autre gent\\
+		s'en merveillerent durement\\
+		a toz les plusors en pesa\\
+		quant il cel plait li ostroia.\\
+		Aloigne soi le filz le roi\\
+		ses armes trait environ soi\\
+		li seneschaus l'a molt douté\\
+		quar a merveilles l'a grevé\\
+		aesme soi et tint l'espié\\
+		vers le vallet s'est eslaissié\\
+		soz la boucle l'escu li fent\\
+		molt l'a feru irieement\\
+		l'auberc ronpi et desmailla\\
+		sachois c'onques ne l'espargna\\
+		si pres li a l'espie passé\\
+		c'un poi li rase du costé\\
+		enpoint le bien de grant vertu\\
+		contre terre l'a abatu.\\
+		Par les rens dient li vassal\\
+		<< Bien est vengiez le seneschal\\
+		embedui sont de grant valor\\
+		or en verra l'on le meillor >>.\\
+		Li damoiseaus s'est relevez\\
+		feru se sent, molt s'est iriez\\
+		li seneschaus vers lui s'en vient\\
+		et a .ii. mains s'espee tient\\
+		ferir le cuide maintenant,\\
+		mais Floire fu proz et vaillant\\
+		%		Floire
+		a lui et au cheval guenchist\\
+		et molt cortoisement li dit\\
+		<< Se Dieus m'a\"ist, sire vassaus,\\
+		or avez vos fait que cruaus\\
+		oreinz me deistes ici\\
+		%		oreinz? 
+		qui cil seroit en fin honiz\\
+		qui son conpaignon toucheroit\\
+		tant dis conme a pié seroit\\
+		ou mon cheval me renderoiz\\
+		ou avueques moi descendroiz >>.\\
+		$[$E$]$ Madiens respont itant\\
+		<< Vos le feistes con enfant,\\
+		et ge vos en tieg por bricon\\
+		or en avrez mal gerredon\\
+		por mauvais home me tenrez\\
+		se vos jamais i remontez >>.\\
+		A lui s'eslaisse, et cil l'atent\\
+		l'espee traite se deffent\\
+		hardiement le requeroit\\
+		le seneschal qui l'asalloit.\\
+		Quant Floire voit le seneschal\\
+		% 		Floire
+		qui le requiert conme vassal\\
+		es rens vit plorer Blancheflor\\
+		qui de la mort fu en error\\
+		de la pucele ot grant pitié\\
+		son ennemi a aprismé\\
+		grant cop li done sor l'escu\\
+		a la terre l'a abatu\\
+		la hante coupe des espee\\
+		de quoi l'avoit si jostisié.\\
+		Madien voit fret son escu\\
+		et son espie qu'il ot perdu\\
+		grant paor ot, molt s'esmaia\\
+		quant de l'espee li menbra\\
+		isnelement i met la mein\\
+		Floire qui ne fu pas vilain\\
+		ainz qu'il soit sor lui ausez\\
+		li damoiseaus s'est si hastez\\
+		si est sailliz sor le destrier\\
+		onques por lui nel volt laissier.\\
+		L'espee traite l'escu pris\\
+		li est venuz devant le vis\\
+		grant cop li done en l'eaume agu\\
+		jusqua la coife l'a fendu\\
+		.c. des mailles du chapelier\\
+		li fist sentir devant l'acier\\
+		li vassaus se sent atornez\\
+		desor son arçon est clinez\\
+		li bons chevaus outre s'en vait\\
+		que cil descendre ne li lait.\\
+		Floire le voit, molt se hastoit\\
+		et molt hautement li crioit\\
+		<< Vassaus estes vos endormi\\
+		vilainement m'avez gerpi\\
+		se vos ainsi vos en alez\\
+		et congié ne me requerez\\
+		tornez arriers et connoissiez\\
+		con li presenz fu envoiez\\
+		dont la pucele fu trahie\\
+		venez ça et nel laissiez mie >>.\\
+		Li seneschaus s'o\"i blasmer,\\
+		sachoiz que molt l'en dut peser,\\
+		lors se dreça tot vergoignoit\\
+		por la pucele qu'el veoit\\
+		il tint l'espee tote nue,\\
+		vait le ferir, molt s'esvertue\\
+		amont el heaume qui flanboie\\
+		jusqua la coive li envoie.\\
+		Floire se vait vengier menois\\
+		qui d'escremir estoit cortois\\
+		o l'espee tel li dona\\
+		qua poi le braz ne li cospa.\\
+		Dist Madien << Feru m'avez\\
+		or sui honiz se m'eschapez >>.\\
+		Lors s'en corut vers lui se trait\\
+		s'espee tint ferir le vet\\
+		sor le cor feri le cheval\\
+		tot le porfent jusqu'el poitral\\
+		desoz lui l'a ageloignié,\\
+		et Floire est remes a pié\\
+		tuit escrient grant et menu\\
+		ja ert li damoiseaus vaincu.\\
+		Blancheflor plore durement\\
+		et la ro\"ine et l'autre gent\\
+		au roi n'estoit noient de bel\\
+		que meschaoit au damoisel\\
+		a poi que il nes dessevroit\\
+		que ses coraiges li traoit\\
+		s'il en seust la verité\\
+		petit eust el chanp esté.\\
+		Madiens li dist toz iriez\\
+		<< Se vos du champ ne vos fuiez\\
+		petit i poez mais durer\\
+		or vueil de pres a vos parler >>.\\
+		<< Sire >> disoit li damoiseaus\\
+		<< Vostre cheval est trop isneaus\\
+		ge ne m'en puis fo\"ir a pié\\
+		quar de mes armes sui chargié\\
+		% 		 La "i" di "sui" è sovrascritta
+		ge ni vig mi por fo\"ir,\\
+		mais por la pucele garir\\
+		que vos eussiez forjugiee,\\
+		mais molt ert ençois bargeniee\\
+		% 		 la "r" di bargeniee è sovrascritta
+		ja nul jor que ge aie a vivre\\
+		ne ferai tel recreantise\\
+		que ge du champ me parte ainsi\\
+		tant que ce soit du tout feni >>.\\
+		Le seneschal fu esmaié\\
+		qui n'ot noient de son espié\\
+		le damoisel voit en la place\\
+		qui tient le sienne fet qu'il face\\
+		a li s'eslaisse irieement\\
+		ja en i avra un dolent.\\
+		Floire le vit si aproschié\\
+		il li a lancié son espié\\
+		par tel poesté le consut\\
+		haubers ne riens ne li valut\\
+		parmi ambe .ii. l'escostez\\
+		li est li fers tranchanz passez\\
+		bien l'enpoint sel giete a la terre\\
+		irieement le vait requerre.\\
+		Li seneschaus se volt lever,\\
+		mais ne se pot ravigorer\\
+		enferrez fu d'un grant espié,\\
+		et Floire l'a si aproschié\\
+		que soz l'espee le tenoit\\
+		bien sot que a la mort estoit.\\
+		Or est li rois trop irascuz\\
+		quant son vassal voit abatu\\
+		bien set que il en a le pire,\\
+		mais ne velt pas que il i muire\\
+		% 		 La "i" di "muire" è sovrascritta
+		por la bataille departir\\
+		fait ses barons a lui venir.\\
+		Quant Floire a o\"i parler\\
+		de la bataille desseurer\\ 		 
+		de duel morra si estort\\
+		%		Problema nel ms., due o tre lettere sono cancellate. mettiamo "si" perché sono le uniche lettere che si leggono
+		quar molt l'a aprochié de mort\\
+		ferir le vait molt se hasta\\
+		l'eaume et la coife li trancha\\
+		jusques denz l'a tot porfendu\\
+		contre terre l'a abatu,\\
+		puis essuie le branc d'acier\\
+		quar a merveille l'avoit chier.\\
+		Lors est sailliz el bon cheval\\
+		dont il ot mort le seneschal\\
+		en riant dist a la ro\"ine\\
+		par dedesoz l'eaume l'encline\\
+		<< Ceste pucele vos coumant\\
+		et en apres mon covenant >>.\\
+		<< Sire >> ce li dit Blancheflor\\
+		<< cist plez vos torne a grant henor\\
+		por nos avez le chanp finé\\
+		Floire vos en savra bon gré >>.\\
+		<< Damoiseaux >> ce a dit le roi\\
+		<< Quar remanez avueques moi \\
+		quant Floire sera chevalier\\
+		de vos fera son conseillier >>.\\
+		Et Floire li a respondu\\
+		<< Ge ne sui pas por ce venu\\
+		l'en ne doit pas amer seignor\\
+		qui croit conseil de trahitor\\
+		trahison est mauvaise afaire\\
+		et plus mauvese est a retraire\\
+		quar en la queue ou au chief\\
+		en vient l'en tost a mal eschief\\
+		or m'en irai en mon pais\\
+		ge ai bien fait ce que ge vis\\
+		ci pres m'atendent li baron\\
+		qui estoient mi conpaignon >>.\\
+		Li rois a ses druz apelez\\
+		et quiert conseil a ses privez\\
+		le damoisel prenre voloit\\
+		tant qu'il seust qui il estoit\\
+		qui si fiert de lance et d'espee,\\
+		mais ni fist mie grant estee.\\
+		Partiz s'en est conme saichant\\
+		il n'el tenront ja por enfant\\
+		qu'il s'en est bien du chanp torné\\
+		que ainz en sot la verité\\
+		de s'amie grant joie fait,\\
+		mais molt est fous quant il li lait\\
+		cel jor en fu trop engignié\\
+		quar puis en fu il travaillié\\
+		plus l'en estut soffrir grant paine\\
+		que ainz Paris n'ot por Helaine.\\
+		Li rois ne l'amera noient\\
+		quar du seneschal fu dolent.\\
+		Floire chevauche a grant vertu\\
+		%		Qua se si scioglie l'abbreviazione non viene bene vertu ma si capisce che è quello che il copista vuole
+		a Montelien est venu\\
+		la le desarment lieement\\
+		ses paroilz par la mein le prent\\
+		bien vit a l'eaume et a l'escu\\
+		qu'il s'est a certes conbatu\\
+		itant li dist con enseignié\\
+		<< Mon bon cheval m'avez changié\\
+		ne me celez con l'avez fait >>\\
+		<< Sire >> fist Floire << bien m'estait\\
+		que j'ai m'amie delivree\\
+		qui fust hui arse et bruslee >>.\\
+		Cel jor le fist o lui ester\\
+		ainz ne le laissa remuer\\
+		sa plaie li a mecinez\\
+		quar il estoit un poi navrez.\\
+		Du damoisel lairons ici\\
+		quar il est bien du chanp parti\\
+		si diron de l'ampereor\\
+		qui est remes en grant doulor\\
+		tuit li baron l'ont apelé\\
+		qui el champ avoient esté\\
+		<< Hai, >> fait il << Droiz amperere !\\
+		Molt estoit prodom vostre pere\\
+		et molt se tenoit hautement\\
+		et molt amoit tote sa gent\\
+		qui de felonie est repris\\
+		au jugement de cest pais\\
+		faire en estuet la venjance\\
+		il n'i avoit autre atendance\\
+		avez du seneschal ve\"u\\
+		con il li est mesavenu\\
+		se la jostise en remanoit\\
+		espoir uns autres si prenroit >>.\\
+		Li rois l'o\"i, molt l'en pesa\\
+		a grant paine lor otroia\\
+		le seneschal ont desarmé,\\
+		si ont le cors ens fu gité\\
+		il a le mal por Blancheflor\\
+		tieus chief tiegnent li trahitor\\
+		aler s'en voloit la ro\"ine\\
+		et la duschoise et la meschine\\
+		ne vuelent mais iluec ester\\
+		en ses chanbres s'en velt entrer.\\
+		Li rois a Blancheflor saisie\\
+		<< Certes >> fait il << n'en menrroiz mie\\
+		ele remanra ovuec moi\\
+		or l'aim ge molt par bone foi\\
+		or avra mon cuer et m'amor,\\
+		et si li dorrai grant hennor\\
+		et por mon fill l'avrai molt chiere\\
+		quar il l'aime de grant meniere >>.\\
+		La ro\"ine s'en vait molt liee\\
+		quant du seneschal fu vengiee\\
+		le cors en ont ve\"u ardoir\\
+		ainz que s'en vosist removoir.\\
+		La duschoise est molt esmaiee\\
+		por Blancheflor que l'ot laissiee\\
+		le roi doute grant poor a\\
+		que ja amer ne la porra\\
+		en une chanbre sont entrees\\
+		de plor et de duel sont matees\\
+		sor un tapiz sont endormies\\
+		%		la "t" di sont è sovrascritta
+		prochainement seront marries.\\
+%		IL RE VENDE BLANCHEFLOR
+		En sa cité s'en vint li rois\\
+		Blancheflor ameine ovuec soi\\
+		or o\"iez par quel destinee\\
+		la pucele fu dessevree\\
+		de son ami et de sa mere\\
+		en la chartre est li dus son pere\\
+		qui auques des noveles sot\\
+		si l'en sovint au mielz qu'il pot.\\
+		Au roi est venuz uns messaiges\\
+		qui li a dit en son langaige\\
+		une nef est ci arrivee\\
+		que marcheanz ont amenee\\
+		qui sont venuz d'autre contree\\
+		iluec vont achater et vendre\\
+		cil qui savoir vuelent aprendre\\
+		qui vult viure de tel mestier\\
+		et avoir velt a gaaignier.\\
+		L'emperere se porpensa\\
+		que la pucele lor vendra\\
+		ainsi en velt estre delivres\\
+		ja riens n'en savra homs qui vive\\
+		par la main destre l'a saisie\\
+		atot s'en vait a la navie\\
+		li marcheant voient le roi\\
+		qui la pucele moine o soi\\
+		a merveille l'ont covoitiee\\
+		qu'el ert molt bien apareillié\\
+		quant de pres virent sa beauté\\
+		si li ont molt tost demandé.\\
+		<< Sire >> font il << Venez avant\\
+		qua pucele est molt avenant\\
+		se por vendre li amenez\\
+		avoir vos en dorrons assez >>\\
+		et lor a dit apertetement\\
+		<< Ge la vos vendrai voirement >>.\\
+		Cil covoitent le gaaignier\\
+		n'i ot noient del baigenier\\
+		.m. onces d'or de maintenant\\
+		li donerent li marcheant\\
+		et une coupe bien ouvree\\
+		onques sa per ne fu trouvee\\
+		onques nus hom ne vit sa per\\
+		il n'ot en terre ne en mer\\
+		oisel ne poisson qui ni soit\\
+		par devison toz fait adroit\\
+		desor le bort qui si resplent\\
+		fu devisé molt soltiment\\
+		si con Helaine fu ravie,\\
+		et que Paris prist par folie\\
+		el cercle d'or ot .ii. pomeaus\\
+		portraiz i sont .ii. damoiseaus\\
+		qui devisoient par nature\\
+		tote maniere d'escriture.\\
+		Li rois ot la coupe molt chiere\\
+		et molt l'ama de grant meniere\\
+		et Blancheflor lor a livree\\
+		si l'ont dedenz lor nef menee.\\
+		Quant Blancheflor se vit vendue\\
+		pasmee chiet la coulor mue\\
+		et quant el se fu redreciee\\
+		demanta soi molt fu iriee\\
+		<< Hai, >> fait ele << Mauvais roi !\\
+		grant felonie as fait de moi\\
+		qui por avoir m'avez donee\\
+		mar me veistes onques nee\\
+		ja ne verroiz .iii. jors passer\\
+		se vos me pooiez trouver\\
+		vos ne me vendriez noient\\
+		por moi .xiiii. pois d'argent.\\
+		Floire ne s'en gabera mie\\
+		por quoi li tolez vos s'amie >>.\\
+		<< Hai, >> fait ele << Marcheant !\\
+		quant vos par estes non sachant\\
+		que vos donez por moi looier\\
+		certes vos le conparroiz chier.\\
+		Se Floires puet a tens venir\\
+		vos venroiz tart au repentir >>.\\
+		Quant li rois la parole entent\\
+		il lor a dit isnelement\\
+		<< Alez vos en gel vos conmant\\
+		quar ge ne vos sui plus garant\\
+		teus porra ci endroit venir\\
+		ne vos porroie garantir >>.\\
+		Cil entendirent la novele\\
+		qui sont saisi de la pucele\\
+		lor engre sachent du gravier\\
+		et font la voile amont deecier\\
+		vont s'en a joie et a baudor.\\
+%		LA TOMBA DI BLANCHEFLOR
+		Du port se part l'ampereor\\
+		si s'en revient en sa cité.\\
+		La ro\"ine l'a apelé\\
+		et quant la pucele ne voit\\
+		si demanda ou el estoit,\\
+		et il li dit << Ge l'ai vendue >>\\
+		ele respont con irascue\\
+		<< Si m'a\"ist Dieus, mal l'avez fait\\
+		engenrrez vos est itel plait\\
+		dont nos seron tuit corrociez,\\
+		et Floire en sera iriez\\
+		quant s'amie ne trouvera\\
+		sachiez qu'il se corrocera\\
+		quant il ni a nul recovrier.\\
+		Or faites donc apareillier\\
+		un gent tonbel en la cité\\
+		gardez qu'il soit toz atoz atornez\\
+		quant li damoiseaus ert venu,\\
+		et nos avron son duel ve\"u\\
+		se nos nel poons conforter\\
+		au tonbel le feron mener\\
+		si diron " Morte est Blancheflor \\
+		messe avon faite por s'amor "\\
+		por le tonbel que il verra\\
+		ilueques se confortera >>.\\
+		Et dit li rois << Ge l'otroi bien >>.\\
+		Du demorer n'i ot il rien\\
+		denant la tor fist a ciment\\
+		en un arvolt qui molt ert gent\\
+		font un tonbel apareillier\\
+		de marbre le fist entaillier\\
+		oiseaus et bestes et pointures\\
+		et de soltis tresgiteures\\
+		l'ont entaillie par dedefors,\\
+		mais dedenz n'i ot point decors\\
+		.ii. ymages par nigromance\\
+		i ot faites par tel senblance\\
+		de Floires et de Blancheflor\\
+		il reconterent lor amors\\
+		au chié desor ert le vassal\\
+		et la pucele contre val\\
+		une chaene i ot tendue\\
+		ainz plus bele ne fu ve\"ue\\
+		desor ot un molt bel enfant\\
+		molt fu bien faiz n'ert pas trop grant\\
+		apareilliez fu conme saige\\
+		senblant faisoit que molt fust\\
+		.ii. venz avoit apareilliez\\
+		a tueaus d'or bien entailliez\\
+		qui le mesaige conduisoient\\
+		tot ensement con il voloient\\
+		quant li venz de destre ventoit\\
+		a la pucele s'en aloit\\
+		senblant faisoit que il parloit\\
+		et ensanble li conseilloit\\
+		quant li vallez est abaissiez\\
+		l'autre vent est apareilliez\\
+		que conduisoit au damoisel\\
+		ice desoz estoit molt bel.\\
+		La duschoise ert dolente assez\\
+		quant le tonbel vit atornez\\
+		n'en ose plorer ne duel faire\\
+		quar li rois ert trop deputaire.\\
+		Icel jor fu faiz li tonbeaus\\
+		lendemain vint li damoiseaus\\
+		Floire repaire de l'escole\\
+		encui orra dure parole.\\
+		Encontre lui vienent la gent\\
+		au perron la ou il descent,\\
+		mais de tot ce ne li chaloit\\
+		quar molt s'amie desirroit\\
+		monstrer li quide le costé\\
+		qui ot esté el champ navré.\\
+		Son pere et sa mere salue,\\
+		puis lor demande de sa drue\\
+		<< Mere >> fait il << Ou est m'amie ? >>\\
+		<< Certes, beaus filz, el ni est mie\\
+		ele s'est alé deporter\\
+		ge ne le vos quier ja celer >>.\\
+		La duschoise la regarda\\
+		et de sa fille li menbra\\
+		onques ne li pot mot soner\\
+		ançois conmença a plorer.\\
+		Lors s'est Floire aperce\"u\\
+		que il l'avoient deceu\\
+		<< Mere >> fait il << En bone foi\\
+		la vos baillai rendez la moi\\
+		ou ci devant vos m'ocirrai >>.\\
+		<< Lasse >> dist ele << Que ferai\\
+		quant ge ne puis vie doner\\
+		a çaus qui vuelent trespasser ?\\
+		Qu'ele est morte por vostre amor\\
+		Madamoisele Blancheflor >>.\\
+		Quant il o\"i que morte estoit\\
+		de son estal ou il estoit\\
+		cha\"i a la terre pasmez\\
+		et quant il se fu relevez\\
+		ses poinz detort ses cheveus tire\\
+		molt doucement plore et soupire.\\
+		Molt fist grant duel le damoisel,\\
+		lors le menerent au tonbel\\
+		desor le marbre se pasmoit\\
+		et molt doucement le baisoit\\
+		et quant les .ii. ymages voit\\
+		par un petit ne s'ocioit\\
+		voit sa figure et sa vie\\
+		par un petit ne pert la vie\\
+		molt regrete la damoisele\\
+		mar i fustes gentius pucele\\
+		<< Hai, amie Blancheflor !\\
+		Ja fusmes nos né en un jor\\
+		et en un jor devons morir\\
+		se Dieus le volsist consantir >>.\\
+		Le tonbel voloit despecier\\
+		por le cors s'amie baisier\\
+		li rois l'en part a molt grant paine\\
+		ovuec soi el pales l'en maine\\
+		iluec l'a tenu et gardé\\
+		en meniere d'ome desvé.\\
+		Quant Floire voit ne la durra\\
+		et ocirre ne se porra\\
+		si fait senblant du duel laissier\\
+		quar il les voloit engingnier\\
+		porpense soi qu'il s'ocirra\\
+		ou en la mer se noiera\\
+		quant d'une chose si sovient\\
+		qui de .ii. periz le retient\\
+		l'ampereres ot .ii. lions,\\
+		et orribles sont et felons\\
+		li leonier quant il savoient\\
+		en une fosse norrissoient\\
+		que il se voloit coronner\\
+		por ses granz festes hennorer\\
+		ors et lieparz i amenoient\\
+		tote la gent si deportoient.\\
+		Li damoiseaus s'est porpenssez\\
+		qu'il l'avroient tost devoré\\
+		tot droit a la fosse est venuz\\
+		iluec se despoilla toz nuz\\
+		les fieres bestes regarda\\
+		oiez con il se regreta\\
+		<< Hai, >> fait il << Sens et beautez !\\
+		petit avez en moi duré\\
+		mar fu onques mon vasselaige\\
+		se ge venisse en grant aage.\\
+		Ha, bele amie, Blancheflor !\\
+		por moi vos a morte mon pere\\
+		fu onques mais si crueus mere\\
+		qui pot soffrir tel felonie\\
+		dolenz les ferai en lor vie\\
+		seignor lion, recevez moi\\
+		et delivrez le fill le roi\\
+		de mon cors vos faz livroison\\
+		molt fist mes peres que felon\\
+		quant celui a de moi partie\\
+		par qui perdrai encui la vie >>.\\
+		Quant ne se set plus dementer\\
+		en la fosse se lait aler\\
+		o les lions en grief torment\\
+		ja en sera li rois dolent.\\
+		Or est Floire o les lions\\
+		Ha, Dieus ! Con crueus conpaignons\\		
+		cel jor avoient geuné\\
+		si erent trestuit afenmé\\
+		de mengier orent grant talent\\
+		quant il virent le bel enfant\\
+		qui en la fosse gist toz nuz\\
+		et devant lors piez estenduz\\
+		s'en pres l'eussent devoré\\
+		que tuit erent entalenté,\\
+		mais Dieus le regarda le jor\\
+		por la priere Blancheflor\\
+		qui en la nef estoit sor mer\\
+		ele nel pooit oblier\\
+		la puet l'en miracles veoir\\
+		qui puis fu tant bele a savoir\\
+		ge quit que nul home terrestre\\
+		pooist a nul jor plus bel estre.\\
+		La ou gisoit toz estanduz\\
+		fist Dieus por lui si granz vertuz\\
+		li lion nel porent touchier\\
+		ne de son cors point domagier\\
+		cil n'ot de vie nul espoir\\
+		trop est amors de grant pooir\\
+		qui si tost a home plaissié\\
+		et si mué et si changié\\
+		et si l'a tost en ses laz mis\\
+		en poi d'ore l'a si conquis\\
+		ja n'ert de si grant poesté\\
+		qu'il ne face sa volenté\\
+		molt se devroit bien homs garder\\
+		de si greveus fais aporter\\
+		il le porroit bien mestre jus\\
+		des que soufrir nel porroit plus\\
+		si conme fist Floires li genz\\
+		qui por s'amie est si dolenz\\
+		qui as lions s'ala livrer\\
+		des qu'il ne la pooit trover.\\
+		Quant vit que il nel toscheroient\\
+		ne autre mal ne li feroient\\
+		molt isnelement se leva\\
+		oez con il les apela\\
+		<< Hai, >> fait il << Seignor Leon !\\
+		tant soliez estre felon\\
+		riens ne pooit verr vos venir\\
+		se vos en aviez loisir\\
+		qui ne fust sempres devorez\\
+		ne sai que vos i atendez\\
+		esploitiez tost, si me mengiez\\
+		ja en estes bien aesiez >>.\\
+		Molt l'enclinerent doucement,\\
+		et li vallez irieement\\
+		des poinz et des piez les feroit\\
+		et par la fosse les chacoit.\\
+		Quant il nes pot faire marriz\\
+		et il les ot assez laidiz\\
+		a une part s'en vait ester\\
+		si reconmença a plorer.\\
+		Ne savoit mot l'empereor\\
+		que ses filz fust en tel doulor\\
+		quant li mengiers fu apresté\\
+		li rois a son fill demandé\\
+		querre le fist isnelement,\\
+		et quant il nel truevent noient\\
+		dient qu'il s'est en mer noiez,\\
+		lors est li dels reconmenciez\\
+		tuit ploroient petit et grant\\
+		por la doulor de lor enfant.\\
+		Quant cerchié orent haut et bas\\
+		tant que du querre furent las\\
+		sus el palais en sont venu\\
+		onques tel duel ne fu ve\"u.\\
+		Con il faisoient el palais\\
+		la ro\"ine n'ert pas en pais\\
+		a poi qu'ele ne se desvoit\\
+		l'emperor souvent blasmoit\\
+		<< Hai, >> fait ele << Mauvais roi !\\
+		Ou est mes filz ? Rendez le moi\\
+		morz est par vostre cruauté\\
+		fist onques ce nul home né\\
+		qui ce feist de son enfant\\
+		or dient tuit petit et grant\\
+		que mort l'avez a escient\\
+		ne s'en mesferont d.e noient\\
+		mielz amasse que la pucele\\
+		qui tant par est cortoise et bele\\
+		en fust dame tote sa vie.\\
+		Hai lasse ! Quel felonnie !\\
+		s'il l'a preist par mariage\\
+		ja n'abessast vostre lignage\\
+		ja est li gentius dus ses peres,\\
+		et la franche dame est sa mere >>.\\
+		<< Lasse >> fait ele << que feron\\
+		quant l'un ne l'autre n'en avon ? >>\\
+		L'amperere s'est perceuz\\
+		que ses pechiez l'a deceuz\\
+		quant la pucele fust vendue\\
+		dont teus perte lor est creue\\
+		entre ses homes se pasmoit\\
+		soventes foiz lor escrioit\\
+		<< Ociez moi, vostre merci,\\
+		quar ge l'ai molt bien deservi >>.\\
+		En son palais grant duel faisoit\\
+		quant des lions li sovenoit\\
+		maintenant prist un cierge ardant\\
+		au sozterrin en vient erant\\
+		quant ilueques le vit ester\\
+		forment les prist a mercier\\
+		<< Seignor Leon >> ce dit le roi\\ 
+		<< ma druerie vos otroi\\
+		celui m'avez hui espargnié\\
+		dont en ma vie sui plus liez >>.\\
+		Apeler fist les liemens\\
+		il li giterent volentiers\\
+		li rois amener fist .iii. tors\\
+		en la fosse le mist defors\\
+		por l'amistié Floire le gent\\
+		lor fist li rois itel present.\\
+		Quant li damoiseaus fu vestu,\\
+		et li chevalier sont venu\\
+		environ lui grant joie moinent\\
+		de lui conforter molt se poinent\\
+		la ro\"ine le volt baisier,\\
+		mais il ne le volt otroier\\
+		<< Mere >> fait il << Ne m'atoschiez\\
+		quar de duel sui si angoissiez\\
+		ge n'avrai mes joie nul jor\\
+		quant j'ai perdue Blancheflor\\
+		tant con l'ame me soit el cors\\
+		et el soit issue fors\\
+		et ovuec m'amie ajostee\\
+		n'en ert par moi joie menee >>.\\
+		<< Beaus sire filz, >> ce dit le roi\\
+		<< Mais or aiez merci de moi\\
+		se tu te velz resleescier\\
+		demain te ferai chevalier\\
+		liverrai toi tot mon tresor\\
+		et te dorrai corrone d'or\\
+		ja n'a il feme environ moi\\
+		fille a prince ne fille a roi\\
+		que ge ne te face amener >>\\
+		et Floire dist << Laissiez m'ester\\
+		que ja por nule manantie\\
+		n'oblierai ma doce amie\\
+		ou par lui m'estoura garir\\
+		ou par lui m'estoura  morir >>.\\
+		<< Beaus sire filz, >> ce dit li rois\\
+		<< Quant en si grant doulor te voi\\
+		connoistre te vueil verité\\
+		ne te puet estre plus celé\\
+		que Blancheflor est devenue\\
+		se Dieus m'a\"ist, ge l'ai vendue >>.\\
+		Quant Flore ot que n'est pas morte\\
+		un petitet se reconforte\\
+		a l'amperor dit itant\\
+		<< Savez qui sont li marchheant\\
+		qui Blancheflor ont achetee\\
+		en ques terres l'en ont menee >>\\
+		<< Certes >> dist li rois << Ge ne sai >>.\\
+		<< He, Dieus, >> dist Floire << Que ferai ?\\
+		Or m'estoura dangier soffrir\\
+		et maint poior de moi servir\\
+		et avoir maint mauves ostal.\\
+		Douce amie con j'avrai mal \\
+		ainz que ge vos aie trovee\\
+		he las chetis quel destinee\\
+		conment peres jor de sa vie\\
+		pot engignier tel felonie >>.\\
+		<< Beaus sire filz >> ce dit le roi\\
+		<< Tot ce faisoie ge por toi\\
+		et por ton barnaige essaucier\\
+		or nos velz tu trop abaissier\\
+		la pucele velz aler querre\\
+		qui fu proiee en autre terre\\
+		ceste terre est molt covoitiee\\
+		et sovent de gerre marchiee\\
+		vers tel home quier mariaige\\
+		s'il voit ta honte et ton domaige\\
+		que bien le t'a\"ist a deffendre\\
+		iluec devroies tu entendre >>.\\
+		Et Floire dist << Ce ne vaut rien\\
+		une chose vos di ge bien\\
+		ou face savoir ou folie\\
+		demain irai querre m'amie.\\
+		Or vos dirai que vos feroiz\\
+		une nef m'apareilleroiz\\
+		si m'i metez or et argent\\
+		et me chargiez de vostre gent\\
+		que ge puisse mener barnaige\\
+		conme vallez de mon aage >>.\\
+		Quant voit li rois nel retenra\\
+		ainz nule rien tant nel greva\\
+		nel volt laissier noient morir\\
+		tantost fist une nef venir,\\
+		tote la nuit o lui veillerent\\
+		%		La "a" di "la" è sovrascritta
+		et molt doucement li prierent\\
+		c'un poi de respit lor donast\\
+		en dementiers s'apareillast\\
+		quar hom qui velt ainsi aler\\
+		covenroit molt bien atorner\\
+		ja ni avra fait il respit\\
+		ja ni avra jor entre nuit.\\
+		Et quant li jors s'est esclarciez\\
+		Floires s'est vestuz et chauciez\\
+		isnelement vait au rivaige\\
+		li rois i mena son bernage\\
+		.v\char"0368. chevaliers li bailla\\
+		richement les apareilla\\
+		de bacheliers et de serjanz\\
+		ne vos vueil mie dire quanz.\\
+		La duschoise vint au danzel\\
+		plorant le prist par le mantel\\
+		et si li a un laz baillié\\
+		que sa fille li ot laissié\\
+		de ses cheveus estoit longiez\\
+		Floires le prist, molt s'en fist liez\\
+		plus de .v\char"0368. foiz le baisa\\
+		et la pucele regreta\\
+		du braz se fist tant aovrir\\
+		que pot le laz dedenz cueillir.\\
+		Et quant il l'ot baisie assez,\\
+		et ses erres fu aprestez\\
+		jamais arrier ne tornerra\\
+		tant que s'amie trouvera\\
+		ou ert per li a mort jugiez\\
+		or est ses travauz conmenciez.\\
+		En sa nef est entrez l'enfant\\
+		le roi apele maintenant\\
+		or li dira ja tel novele\\
+		qui gaires ne li sera bele\\
+		<< Peres >> fait il << Ge m'en irai\\
+		toz esgarez quar ge ne sai\\
+		en ques leu n'en con fait pais\\
+		grant soffraite aiez vos d'amis\\
+		si avra il mien escient\\
+		se l'estoire ne se desment.\\
+		Sire, bien queriez ma paine\\
+		quant vos en cel autre semaine\\
+		droit a l'escole m'envoiastes\\
+		grant felonnie porpenssastes\\
+		Blancheflor voliez ardoir\\
+		ge la rescous a mon pooir\\
+		si ocis vostre seneschal\\
+		le jor oi assez bien et mal >>.\\
+		Lors a le bliaut sozlevé\\
+		la plaie monstre du costé\\
+		li rois la vit, si se pasma\\
+		sachiez que molt grant doulor a\\
+		drescent les voiles contremont\\
+		quant cil voient que il s'en vont\\
+		pasmez remestrent el gravier\\
+		li rois et tuit si chevalier.\\
+%		PARTENZA DI FLOIRE
+		Vait s'en la nef molt ont bon vent\\
+		Floire va confortant sa gent\\
+		si con aventure les moine,\\
+		mais molt orent pesant estraine.\\
+		Desoz Fusis sont arrivé\\
+		ainsi avoit non la cité\\
+		dont Sanones ert sire et rois\\
+		un amperere molt cortois.\\
+		Un fill avoit molt estoit beaus\\
+		et estoit chevaliers noveaus\\
+		Diogenes fu apelez\\
+		%		La s di Diogenes è sovrascritta
+		il n'ot si bel en .c. regnez.\\
+		Quant li vassal sont arrivé\\
+		au meillor port de la cité\\
+		au roi est venuz un mesaige\\
+		qui li a dit en son langaige\\
+		<< Une nef est ci arrivee\\
+		ainz si riche ne fu trovee\\
+		lors sires est uns damoiseaus\\
+		qui a grant merveilles ert beaus\\
+		molt amoine grant baronie\\
+		molt a riche chevalerie >>.\\
+		Diogenes a entendu\\
+		que li chevalier sont venu\\
+		grant joie en a en son corage\\
+		por esprover son vasselaige\\
+		ses conpaignons apele a soi\\
+		sanz le conmandement le roi\\
+		armer les fist en lor ostaus,\\
+		puis monterent sor les chevaus\\
+		de la vile issent fierement\\
+		les ensaignes metent au vent.\\
+		Quant Floire choisi la conpaigne\\
+		qui devaloit de la montaigne\\
+		et vit les heaumes flanboier\\
+		et les ensaignes baloier\\
+		a ses chevaliers dist itant\\
+		<< Armez vos tuit gel vos conment >>.\\
+		De la vile issent chevalier\\
+		molt tost devalent el gravier\\
+		<< Se il nos truevent desguarni\\
+		il nos avroient tuit honi\\
+		alez as guarnemenz corant >>.\\
+		Chascun si vest un hauberc blanc\\
+		ceignent les espees tranchanz\\
+		et lacent les heaumes luisanz\\
+		et sont es bons chevaus puiez\\
+		%	La S di bons è sovrascritta
+		et pranent les forbiz espiez.\\
+		Ez les vos el gravier venuz\\
+		Floire en apele ses druz\\
+		<< Baron >> ce dit le filz le roi\\
+		<< traez vos tuit environ moi\\
+		veez les chevaliers venir,\\
+		mais nes irons pas envahir\\
+		s'il se vuelent a nos meller\\
+		gardez que nus ni soit aver,\\
+		mais monstrez lor au bien ferir\\
+		que ge puis mielz le chanp tenir >>.\\
+		Diogenes vit les vassaus\\
+		montez desor les bons chevaus\\
+		.c. chevaliers lor envoia\\
+		<< Baron >> fait il << or i parra\\
+		gardez qu'il soient bien feru\\
+		vos seroiz molt tost secoru >>.\\
+		Cil firent son comandement,\\
+		mais ni gaaignierent noient\\
+		entre les noz se sont feru\\
+		il furent molt bien receu\\
+		de çaus abatent la moitié\\
+		cil ont le tornoi comencié.\\
+		%		la I di tornoi è sovrascritta
+		Diogenes ne tarda mie\\
+		et vit sa gent si departie\\
+		a aus s'eslaisse par desroi\\
+		onques n'i ot tenu conroi\\
+		cil les sorent bien recevoir\\
+		%		la S di les è sovrascritta
+		et lor vasselaige veoir\\
+		brisent et lances et escuz\\
+		molt en i ot des abatuz\\
+		dont li cheval sont estraier\\
+		onques coarz n'i ot mestier.\\
+		Diogenes vait par les rens\\
+		o grant proesce et o grant sens\\
+		molt hautement s'ensaigne escrie\\
+		tote sa gent o soi ralie.\\
+		Et Floire ert el chanp venu\\
+		lance sor fautre tint l'escu\\
+		quant il li vit sa gent laidir\\
+		le destrier broche par ahir.\\
+		Grant doulor fu quant l'encontra\\
+		l'escu et l'auberc li faussa\\
+		l'espie li met parmi le piz,\\
+		et cil a les arçons gerpiz\\
+		bien l'enpoint sel giete el gravier\\
+		ne li orent mire mestier.\\
+		Quant cil virent mort lor seignor\\
+		tuit li plusor en ont doulor\\
+		quant il n'orent a qui tenir\\
+		le chanp lor covint a gerpir\\
+		pranent les regnes, si s'en vont,\\
+		et cil molt grant enchauz lor font\\
+		o aus sont en la vile entrez\\
+		lor pechié les i a menez\\
+		saillent borjois et chevalier\\
+		et bachelier fort et legier\\
+		de totes parz le sont enclos\\
+		il i entrerent conme fous.\\
+		Quant Floire se vit entrepris,\\
+		et en la vile se sont mis\\
+		de tote parz lor force croist\\
+		et de partir ne s'en pooit.\\
+		<< Baron >> ce dit li damoiseaus\\
+		<< Nostre n'en est pas li plus beaus\\
+		angoisseus geu avons parti\\
+		des que nos l'avons fait issi\\
+		ferez itant qu'au dessevrer\\
+		ne se puissent de nos gaber >>.\\
+		Si fierent il de totes parz\\
+		nel firent mie por coariz\\
+		merveillous fu li chapleiz\\
+		des branz qu'il tenoient forbiz.\\
+		Floire regarde sa mesniee\\
+		si la voit molt affebloiee\\
+		un dru le roi a encontré\\
+		qui a merveille l'ot grevé\\
+		a tot l'eaume la teste en prent\\
+		tuit si ami en sont dolent\\
+		a lui conmencent a lancier\\
+		si li ont ocis son destrier ;\\
+		mais Floire fu preuz et vaillant\\
+		en piez est sailliz maintenant\\
+		contre lui lieve son escu\\
+		molt fierement s'est contenu\\
+		environ lui fait grant essart\\
+		nel tienent mie por coart.\\
+		Tant a en la bataille estez\\
+		et feruz et poinz et boutez\\
+		que son escu est empiriez\\
+		et son heaume toz domagiez\\
+		en son hauberc n'ot tant d'entier\\
+		que mais a\"ist au chevalier\\
+		tant l'ont de totes parz feru\\
+		contre terre l'ont abatu\\
+		et puis l'ont pris au redrecier\\
+		ainz rescosse n'i ot mestier\\
+		par les rens vint et vit sa gent\\
+		qui iluec erent a torment\\
+		.c. et .l. en ont ocis,\\
+		et les autre sont trestoz pris.\\
+		Quant la bataille fu fenie,\\
+		et çaus dedenz l'ont departie\\
+		au roi ont les presons reduz\\
+		qu'an la vile orent retenuz\\
+		li rois a joie des prisons\\
+		et mercie toz ses barons\\
+		qui sa cité ont deffendue\\
+		ou tel perte li est creue.\\
+		De son fill grant merveille avoit\\
+		quant devant lui venir nel voit ;\\
+		mais d'une chose grant dote ot\\
+		por que l'estor conmencie ot\\
+		des rues fist les morz oster\\
+		et por le sanc les fist laver\\
+		cil qui les morz vont redreçant\\
+		chascun plaint son apartenant.\\
+		Le tousel truevent el gravier\\
+		sor son escu l'ont fait couchier\\
+		a la vile atont sont venu\\
+		molt ot grant duel environ lui\\
+		soz un pin ont le vallet mis\\
+		sor un peron de marrbre bis.\\
+		%		forse una R di marbre è di troppo.
+		Quant li rois a ve\"u le mort,\\
+		et le duel qui fu grant et fort,\\
+		lors demanda que ce estoit,\\
+		et un damoisel li disoit\\
+		<< Sire, ce est Diogenes\\
+		vostre filz jamais nel verroiz >>.\\
+		Quant il o\"i qu'il estoit morz,\\
+		lors n'i ot il mestier conforz\\
+		a terre cha\"i jus pasmez\\
+		et quant il se fu relevez\\
+		le cors son fill vait enbracier\\
+		et contre lui le vait lever\\
+		descolorez fu et paliz\\
+		quant il le trova si froidiz,\\
+		adonc l'o\"issiez dementer\\
+		et Diogenes regreter\\
+		<< Beaus sire filz >> ce dit li rois\\
+		<< Tant puis estre dolenz de toi\\
+		qu'est devenue la beauté\\
+		qui si t'avoit enluminé\\
+		la proece et li hardemenz\\
+		ha las con puis estre dolenz\\
+		que ge ai vie et tu es mort\\
+		or ont de moi li dieu grant tort\\
+		molt avoie amee la loi\\
+		ainz ne dechai endroit moi\\
+		mauvais dieus ai toz jorz servi\\
+		quant il n'orent de moi merci\\
+		el champ vos ont laissie morir\\
+		ne vos voldrent por moi guarrir\\
+		beaus filz quant ge te fis seignor\\
+		et chies de trestote m'anor\\
+		coroner te fis hautement\\
+		o mon barnaige et o ma gent\\
+		adonc oi ge joie de toi\\
+		quar trestuit t'apelerent roi\\
+		por ton sen et por ta beauté\\
+		quida estre molt hennoré\\
+		et or quida estre a sejor\\
+		or n'istra jamais de doulor\\
+		quant hui main me dist le mesaige\\
+		que la nef estoit au rivaige\\
+		vos conpaignons armer feistes\\
+		onques congié ne m'en queistes\\
+		ce fu par vostre lecherie\\
+		vostre forfaiz vos tolt la vie\\
+		por l'estor qu'il a conmencie\\
+		nos ni avons riens gaaignie >>.\\
+		Un poi leva amont sa chiere\\
+		desor le cors se trest arriere\\
+		sa gent voit qui tel duel fesoient\\
+		et molt grant duel en demenoient,\\
+		por lor grant duel le sien laissa\\
+		et lui et aus reconforta\\
+		<< Seignor baron >> ce dit li rois\\
+		<< Male merciz avez de moi\\
+		quar laissez cest grant duel ester\\
+		vos ni poez riens conquester >>.\\
+		<< Sire >> ce dient li baron\\
+		<< N'en poons mais se nos ploron\\
+		tel perte avez hui receue\\
+		qui ne nos puet estre rendue.\\
+		Puis qu'il ni a nul recovrier,\\
+		or penssez donc de vos vengier,\\
+		quar vos avez liez et pris\\
+		çaus qui ocistrent noz amis >>.\\
+		Et dit li rois en la soffrance\\
+		<< Ne doit avoir nul atendance >>\\
+		et dist li rois << Ge vuel savoir\\
+		se ges ferai pendre ou ardoir\\
+		ou detrahiner a destriers,\\
+		li queus tormenz lor ert plus gries >>.\\
+		<< Sire >> ce dient li vassal\\
+		<< Trainez soient a cheval\\
+		icil tormenz lor est plus forz\\
+		a plus grant paine avront la mort >>.\\
+		Et li rois lor a dit itant\\
+		<< Or en penssez, gel vos conmant >>.\\
+		Floire estoit devant le roi,\\
+		ses homes voit environ soi\\
+		penssis et mornes et riez\\
+		en lor bliauz toz desarmez.\\
+		Quant il o\"i lor mort jugier\\
+		et lor torment apareillier,\\
+		estrangement en fu dolenz\\
+		ne puet laissier ne se desment.\\
+		<< Hai, pere qui m'engendras,\\
+		onques de bon cuer ne m'amas\\
+		quant porchacaste ma doulor,\\
+		quant vos vendistes Blancheflor,\\
+		por lui querre fui esmeu.\\
+		Ha las ! Con m'est mesavenu.\\
+		Arrivez sui a mauves port,\\
+		et o moi sont mi home mort,\\
+		et or morra li remananz,\\
+		ne ge ne aus n'avrons garanz.\\
+		Ici morrai, ja nel savront,\\
+		ne de lor elz ne me verront >>.\\
+		Li rois a Floire regardé,\\
+		dolent le vit et abosmé,\\
+		et dit ne l'ocirra noient\\
+		tant qu'il savra a escient\\
+		dom il est et de quel paraige ;\\
+		il velt connoistre son lignaige.\\
+		Par la mein destre l'a saisi\\
+		tot maintenant li avoit dit\\
+		<< Vallez >> fait il << Dont es tu né ?\\
+		Savoir en vueil la verité >>\\
+		et cil li dit molt doucement\\
+		<< Sire, nel celeroi noient.\\
+		D'Aumarie sui filz le roi,\\
+		mes peres est forfez vers moi.\\
+		Oez con fist grant felonnie :\\
+		il meisme vendi m'amie\\
+		meuz estoie por lui querre\\
+		arrivez sui en vostre terre.\\
+		De bataille talent n'avoie,\\
+		mais noveles o\"ir voloie\\
+		quant vostre filz par s'estoutie\\
+		a mena sa chevalerie\\
+		quant il cuida a nos parler,\\
+		et il vinrent a nos joster.\\
+		A aus jostasmes a meschief,\\
+		d'amedos parz fu l'estor grief\\
+		bien sai que sor moi desfendant\\
+		t'ai hui ocis ton bel enfant.\\
+		Or te puis bien de moi vengier\\
+		que rescorre ni a mestier >>.\\
+		Quant li rois l'ot oo\"i parler,\\
+		si se conmence a porpensser\\
+		que ce seroit trop grant domaige\\
+		de damoisel de son paraige.\\
+		<< Sire vallez >> ce dit li roi\\
+		<< Vos estes molt forfaiz vers moi,\\
+		mon filz m'avez mort et ma gent,\\
+		dont ge ai molt le cuer dolent.\\
+		Esmeuz est t'amie querre,\\
+		et si ne sez ou n'en quel terre\\
+		or t'en iras desconseilliez,\\
+		de toi doit l'on avoir pitié.\\
+		Tot ensement, por un amor,\\
+		fui ge ja travailliez maint jor,\\
+		maint mal m'en estut a soffrir,\\
+		et molt en fui pres de morir.\\
+		Ice ne dirai ge jamais\\
+		que cil ne soit en fin mauvais\\
+		qui ne se revange s'il puet\\
+		des qu'il voit que faire l'estuet\\
+		s'il vos alerent assaillir\\
+		bien les alastes acueillr\\
+		se il firent lor vasselaige\\
+		or en soit fait li gaaignaige\\
+		certes ge vos pardoig lor mort,\\
+		quar ge sai bien qu'il orent tort.\\
+		Alez vos huimais herbergier\\
+		trusque demain a l'esclerier\\
+		alez vos en de devant moi,\\
+		j'ai trop grant duel quant ge vos voi >>.\\
+		Floires li est chauz as piez\\
+		quant il se fu humeliez\\
+		<< Sire, merci de noz barons\\
+		que ge voi penssis et enbrons\\
+		mielz voil que vos moi ociez\\
+		que vos sanz moi les ennoiez >>.\\
+		Et dist li rois << Tuit sont quitez\\
+		segurement vos contenez >>.\\
+		Chevaus et armes et hernois\\
+		lor a tot fait rendre li rois,\\
+		puis apela son seneschal,\\
+		si lor a fait livrer ostal\\
+		aval el borc a la cité,\\
+		chies un borgois bien assazé.\\
+		Et Floire fait as nes aler,\\
+		si en fait l'avoir aporter\\
+		et le hernois et les deniers\\
+		en fist aporter a somiers\\
+		bien fait sa cuisine garnir\\
+		quar il vorra grant cort tenir.\\
+		Quant li mangiers fu apresté,\\
+		ainçois qu'il eussent lavé,\\
+		Floire a fet son ban crier,\\
+		par la vile, a un bachelier :\\
+		qui vorra mengier a sa cort\\
+		preu i avra ainz qu'il s'en tort\\
+		du sien avra au departir,\\
+		richement le fera servir.\\
+		Iriez fu Floires et penssis\\
+		quant au mengier furent assis,\\
+		quar ne savoit en quel regné\\
+		il torneroit toz esgaré.\\
+		Li bons ostes le regarda,\\
+		au chevaliers trestoz monstra\\
+		<< Cil damoiseaus est molt destroiz\\
+		il n'a mie qnqu'il voldroit\\
+		autretel faisoit Blancheflor\\
+		qui çeanz just a l'autre jor.\\
+		A merveilles les esgardoient\\
+		li marcheant qui la gardoient >>.\\
+		Quant Floire ot nomer s'amie\\
+		son oste forment en mercie\\
+		<< Sire >> fait il << Gari m'avez\\
+		quant vos m'amie me nomez.\\
+		Or mengerai ge lieement\\
+		.c. once d'or vos en present >>.\\
+		Molt furent richemt servi\\
+		quant il furent du dois parti\\
+		des liz parolent maintenant\\
+		en jusqu'a l'aube aparissant.\\
+		Volentiers se sont reposé\\
+		quar du travail furent lassé,\\
+		et quant li jors fu esclairez\\
+		Floires s'est vestus et chauciez.\\
+		Son chabellan a fait venir\\
+		si li conmande son plaisir.\\
+		Quant ot aquité son mengier\\
+		.c. fist l'oste baillier\\
+		qui qu'ait perdu il gaaigna\\
+		por s'amie qu'il li noma.\\
+		Li bons borgois l'a regardé,\\
+		dolent le vit et abosmé\\
+		<< Sire, ge sui molt corroceus\\
+		quant ge vos voi si angoisseus.\\
+		Or vos dirai que vos feroiz :\\
+		tot droit en Babiloine iroiz,\\
+		la est menee vostre amie,\\
+		bien nos distrent sa conpaignie\\
+		qu'il ne l'amerroient avant\\
+		bien le distrent li marcheant.\\
+		Or vos baillerai mon ennel\\
+		et mes letres et mon seel\\
+		%		la S di letres è sovrascritta
+		ses bailleroiz au pontonnier,\\
+		il vos avra por moi mlt chier,\\
+		de vostre amie vos dira\\
+		trestot le mielz que il savra >>.\\
+		<< Sire >> dist Floire << Grant merciz\\
+		donc serai ge enfin gariz >>.\\
+		Lors li a son ennel baillie\\
+		et son sael apareillie.\\
+		Le droit chemin li a monstré\\
+		qui vait tot droit vers la cité.\\
+		De lui se partent lieement,\\
+		molt furent lié de lor present.\\
+		Lors chevalchierent a esploit,\\
+		molt li est tart que venuz soit\\
+		a la cité de Babiloine,\\
+		mais poi se garde de l'esoigne\\
+		et de la grant mesaventure\\
+		%		qua cambiamo in mesaventure, anche se automaticamente lo scioglimento dell'abbreviazione darebbe mesaventeor
+		ou il avra si grant ardure.\\
+		Ge quit bien qu'il vait a tel port\\
+		ou il avra poor de mort.\\
+		La nef ou Blancheflor estoit\\
+		i ert arrivee .viii. jors avoit\\
+		li marcheant erent molt sai[ge]\\
+		quant venu furent au rivaige\\
+		la pucele ont bien atornee\\
+		si l'ont a ceus dedenz monstree\\
+		a l'amirail vint un mesaige\\
+		si li a dit en son langaige\\
+		qu'au port avoit une pucele\\
+		froische conme rose novele.\\
+		L'amiral la novele entent\\
+		au port est venuz maintenant.\\
+		Si li monstrerent Blancheflor\\
+		fresche et clere avoit la color\\
+		il ne la sot tant esgarder\\
+		qu'il i pooist riens amender.\\
+		Les marcheanz apele a soi\\
+		<< Seignor >> ce lor a dit le roi\\
+		<< Ou fu la pucele trovee ?\\
+		Savez de quel gent el est nee ? >>.\\
+		<< Sire >> ce dient << D'Aumarie\\
+		et sachiez bien sanz tricherie\\
+		Galeriens li ampereres\\
+		la nos vendi qui est ses peres\\
+		volez savoir conment le font\\
+		tuit cil qui en cel pais sont\\
+		quant il ont plus de .ii. enfanz\\
+		tant les norrissent qu'il sont granz,\\
+		puis si les changent a avoir\\
+		li dus remainent el manoir >>.\\
+		Dit l'amiral << Gel sai assez,\\
+		mais vendez la se vos volez\\
+		que vos diroie ge donc el\\
+		prenez en plus que le chetel\\
+		il vos i covient gaaigierr,\\
+		puis que vivez de cest mestier >>.\\
+		<< Sire >> dient li marcheant\\
+		<< Que vos dirion en avant ?\\
+		Por vostre travers la prenez\\
+		molt nos avez bien aquitez >>.\\
+		<< Seignor baron >> ce dit le roi\\
+		<< Bontez me faites bien le voi\\
+		por l'amistié de Blancheflor\\
+		dont m'avez faite tel henor\\
+		vos claim quite jusqua .v. anz\\
+		vostre travers ja n'ert si granz >>.\\
+		Li marcheant grant joie en font\\
+		molt l'enclinerent de parfont\\
+		quar onques mais en nul marchié\\
+		n'avoient il tant gaaignié.\\
+		L'amiral s'en vait aitant,\\
+		et Floire est venuz errant\\
+		tant chevauchierent durement\\
+		c'une aventure lor consent\\
+		c'un poi devant midi soné\\
+		virent les murs de la cité\\
+		et les granz palais qui i sont\\
+		ou les aigles de colors sont.\\
+		Babiloine est citez molt fort\\
+		si est assise en un regort\\
+		de .ii. parz li vient sa navie\\
+		dont la vile est molt bien garnie\\
+		n'i est a nule povre gent\\
+		tuit sont riche d'or et d'argent.\\
+		De l'une part de la cité\\
+		dont ge vos ai assez conté\\
+		avoit une aive molt corant\\
+		molt ravinose et molt tres grant\\
+		molt par i a beles rivieres\\
+		de prez et de forez plenieres\\
+		et de terre a gaaignier\\
+		et de quanque home est mestier\\
+		molt ert pleniere de poissons\\
+		molins i a a granz foisons\\
+		un grant pont desus l'aive avoit\\
+		qui tant fort ravinose estoit\\
+		a grant merveilles estoit bel\\
+		de marbre en furent li quarrel.\\
+		Iluec arrive la navie\\
+		qui vient de terre Femenie\\
+		de Nubie et de Quartaige\\
+		et d'Ociane la sauvaige.\\
+		Li rois i a son pontonier\\
+		qui ne le sert d'autre mestier\\
+		ainz prent la rente son seignor \\
+		trois .m. onces chascun jor.\\
+		Sor une chaere ensement\\
+		bien entailliee soltiment\\
+		se fu assis le pontonnier\\
+		il n'estoit mie pautonier\\
+		vestuz fu d'un pliçon hermin\\
+		et bien fu chauciez d'ostorin\\
+		affublé orent un mantel\\
+		d'or en furent fait li tesel\\
+		une verge tint en sa mein\\
+		ne resanble mie vilain.\\
+		Et Floire et si conpaignon\\
+		a pié descendent au perron\\
+		molt le saluent hautement,\\
+		et cil parla apertement\\
+		<< Sire >> ce dit le damoisel\\
+		<< Tien cest enel et cest seel\\
+		teue merciz garde dedenz\\
+		du respondre ne soiez lenz >>.\\
+		Qnt il ot le brief receu\\
+		et il l'oit dedenz porveu\\
+		<< Amis >> dit il << Ce sachoiez bien\\
+		que cil ne vos haoit de rien\\
+		qui teus ensaignes vos charga\\
+		ge quit que mielz vos en sera >>.\\
+		Puis apela un sien serjant\\
+		<< Menez les an gel vos comant\\
+		gardez que soient aesiez\\
+		se il nel sont ge'n sui iriez >>.\\
+		Li messages s'en est tornez\\
+		a lor ostel a menez\\
+		droit a l'entree de la sale\\
+		descendi Floire de sa sele\\
+		li serjant ont les chevaus pris\\
+		droit en l'estable les ont mis\\
+		li vallez s'assist sor un banc\\
+		sor un fautre de poile blanc\\
+		environ lui fu sa mesniee\\
+		en la sale qui fu jonchiee\\
+		de ce avoit Floire bon sens\\
+		que son mengier queroit avant.\\
+		Quant li pontonniers fu venu\\
+		et son paage ot receu\\
+		l'aive donerent maintenant\\
+		li bachelier et li serjant\\
+		li pontoniers ert trop cortois\\
+		Floire assist au maistre dois.\\
+		Lors a fait venir sa mollier\\
+		por le vallet esleescier\\
+		devant lui la fet asseir\\
+		molt richement a son plaisir\\
+		quant au mengier furent assis\\
+		iriez fu Floire et penssis\\
+		quar de s'amie ne savoit\\
+		ques noveles il en orroit\\
+		il ne se pot mie garder\\
+		qu'il ne l'estut a soupirer\\
+		d'un coutel a el dois feru\\
+		que tuit s'en sont aperce\"u\\
+		un sol petit de vint respant.\\
+		Li pontoniers dist en riant\\
+		<< Une amende avons de merci >>\\
+		et dist Floire << Gel vos affi\\
+		il doit molt bien estre renduz\\
+		li vins puis qu'il est respanduz >>.\\
+		%		La "i" di vins è sovrascritta
+		La cope fist a soi venir\\
+		tot la fist de besanz emplir\\
+		au pontonier la presenta\\
+		molt doucement l'aresona\\
+		<< Sire >> dist li vallez << Tenez\\
+		cest vostre amende sel prenez\\
+		encor vos dorrai ge du mien\\
+		ge quit que vos me feroiz bien >>.\\
+		Aitant l'ont ainsi laissie\\
+		un petit se sont acoisie ;\\
+		mais la dame s'aperçut bien\\
+		que cil ne menja nule rien\\
+		un poi regarde son seignor\\
+		si li a dit par grant amor\\
+		<< Cist damoiseaus est molt destroiz\\
+		il n'a mie ce qu'il volroit\\
+		ensement ploroit Blancheflor\\
+		qui çaienz fu ne sai quel jor >>.\\
+		Molt li o\"i Floire nomer\\
+		et molt Blancheflor regreter\\
+		cil ot son non et le s'amie\\
+		tote la char li est fremie\\
+		<< Dame >> fait il << Gari m'avez\\
+		que vos m'amie me nomez\\
+		ja ne partiromes ançois\\
+		que li presenz ert molt cortois >>.\\
+		<< Sire >> ce dit le pontonnier\\
+		<< Segurement pooez mengier\\
+		de vostre amie vos dirai\\
+		la verité quar bien la sai >>.\\
+		Molt furent richement servi\\
+		quant il furent du dois parti\\
+		li pontonniers dist saigement\\
+		li plus l'entendent de la gent\\
+		<< Sire >> fait il << Or m'entendez\\
+		traiez vos ça, si m'escoutez\\
+		por Blancheflor ce m'est avis\\
+		estes venuz en cest pais\\
+		se ge vos en di verité\\
+		ne m'en devez savoir mal gré\\
+		laissiez la damoisele ester\\
+		quar ne poez recovrer\\
+		li amiraus l'a achatee\\
+		qui en sa tor l'a enfermee\\
+		molt a o lui gentes puceles\\
+		que el monde n'en a plus beles\\
+		la tor fu faite et conpassee\\
+		quant Babiloine fu fondee\\
+		a grant merveille fu cil saiges\\
+		qui si conpassa les estaiges\\
+		ja l'une l'autre ne verra\\
+		ne son covine ne savra\\
+		il n'en a que .ii. en la tor\\
+		ce est Claris et Blancheflor\\
+		qui ensanble puissent parler\\
+		ne lor affaire raconter\\
+		iluec sera tote sa vie\\
+		jamais n'en averoiz baillie >>.\\
+		Floire l'oo\"i, si chiet pasmez\\
+		et quant il se fu relevez\\
+		<< Ha las ! >> dist Floire << Qu'ai ge quis\\
+		por quoi issi de mon pais\\
+		por quoi ne fui morz par le roi\\
+		quant il estoit saisiz de moi\\
+		il avoit droit et ge oi tort\\
+		que son fill li avoie mort\\
+		hai chier pere que ferai\\
+		quant ge Blancheflor n'averai\\
+		se venir poisse a la tor\\
+		molt m'aleiast ceste doulor >>.\\
+		<< Sire >> ce dit le pontonier\\
+		<< Serjanz i quidiez gaagnier\\
+		la tor vos ferai ge mostrer\\
+		de loig la pooez esgarder >>.\\
+		<< Sire >> dist Floire << Ge l'otroi,\\
+		por Dieu, aiez merci de moi >>.\\
+		La nuit sont tuit en grant error,\\
+		et li vassaus fu en greignor\\
+		et de repos n'i ot noient,\\
+		et li pontoniers ensement.\\
+		Des que li jors fu esclairez\\
+		Floire s'est vestuz et chauciez\\
+		vient a ses homes congié prent\\
+		si lor a dit molt bonement\\
+		<< Seignor >> fait il << Vos remainroiz,\\
+		et ge irai quar il est droiz\\
+		maintenez vos joieusement\\
+		assez avroiz or et argent >>.\\
+		Maintenant vint au pontonier\\
+		qui les serjanz li doit baillier\\
+		o lui est en la chanbre entrez\\
+		molt doucement fu apelez\\
+		<< Sire, por Dieu, conseilliez moi\\
+		avez en vos pris nul conroi ? >>\\
+		<< Sire >> ce dit le pontonier\\
+		<< Ge ne vos sai prou conseillier\\
+		merveilles sui marriz du vos\\
+		quant ge vos voi si angoisseus\\
+		quant mais soffrir ne vos poez\\
+		.c. onces d'or o vos portez\\
+		quant vos venrez la bele tor\\
+		la ou est mise Blancheflor\\
+		se vos volez avant\\
+		si en revienet li serjant\\
+		%	La terza E di revienet è sova
+		une chose vos di ge bien\\
+		ne vos en mentirai de rien\\
+		onques voir nus hom ni entra\\
+		que nos puis reveission ça\\
+		en sa loge sist le portier\\
+		au roi ne sert d'autre mestier,\\
+		mais que des bricons decoler\\
+		que il puet la dedenz trover\\
+		se vos poez entrer dedenz\\
+		gardez que ne soiez pas lenz\\
+		a la tor alez maintenant\\
+		de mesurer faites senblant\\
+		quant vos verroiz celui venir\\
+		toz acesmé de vos ferir\\
+		gardez ne soiez oubliez\\
+		devant ses piez vos paroffrez\\
+		si li dites d'estrange terre\\
+		estes venuz merveilles querre\\
+		quar mesurer volez la tor\\
+		et la hautesce et la largor\\
+		por la merveille qu'il i a\\
+		puist estre vos esparnera\\
+		a preudome tien le portier\\
+		qu'a lui vos puissiez acointier\\
+		que il a vos vueille joer\\
+		gardez ne vos tiegne a aver\\
+		a lui joez segurement,\\
+		et si l'enviez bien souvent\\
+		se a lui poez gaaignier\\
+		n'aiez mie son avoir chier.\\
+		Mais tot maintenant li rendez\\
+		et del vostre encor assez\\
+		ainsi si puet l'en acointier\\
+		por bel servir et por loier\\
+		s'il vos semont en herbergaige\\
+		venez vos en en mon estaige\\
+		quar tote voies vos dirai\\
+		trestoz le mielz que savrai >>.\\
+		Lors apela un sien seriant\\
+		<< Moine les tost gel te comant\\
+		entre la tor et le vergier\\
+		moine le tot le droit sentier >>.\\
+		La tor li monstre a delivre\\
+		ou la pucele estoit mise\\
+		<< Sire >> dit il << Et ge l'otroi >>\\
+		Le damoisel met devant soi\\
+		tant l'a cil conduit et mené\\
+		que un petit sont arresté.\\
+		<< Sire >> dist il << Veez la tor\\
+		ainz tel ne vi d'empereor\\
+		faites le bien, si me creez\\
+		vostre saoul la regardez\\
+		ensanble o vos retornerons >>\\
+		<< Amis >> dist Floire << Non ferons\\
+		alez vos an gel vos comant >>.\\
+		Iluec departent em plorant \\
+		Flores a le sentier tenu\\
+		por autre ne l'a pas perdu\\
+		ainz ne fina jusqu'a l'entree\\
+		la porte trova deffermee.\\
+		Il esgarde sus el portail\\
+		dont li pilier sont a esmail\\
+		il vait avant, si a ve\"ues\\
+		unes letres ses a leues\\
+		adonc set bien a escient\\
+		que nus n'est de si haute gent\\
+		se il i entre sanz congié\\
+		que il n'en ait le chief tranchié.\\
+		Desor le mur a resgardé\\
+		qui fu de fin marbre listé\\
+		la letre voit desor assise\\
+		que li portiers i avoit mise\\
+		arrieres vait, si resgarda\\
+		quar a merveilles le douta ;\\
+%		mais Blancheflor le reconforte\\
+		mais Blancheflor le rasseure\\
+		dont il sent l'angoisse et l'arsure\\
+		et cil qui noient ne doutoit\\
+		por s'amie qui enz estoit\\
+		molt isnelement i entra\\
+		onques por paor nel laissa.\\
+		A la tor est venuz errant\\
+		de mesurer a fait senblant\\
+		conbien avoit et haut et bas\\
+		une ligne i mist a conpas.\\
+		Li portiers set aperce\"uz\\
+		il met sa main au branc molu\\
+		Floire li joesne s'oublia\\
+		devant ses piez se presenta\\
+		ançois qu'il ait a lui josté\\
+		cil li a avant demandé\\
+		<< Vassal es tu engigneor\\
+		qui ci mesures nostre tor ?\\
+		Ce saiches tu veraiement\\
+		molt as enpris fol hardement.\\
+		Conment es tu ainsi seurs\\
+		que tu regardes sor cez murs\\
+		ou tantes testes sont posees\\
+		qui çaienz ont esté coupees ?\\
+		La moie foi vos en plevis\\
+		qu'avuec les autres seroiz mis >>.\\
+		<< Sire >> fist ele << Ge l'otroi\\
+		vostre plaisir faites de moi,\\
+		mais tant de respit me donez\\
+		que ge me soie desresniez\\
+		qui ge sui et de quel pais\\
+		et quel afaire ja ici quis.\\
+		Ge sui de molt loingtiegne terre\\
+		une grant chose venuz querre\\
+		quar mesurer vueil cele tor\\
+		la largece et la hautor\\
+		se m'en pooie repairer\\
+		g'en ferai une comencier >>.\\
+		Dist li portiers << Gel vos plevis\\
+		que fol mestier avez empris\\
+		quant ne querez autre mestier\\
+		molt vos doit l'en bien espargnier >>.\\
+		Par la mein destre le leva\\
+		molt le vit bel, si la ama\\
+		en sa loge le moine o soi\\
+		sanz le conmandement le roi.\\
+		<< Amis >> dist il << Or sachoiz bien\\
+		se des esches saviez rien\\
+		et a moi voliez joer\\
+		molt i porriez conquester >>.\\
+		<< Sire >> dist Floire << Par ma foi\\
+		ge sai petit, ce poise moi.\\
+		Mais toz sui prez del conmencier\\
+		un jeu ou .ii. por essaier >>.\\
+		Sor jons noveaus se sont assis\\
+		entr'aus .ii. ont l'eschequier pris\\
+		cil a assise sa mesniee,\\
+		et Floire a la soe saisie\\
+		ses geus assist molt saigement,\\
+		et li portiers molt lentement\\
+		.ii. geus joerent conmunaus\\
+		n'i a mes que les .ii. vassaus\\
+		onques cil vers li ne sot mot\\
+		Flores le sorjoa du tout\\
+		Floire li proz si bien joa\\
+		%		Come sciolgo questi Fl.?
+		.l. onces d'or gaaigna.\\
+		Cil li a dit << Laissiez m'ester\\
+		quar ge ne vueil huimais joer >>.\\
+		Tot son avoir li a rendu\\
+		dels tanz du sien li a tendu\\
+		<< Amis >> ce dit li pontonniers\\
+		<< Vos n'estes mie pautoniers >>,\\
+		puis li a la coupee livree.\\
+		Quant li portiers l'ot esgardee\\
+		<< Amis >> dist il << Ce sachiez bien\\
+		ge ne vos mentirai de rien\\
+		aucunne chose ai sor moi\\
+		dont vos faites itel desroi\\
+		ice ne puis ge pas savoir\\
+		conquis m'avez par vostre avoir\\
+		par vostre avoir m'avez conquis\\
+		la moie foi vos en plevis\\
+		tote ta volenté ferai\\
+		ja por mavestié nel lerai >>.\\
+		Quant l'ot ainsi asseuré,\\
+		lors l'en sot Floire molt bon gré,\\
+		lors li a conté la doulor\\
+		que il avoit por Blancheflor.\\
+		Li portiers l'ot, molt l'en pesa\\
+		ploreus et tristres l'apela\\
+		<< Amis >> dist il << Laissiez ester\\
+		vos ne la poez recovrer\\
+		li amiraus l'a achetee\\
+		qui en sa tor l'a enfermee\\
+		.x. anz a ja gel plevis\\
+		qu'a ceste porte fui ci mis\\
+		ainz puis ne me poi tant pener\\
+		que ge peusse enz entrer\\
+		il ni a mais que .ii. serjanz\\
+		chascun est riche et mananz\\
+		ne vos i vaudroit riens mesaige\\
+		quar ge sai bien tot lor coraige\\
+		nule riens ne prisent avoir\\
+		quar il ont bien lor estovoir\\
+		li rois les a faiz si cortois\\
+		quar il ne portent nus destrois\\
+		li rois les a si essauciez\\
+		que as tueaus d'or les fait pissier\\
+		s'il seulent les dames servir\\
+		molt richement a lor plaisir >>.\\
+		Floire l'oo\"i, si se pasma,\\
+		et li portiers l'en releva\\
+		ambedui plorent grant duel font\\
+		sor l'eschequier la ou il sont.\\
+		Dist li portiers << Or me soffrez\\
+		or m'escoutez, si me creez\\
+		le mien par mi te partirai\\
+		de totes les choses que j'ai >>.\\
+		<< Sire >> dist Floire << Grant merciz,\\
+		mais mi termes est molt petiz\\
+		vostre merci, ociez moi\\
+		quar de ma vie riens ne voi\\
+		quant jamais ne querrai m'amie\\
+		%		La "i" di querrai è sovrascritta
+		or n'ai ge cure de ma vie >>.\\
+		<< Sire >> ce a dit le portier\\
+		<< Quant ne vos puis esleescier\\
+		porchacier m'estuet vostre mort,\\
+		et si sai bien que ge ai tort >>.\\
+		Li amiraus fait assanbler\\
+		totes les flors qu'il puet trover\\
+		quant les flors furent assanblees\\
+		%		La "s" di les è sovrascritta
+		devant la tor sont aportees.\\
+		Li rois a mandé le portier\\
+		por le present apareillier\\
+		<< Amis >> fait il << Or en penssez\\
+		faites le si con vos volez\\
+		les plus beles me retenez\\
+		savez por quoi vos le ferez\\
+		a Claris et a Blancheflor\\
+		qui ge ai donee m'amor >>\\
+		et s'il dist << Sire, ge l'otroi >>\\
+		atant s'en est partiz du roi\\
+		quant tuit furent fait li present\\
+		que de la flor n'i ot noient\\
+		n'en i ot mais que .ii. a faire,\\
+		mais ce estoient tuit li maire.\\
+		Li portiers vit le damoisel\\
+		plorant prist le par le mantel\\
+		<< Amis >> dit il << Velz tu morir ? >>\\
+		<< O\"il >> fist il << Mielz que garir >>\\
+		<< Amis, mais remain avuec moi\\
+		ge te jurerai sor ma loi\\
+		que jamais jor ne te faudrai\\
+		tot mon avoir te partirai\\
+		ge te querrai une pucele\\
+		clere conme rose novele >>.\\
+		Floire respont << Ce sanble raige\\
+		fille de roi de haut paraige\\
+		ou a m'amie me menez\\
+		ou delivrement m'ociez >>.\\
+		Li portiers l'ot, molt l'enpesa\\
+		tristes et mornes l'en mena ;\\
+		puis l'a en la corbeille assis\\
+		de flors li a coverz le vis\\
+		environ l'a bien atorné\\
+		que ja ne doie estre blasmé.\\
+		Lors sont venuz li dui serjant,\\
+		et li portiers li dist itant\\
+		<< Ce me porteroz Blancheflor\\
+		que li envoie son seignor\\
+		et li porteroiz cest present\\
+		en la tor n'ot huimes si grant >>.\\
+		Et cil en sont a tot alé\\
+		quant li presenz lor fu livré\\
+		li dui serjant qui les flors portent\\
+		si sont chargié tuit se detordent\\
+		sovent ont maudit le potier\\
+		qui tant lor en a fait chargier\\
+		trop lor durerent li degré\\
+		qu'a merveille erent troussé.\\
+		Oez con grant mesaventure\\
+		et conme grant desconfiture\\
+		icele chanbre ont trespassee\\
+		qui lor ot esté conmandee.\\
+		Devant Claris le present font\\
+		iqui le laissent, si sen vont\\
+		Claris vint le present veoir\\
+		que les plus beles quide avoir.\\
+		Floire cuida trover s'amie\\
+		giete les mains, si l'a saisie\\
+		quant Claris voit le damoisel\\
+		sachiez c'un poine l'en fu bel\\
+		un cri geta, si s'esvertue\\
+		aval la tor fu entendue\\
+		les damoiseles plus prochaines\\
+		l'en apelerent premeraines\\
+		<< Claris bele que avez vos\\
+		qui si criez ? Dites le nos\\
+		savoir l'estuet a l'amiré\\
+		ne li puet mais estre celé >>.\\
+		Ele respont conme senee\\
+		que feme est a paine egigniee\\
+		<< Se ge criai grant droit en oi\\
+		faire l'estut que mais n'en poi\\
+		des flors issi un papeillon\\
+		qui me feri en son le front\\
+		de ce fui molt espoentee,\\
+		mais auques sui asseuree >>.\\
+		Celes retornerent atant\\
+		Clari remest en son estant.\\
+		%		Qua probabilmente bisogna aggiungere S a Claris, ma dal ms. la s sembra davvero cancellata, forse per sbaglio
+		Quant  Floire vit qui l'ot failli\\
+		forment se tint a escharni\\
+		isnelement se trait arriere\\
+		entre les flors covri sa chiere.\\
+		Lors vint li presenz Blancheflor\\
+		ele conmença sa doulor,\\
+		et quant Claris l'o\"i plorer\\
+		si la conmence a apeler\\
+		<< Damoisele venez a moi\\
+		se soiez pas en tel effroi\\
+		venez veoir le mien present\\
+		quar çaienz n'ot huimais si gent >>\\
+		<< Ha >> fet ele << Claris, Claris !\\		 
+		Con fais grant mal qui m'escharniz\\
+		jamais de flors n'avrai envie\\
+		quant de mon ami sui partie\\
+		ne flor ne rose que me vaut\\
+		quant ge n'ai Floire ne me chaut >>.\\
+		Mais Claris l'a tant conjuree\\
+		que en la chambre en est entree.\\
+		Quant Floire ot venir s'amie\\
+		vers lui ne se celera mie,\\
+		mais isnelement se leva\\
+		vers lui corut, si l'enbraça\\
+		iluec ot grant enbracement\\
+		et molt merveillous baisement\\
+		tant con aleine lor dura\\
+		onques nus d'aus mot ne sona.\\
+		Quant porent ni s'andurer\\
+		le baisier et le s[o]upirer\\
+		Blancheflor parla premeraine\\
+		qui devant avoit esté vaine\\
+		<< Claris enfin m'avez rendue\\
+		la flor ainz tel ne fu ve\"ue\\
+		ne sai se ja puisse venir\\
+		en leu ou le puisse merir >>\\
+		et Claris li a dit itant\\
+		<< Alez vos en gel vos comant\\
+		ne me faite envie avoir\\
+		de ce que ge ne puis avoir >>.\\
+		Blancheflor s'en part aitant\\
+		o sa joie qui molt est grant\\
+		en sa chanbre entre demoine\\
+		de son ami grant joie moine.\\
+		Li amiraus les fait servir\\
+		molt richement a lor plaisir\\
+		de Blancheflor pas ne savoit\\
+		de quel mestier ele servoit\\
+		s'il en seust la verité\\
+		lor afaire eust petit duré.\\
+		Or est la termine venue\\
+		que Blancheflor ot atendue\\
+		li amiraus la fist garnir\\
+		que le soit preste du servir\\
+		en la premiere matinee\\
+		en fu ele molt mal menee\\
+		quar la nuit vint a son ami\\
+		li uns de l'autre l'assasi\\
+		et de joer et d'envoisier\\
+		et d'acoler et de baisier\\
+		quant ce vint que il ajorna\\
+		li uns et l'autre s'oublia\\
+		estroit se tienent enbracie\\
+		molt estoient estroit coschie.\\
+		Quant l'amiraut se fu levé\\
+		si a un serjant apelé\\
+		<< Diva >> fait il << Vient Blancheflor ? >>\\
+		<< N'issi ençor hui de la tor >>\\
+		<< Ge croi molt bien >> dist l'amiré\\
+		<< Que ge sui trop matin levé\\
+		lons est li jors corte la nuit\\
+		respit ait quar achoison truis >>.\\
+		Quant il vit le soleil haucier\\
+		et le jor crestre et essaucier,\\
+		lors est uns vallez apelé\\
+		et puis si li a comandé\\
+		<< Or tost va dire Blancheflor\\
+		que malement sert son seignor\\
+		estrangement ont demoré\\
+		ne l'en savrai huimais bon gré >>.\\
+		Et cil en monte les degrez\\
+		qui a merveille s'est hastez\\
+		en la chambre s'en est entrez\\
+		devant le lit s'est arrestez\\
+		si regarde les .ii. enfanz\\
+		<< He, Dieus ! Con il sont avenanz >>\\
+		Regarde les, si li est vis\\
+		que il s'entrebaisent toz dis\\
+		quida que ce fussent puceles\\
+		por les coulors qu'avoient beles\\
+		il ne les osa esveillier\\
+		a l'amiral le vait noncier.\\
+		Jus en avale les degrez\\
+		li amirauz a demandé\\
+		<< Vient Blancheflor ? >> << Ge vos plevis\\
+		qu'eles dorment lui et Claris >>\\
+		<< Ge croi molt bien >> dist l'amirez\\
+		<< Cel jor fui ge bien asotez\\
+		que ge lor fis congié doner\\
+		bien en devroie estre marriz\\
+		or en sui ge ja pres serviz\\
+		voir onques mar le se pensa\\
+		mes cors meismes i era >>.\\
+		S'espee mist soz son mantel\\
+		par les degrez que molt sont bel\\
+		s'en est dedenz la chanbre entrez\\
+		devant le lit s'est arrestez\\
+		ou se gisoient li enfant\\
+		He, Dieus, quel duel que l'amirant\\
+		%		La "l" di quel è sovrascritta
+		les a trouvez si endormiz\\
+		prochainement seront marriz.\\
+		Desor aus raioit le soleil\\
+		tant estoient cler et vermeil\\
+		qui bien les vosist esgarder\\
+		bien se pooist en aus mirer.\\
+		Li amiraus se trest arriere\\
+		molt fu dolenz de grant maniere\\
+		a soi meisme dist itant\\
+		<< Molt par est mon barnaige grant\\
+		molt ai ci bele assanblee\\
+		ainz mais tele ne fu trouvee\\
+		molt doit icil tenir barnaige\\
+		qui or ateint cel pucelaige >>.\\
+		Li amiraus s'en volt aler\\
+		quant il oo\"i Claris parler\\
+		<< Hai, >> fist ele << Blancheflor !\\
+		trop demorez vostre seignor\\
+		ge dout que ceste druerie\\
+		ne vos retort a vilenie >>.\\
+		Li amiraus entent Claris\\
+		toz corrociez et toz marris\\
+		s'en est arriers au lit alez\\
+		a certes les a regardez\\
+		vit les traianz a la meschine\\
+		qui gisoient soz la poitrine\\
+		desor la Floire ne vit rien\\
+		quar il n'estoit reson ne bien.\\
+		Un poi leva les dras aval\\
+		et vit la feme et le vassal\\
+		le male et la feme connut\\
+		et si sot bien conment i fut\\
+		bien set qu'il avoient joé\\
+		forment se tint a malmené.\\
+		Li amiraus se trest arriere\\
+		%		La "i" di arriere è sovrascritta
+		a ses .ii. poinz debat sa chiere\\
+		du mal talent que il avoit\\
+		par un petit ne s'ocioit\\
+		quant il se fu asseurez\\
+		arriers au lit s'en est alez\\
+		la mein destre mist a l'espee\\
+		si l'a fors du fuerte gitee\\
+		acesme soi por aus ferir\\
+		or sont auques pres de morir.\\
+		Atant s'est Floire esveilliez\\
+		l'amiral vit molt fu iriez\\
+		quant il le vi si aprosmé\\
+		hardiement l'a apelé\\
+		<< Si m'a\"ist Dieus, sire vassaus,\\
+		molt par avez fait que cruaus\\
+		qui ci vos estes enbatuz\\
+		ovuec m'amie a ses braz nuz >>.\\
+		Dist l'amiralt << Vos dites voir\\
+		ge nel fis mie par savoir\\
+		s'en seusse la verité\\
+		ja cest plait n'eusse trové >>.\\
+		Li amiraus arriers s'en vet\\
+		les .ii. enfanz ensanble let,\\
+		mais de ce fist molt aproisier\\
+		quar il nes volt mesaesier\\
+		croistre lor fist lor livroison\\
+		por ce qu'el avoit conpaignon\\
+		cil sont remes en grant error\\
+		tenrement plorent nuit et jor\\
+		forment se doivent esmaier\\
+		quar lor mort voient aprochier,\\
+		mais amors les asseuroit\\
+		qui autre conseil lor donoit\\
+		il lor disoit << Porquoi plorez ?\\
+		Baudor et joie demenez\\
+		vos que chaut se vos i morez\\
+		quant vos ensanble vos tenez >>.\\
+		Cil ont tot le terme atendu\\
+		prochainement lor ert venu\\
+		au terme i ot .l. rois\\
+		et d'amirauz .lx. et .iii.\\
+		quant tant princes i a jostez\\
+		de l'autre gent i a assez.\\
+		Quant assanblez fu li barnaiges\\
+		li rois se dresce en son estaige\\
+		un faudestuel fait aporter\\
+		desus s'en vait li rois ester.\\
+		Au pueple dist conmunalment\\
+		conment il trova cele gent\\
+		qui en sa tor erent enclos\\
+		molt li ont abaissie son los\\
+		%		la "t" di ont è sovrascritta
+		il les conmanda a jugier\\
+		il se voloit menois vengier.\\
+		Entre les autres ot un roi\\
+		prodom et sages de sa loi\\
+		quant les amanz oo\"i jugier\\
+		et lor torment apareillier\\
+		ja puis qu'il puisse ni morront\\
+		ce poise lui quant mal mis sont\\
+		a grant merveille fu iriez\\
+		<< Hai, >> fait il << Sire amirez !\\
+		se ge di bien, si m'entendez\\
+		molt doit l'en bien querre son droit\\
+		en quel leu que il onques soit\\
+		se li vallez pot enging querre\\
+		qui est venuz d'estrange terre\\
+		conment il pallast a s'amie\\
+		nel tenez mie a vilenie\\
+		en ceste cort n'a chevalier\\
+		s'il me voloit desafier\\
+		que il ne me trovast armé\\
+		sor mon cheval enmi cel pré >>.\\
+		Dist l'amirauz << Vos dites bien,\\
+		mais dolenz sui sor tote rien\\
+		quant j'ai perdue Blacheflor\\
+		dont ge quidoie avoir l'amor\\
+		por tant les covenra morir\\
+		que nus ne les puet garantir >>.\\
+		Lors apela .iiii. serjanz\\
+		qui alerent por les enfanz\\
+		cil devalerent de la tor\\
+		qui de la mort sont en error\\
+		li uns vers l'autre est enbrunchiez\\
+		si regrestent lor amistiez\\
+		molt se venoient doulosant\\
+		por aus ploroient mainte gent.\\
+		Par les rens dient li baron\\
+		<< Veez seignor quar en parlon\\
+		con par sont ore d'un senblat\\
+		molt se vienent or dolousant >>.\\
+		<< Hai, >> fait il << Nobiles ber !\\
+		quar les nos laissez racheter ? >>\\
+		Dist l'amirauz << Ce ne valt rien\\
+		une chose sachiez vos bien\\
+		or ne argent nel puet garir\\
+		qui ne les coivegne morir >>.\\
+		Il lor a dit << Venez avant\\
+		por quoi avez demore tant ? >>\\
+		<< Sire >> dist Floires << Ge l'otroi\\
+		premierement ferez sor moi\\
+		vos me trovastes en la tor\\
+		toz nuz gisant o Blancheflor\\
+		que molt [l'av]oie desirree\\
+		ceste m[o]rt mi ert trop savores >>.\\
+		De maintenant la teste abaisse,\\
+		et Blancheflor la soe baisse\\
+		si a sa teste presentee\\
+		la ou li rois tenoit s'espee.\\
+		<< Hai, >> fait el << Sire amiran !\\
+		ferez sor moi gel vos conmant\\
+		a tort ociez mon ami,\\
+		mais ge l'ai molt bien deservi,\\
+		mais ocez moi maintenant >>\\
+		et Floire est sailliz avant\\
+		<< Hai, >> fait il << Sire amirez !\\
+		ne faites pas teus crualtez\\
+		ge doi molt bien morir premier\\
+		bien vos devez de moi vengier\\
+		ge vueil morir davant m'amie\\
+		de tant l'avrai desavanciee\\
+		ge li tenrai la conpaignie\\
+		par foi ge ne li faurai mie >>.\\
+		Li uns por l'autre s'avençoit\\
+		et sa teste li presentoit\\
+		tant li dui enfant hasté\\
+		que de soz l'onbre gité\\
+		tote la mein ot endolee\\
+		por l'espee qu'il ot portee.\\
+		Tuit sont par les rens esbahi\\
+		tuit estoient remes li cri\\
+		n'atendoient se la mort non\\
+		con il erent en tel friçon.\\
+%		MESSAGGERO INTERROMPE IL PROCESSO
+		Ez vos venu un messagier\\
+		a esperon sor un destrier\\
+		la presse ront et vient avant\\
+		<< Hai, >> fait il << Sire amirant !\\
+		vos jostises volez tenir,\\
+		mais noveles devez o\"ir\\
+		Jonas de Handres l'aumaçor\\
+		qui d'Acianon est seignor\\
+		est arrivez en cel rivaige\\
+		o soi .m. homes d'un langaige\\
+		iluec s'est li rois herbergié\\
+		et si m'a a vos envoié\\
+		si vos mande que Babiloine\\
+		li soit rendue sanz essoine\\
+		alez, si li ren[dez l]es cles\\
+		ou un hom \crux \crux \crux{} trametez\\
+		qui vost ost vers lui desregnier\\
+		tant est mes sires fort et fier\\
+		ja ne porroiz home trover\\
+		qui vers lui ost el chanp entrer >>.\\
+		Li amiraus est enbronchiez\\
+		et ses homes voit abosmez\\
+		n'i a cel qui un mot li die\\
+		molt lor est la vigor faillie.\\
+		Floire les vit si esbahiz\\
+		si est desus ses piez sailliz\\
+		<< Hai, >> fait il << Sire amiranz !\\
+		Molt est ceste vergoigne granz\\
+		quar respoirez a cest messaige\\
+		qui chalange vostre heritaige\\
+		quant il n'i a prince ne roi\\
+		qu'il li die ne ce ne quoi\\
+		donez respit moi et m'amie\\
+		que ni perdon menbre ne vie\\
+		ge conbatrai a l'aumaçor\\
+		por sauver vos et vostre hennor >>.\\
+		Li amiraus le regarda\\
+		petite chose li senbla\\
+		<< Diva >> fait il << Es tu si proz\\
+		qui ce velz faire por nos toz ?\\
+		Molt as moi et ma gent garie\\
+		ge doig respit t[oi] et t'amie >>.\\
+		Et Floire li a respondu\\
+		<< Des que ge sui a tant venu\\
+		faites les ar[me]s aporter >>\\
+		Dist l'amiraus << Tu dis que ber >>.\\
+		Trois chanbellans l'envoia\\
+		et a merveilles les hasta\\
+		a un perron de soz la tor\\
+		armerent Floire a grant henor\\
+		a li armer ot .xxx. rois\\
+		et amirauz .lx. et .iii.\\
+		hauberc ot bon et heaume chier\\
+		meillor n'estut a chevalier.\\
+		Floire envoia por s'espee\\
+		que el palais ot aportee\\
+		li pontoniers li envoia\\
+		quant il la tint grant joie en a.\\
+		Blancheflor la li çaint s'amie\\
+		voiant tote la baronie\\
+		li anmiraus fait un destrier\\
+		molt richement apareillier\\
+		Floire li proz i est montez,\\
+		et un escu li fu donez\\
+		hante ot roide bien tenant.\\
+		Belement dist a l'amirant\\
+		<< Or sui armez, vostre merci,\\
+		en cel pré voi vostre ennemi\\
+		faites amener Blancheflor\\
+		a cez fenestres de la tor\\
+		quar tant con ge verrai m'amie\\
+		ne penserai a coardie >>.\\
+		Dist l'amiraus << Et ge l'otroi\\
+		ele venra ensanble o moi >>.\\
+		Lors l'a Floire un poi cenee\\
+		si a la manche desfermee\\
+		si a tant aouert le braz\\
+		que il en a gité le laz\\
+		a tot li a sanglent baillié\\
+		.m. enplorerent de pitié\\
+		ilueques sot bien l'amiré\\
+		que li enfant s'orent amé.\\
+		Tote la gent grant joie font\\
+		qui laienz en la cité sont\\
+		quant il voient le chevalier\\
+		si bien armé sor son destrier\\
+		la porte li ont desfermee\\
+		Floire s'en ist lance levee\\
+		li aumaçors est fors et granz\\
+		petit est mendre d'un jaiant,\\
+		et Floire est el pré venu\\
+		lance levee tint l'escu.\\
+		Quant l'aumaçor le vit venir\\
+		et les armes si bien tenir\\
+		petite chose li sanbla\\
+		par contraire li demanda\\
+		<< Es tu mesaige ? Di le moi >>\\
+		Floire respont << O\"il le roi\\
+		laisse tes armes met les jus\\
+		ne vueil que t'en travailliez plus\\
+		n'ai coraige de toi touchier\\
+		n'i porroie riens gaaignier\\
+		se ge t'avoie el chanp vaincu\\
+		ja n'en seroit mon pris creu >>.\\
+%		Non capisco dove finisce il discorso diretto di Floire e inizia quello di Jonas
+		Et Floire li respont itant\\
+		<< De ce faire n'ai nul talent\\
+		la joste vueil por mon seignor >>\\
+		<< Or l'averas >> dit l'aumaçor\\
+		<< Il me doit Babiloine rendre\\
+		encor la puisse ge atendre\\
+		si di qu'il en est parjurez >>.\\
+		<< Certes >> dist Floire << Vos mentez\\
+		bien l'os de parjure deffendre\\
+		se vos la bataille ossez prenre >>\\
+		<< Conment deable >> dist Jonas\\
+		<< dis tu que tu te conbatras\\
+		font il ainsi en ton pais\\
+		et el regne dont tu venis ?\\
+		Que il se conbatent ençois\\
+		que il soient ne duc ne rois\\
+		ne d'escu se saiche covrir\\
+		ne vers preudome en chanp venir ?\\
+		Certes, mar fu ton vasselaige\\
+		quant tu ne vienz en ton aage\\
+		quar le fai bien, si te recroi\\
+		en cest pais te ferai roi\\
+		si te querrai une pucele\\
+		en tot cest siecle n'a tant bele >>.\\
+		<< Certes >> fait Floire << J'ai amie\\
+		qui ni ert oan por vos gerpreie\\
+		%		Probabilmente gerpreie è da correggere ma lo scioglimento automatico delle abbreviazioni porta proprio a questo
+		vez la la a cez fenestraus\\
+		ou el estait o ses vassaus\\
+		ne faison pas lonc pallement\\
+		que nos esgardent mainte gent >>.\\
+		L'aumaçor voit joster l'estuet\\
+		que autre chose estre ne puet\\
+		tant se fia en sa vertu\\
+		a terre a geté son escu\\
+		l'espie a tantost recovré\\
+		le fer en mist lez son costé\\
+		le cheval point de grant ahir\\
+		de grant vertu le vait ferir\\
+		tel cop li done sor l'escu\\
+		que tot li a frait et fendu\\
+		desor l'auberc l'a encontré,\\
+		mais il l'a si serre trouvé\\
+		que nel pot onques remuer,\\
+		mais le covint ainsi passer.\\
+		Et Floire l'a menois feru\\
+		le blanc hauberc li a ronpu\\
+		enpoint le bien de sa vertu\\
+		contre terre l'a abatu.\\
+		Dist l'amiraus << Or est ainsi\\
+		veez a pié nostre enemi\\
+		cist vallez est de grant vertu\\
+		de haute gent ce croi nez fu\\
+		ge nel vosisse avoir ocis\\
+		por trestot l'or de cest pais >>.\\
+		Li aumaçors se releva\\
+		feruz se sent molt li pese\\
+		quant il vit son costé seigner\\
+		et son escu el pré entier\\
+		cele part vait au colle pent\\
+		el cheval monte maintenant\\
+		il a le bon espié cuivré,\\
+		et Floire vint tot abrivé\\
+		or li estuet joster manois\\
+		Floire fu saiges et cortois\\
+		irous estoient li vassal\\
+		molt estoient bon lor cheval\\
+		merveillous cous se sont doné\\
+		que li escu sont estroé\\
+		des lances volent li troncon\\
+		du cors se hurtent li baron.\\
+		Molt forment se sont estoné\\
+		endui sont a terre versé\\
+		dist l'amiraus << Ge vos affi\\
+		onquess meillor joste ne vi\\
+		bien le fait nostre chanpion\\
+		molt reçoit bien son conpaignon >>.\\
+		Des que il furent redrecié\\
+		du fuerre sont li brant sachié\\
+		et enbracierent les escuz\\
+		requierent soi par grant vertuz.\\
+		Dist l'aumaçor << Or est ainsi\\
+		onques de toi meillor ne vi\\
+		des que tu es sor ton cheval\\
+		n'estuet querre meillor vassal\\
+		or es a l'espee venuz\\
+		huimais ert foible ta vertuz\\
+		grant doulors est que tu morras\\
+		por la proece que tu as\\
+		quar le fai bien, si te recroi >>\\
+		<< Certes >> dist Floire << Ge l'otroi,\\
+		mais recreanz vos clamerez\\
+		et vostre espee me rendrez >>\\
+		<< Ice n'ert hui >> ce dit Jonas\\
+		<< Or i parra que tu feras >>.\\
+		Lors s'est coverz ferir le vait\\
+		Floire si radement s'estet\\
+		c'onques ne li daigna guenchir,\\
+		mais il le fiert par te ahir\\
+		que il le fist ageloignier\\
+		a la terre l'estut ploier.\\
+		Grant poor ot li amiré\\
+		dedenz sont tuit espoanté\\
+		Floire ot honte, si salt sus\\
+		a ceste foiz n'i ot il plus\\
+		ferir le vait isnelement\\
+		desus le heaume flanboiant\\
+		grant fu la force du vassal\\
+		li cous descendi contre val\\
+		adonc a bien Jonas ve\"u\\
+		que Floire ert de grant vertu\\
+		ferir le vait isnelement\\
+		amont el heaume qui resplent\\
+		li cous est aval descendu\\
+		coupe la guige de l'escu\\
+		%		La "i" di guige è sovrascritta
+		ele cha\"i en mi le pré\\
+		voiant la gent a l'amiré.\\
+		Li damoiseaus est molt marriz\\
+		quant de l'escu s'est desgarniz\\
+		du braz senestre secouri\\
+		et au destre l'ala ferir\\
+		li aumaçors l'escu li tent,\\
+		et cil i fiert tant durement\\
+		jusqu'an la boucle le trancha\\
+		forz fu li fuz, si l'empira.\\
+		Quant il quida s'espee avoir\\
+		enqui la covint remanoir\\
+		estez le vos si avenu\\
+		qu'il n'a ne lance ne escu.\\
+		Quant l'aumaçor le voit ainsi\\
+		vers lui se trest, si l'a saisi\\
+		molt fait g[ran]t joie l'aumaçor\\
+		petit li \crux \crux \crux \crux \crux{} sa doulor\\
+		si soef porte le danzel\\
+		con fait li lous porter l'aigniel.\\
+		Quant l'amiraus porter l'en voit\\
+		que quidez vos que de lui soit ?\\
+		As fenestres cha\"i pasmez\\
+		et quant il se fu relevez\\
+		si dist as siens << Qu'el la ferons ?\\
+		%		quel o qu'el?
+		Vaincuz est nostre chanpions\\
+		or ert Babiloine rendue\\
+		que nos avons tanz jors tenue >>.\\
+		En la vile a criz et grant plor\\
+		molt sont dolent de lor seignor\\
+		quant Blancheflor l'en vit porter\\
+		si li conmence a escrier\\
+		<< Ha, >> fait ele << Floire li proz !\\
+		soviegne vos de voz amors\\
+		n'obliez mie vostre amie\\
+		que vos avez çaienz laissie\\
+		souviegne vos amis du laz\\
+		qui orainz fu gitez du braz >>.\\
+		Floire a s'amie entendue\\
+		c'est por noient si sautue\\
+		%		Problema che Pelan corregge s'av[er]tue
+		li aumaçors a tot s'en vet\\
+		a une falaise se tret\\
+		qui molt estoit et haute et granz\\
+		de de\crux \crux \crux{} ert li desrubanz\\
+		se il\crux \crux \crux{} ait iluec aler\\
+		james n'en  \crux \crux ra l'en parler\\
+		iluec le \crux \crux ngeront grifon\\
+		ou ors ou liepart ou lion.\\
+		Floire se vit si justisier\\
+		molt li dut forment ennuier\\
+		il vit l'espee enmi l'escu\\
+		ou il avoit le cop feru.\\
+		Jonas a la soe estoié\\
+		li damoiseaus l'a fors sachieé\\
+		encontremont l'en a levee\\
+		sel fiert du poig et de l'espee\\
+		si que le fist ageloignier,\\
+		lors li estut le braz laschier.\\
+		Floire eschape, si saut sus\\
+		et dist itant or ni a plus\\
+		outre moi \crux \crux \crux n m'avez porté\\
+		si ne vos  \crux \crux \crux \crux \crux oint de gré\\
+		or en avrez le gerredon\\
+		jusqu'a petit departiron.\\
+		Li aumaçors set bien et voit\\
+		que il foo\"ir ne se pooit\\
+		Floire tenoit sa grant espe[e]\\
+		molt l'en dona pesant colee\\
+		amont el heaume reluis[an]t\\
+		merveilles i ot cop pes[ant]\\
+		la destre espaule li trancha\\
+		a la terre le trebus[ch]a.\\
+		Dist l'aumaçor << Ge sui vaincuz >>\\
+		Respont Floire << Bien est veuz\\
+		forment m'avez hui menacié\\
+		un poi vos ai or souploié >>\\
+		Ni us hom venter ne se devroit\\
+		por sa force se il l'avoit\\
+		devant qu'il venist au torner,\\
+		lors porroit il son pris monstrer.\\
+%		Il discorso diretto di Floire potrebbe anche arrivare fino a qui.
+		Ferir le vait molt se hasta\\
+		por le pueple qui l'esgarda\\
+		a tot l'eaume la teste en prent\\
+		li cors a la terre s'estent\\
+		il trait l'espee de l'escu\\
+		ou il avoit le cop feru\\
+		la teste prent de l'aversier\\
+		le grant [e]spie et [le] destrier\\
+		\crux{} oignan \crux \crux \crux \crux \crux \crux \crux{} vers la cité\\
+		\crux{} molt bien a le chanp finé.\\
+		$[$L$]$ i amiraus s'en esjoi\\
+		si home sont tuit esbau\crux \crux\\
+		il se devalent du donjon\\
+		l'amiraut et si conpaignon\\
+		s'en issirent o Blancheflor\\
+		receu l'ont a grant henor.\\
+		Floire lor fist riche present\\
+		le chief de l'aumacçr lor rent\\
+		le grant espie et le destrier\\
+		li amiranz que molt l'ot chier\\
+		le conmande a desarmer,\\
+		et cil respondi conme ber\\
+		<< S'en iront ainsi cele gent\\
+		de vos ne se gardent noient\\
+		vos en seroiz deshennorez >>\\
+		<< Il se dist voir >> dist l'amirez\\
+		<< Armez vos tost gel vos comant\\
+		et il ne tarderent noiant >>.\\
+		Lors ont les garnemenz vestiz\\
+		il nel firent mie a enviz\\
+		molt veissiez as escuiers\\
+		armes traire fors et destriers\\
+		et porter lances et escuz,\\
+		et il en sont menois issuz.\\
+		L'amiraus a Blancheflor prise\\
+		a Floire l'a en la mein mise\\
+		si li a dit << Or en penssez\\
+		que l'aumaçor vaincu avez\\
+		ge vueil que vostre en soit l'enor\\
+		quar molt estes de grant valor\\
+		molt estoit bele la conpaigne\\
+		qui alee ere a l'ensaigne >>\\
+		et li vallez les maine $[$et$]$ g\crux \crux\\
+		qui molt aime chevalerie\\
+		toz les galoz seurement\\
+		cil ne se gardoient noient\\
+		quar molt erent en grant tristor\\
+		et grant duel font de lor seignor\\
+		$[$et$]$ cil les ont manois $[$feruz$]$\\
+		toz enbrunchiez sor les escuz\\
+		plus $[$en$]$ ot $[$m$]$ort de .ii. milliers\\
+		a l\crux \crux anbler des chevaliers\\
+		cil se corent sempres armer,\\
+		mais il ne pueent recovrer\\
+		vueillent ou non se laissent prenre\\
+		quar il ne se pueent deffendre\\
+		quant cil les ont desbaretez\\
+		ses ont liez et encouplez.\\
+		En la cité les en menerent\\
+		a grant joie s'en retornerent\\
+		coillir firent les paveillons\\
+		et la richece des barons\\
+		d'argent et d'or et de vaisse\crux \crux\\
+		onques nus hom ne vit tant beaus\\
+		de riches pailes de deniers\\
+		firent chargier .ii. .c. somiers\\
+		nus hom ne set l'avoir esmer\\
+		que il en firent aporter.\\
+		Cel jor fu Babiloine emplie\\
+		quar molt fu grant la baronie\\
+		quant l'amiraut vit les prisons\\
+		et les princes et les barons\\
+		que Floire li fist amener\\
+		en sa chartre les fist giter\\
+		tant en i fist icel jor metre\\
+		si con el livre dit la letre\\
+		que il n'en i pot plus entrer\\
+		li amirauz les fist doner\\
+		ainz n'ot en la vile borjois\\
+		ne si vilain ne si cortois\\
+		se il volt demander prison\\
+		qu'il n'en ait un de livroison\\
+		l'avoir et la grant manantie\\
+		el pris en la herbergerie.\\
+		Devant la tor l'ont aportee\\
+		en la place l'ont assenblee\\
+		prodom et sage ert l'amirant\\
+		Floire apela et dist itant\\
+		<< \crux{} ailes prisons et vos l'avoir\\
+		si en faites vostre voloir >>\\
+		<< Sire >> dist Floire << Grant merciz >>.\\
+		Lors fist venir granz et  p$[$e$]$t$[$iz$]$\\
+		si lor a maintenant doné\\
+		l'avoir et la grant $[$r$]$icheté\\
+		molt lor \crux \crux \crux \crux \crux saigement\\
+		les pailes et l'or et l'argent\\
+		onques nus plaindre ne s'en pot\\
+		ne nus si povre n'en i ot\\
+		qui n'en eust en son endroit\\
+		selonc le pris qu'il en avoit\\
+		$[$...$]$
+	\end{linenumbers}
+	\end{adjustwidth}
+
+\end{document}

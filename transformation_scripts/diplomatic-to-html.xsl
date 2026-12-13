@@ -4,8 +4,8 @@
   Run with Saxon (python build.py).
 
   Each folio (<pb/>) becomes a <section class="folio" id="page-…">, and each
-  manuscript column inside it (<cb/>) a <div class="ms-column"> with its own
-  position label ("247v a", "247v b"…). Because a sticky label only stays
+  manuscript column inside it (<cb n="a"/>) a <div class="ms-column"> with its
+  own position label ("247v a", "247v b"…). Because a sticky label only stays
   stuck inside its own column, labels replace each other while scrolling
   instead of piling up.
 -->
@@ -84,7 +84,8 @@
               <a href="{$facsimileBase}{$pb/@facs}" target="_blank" rel="noopener noreferrer">
                 <xsl:value-of select="$pb/@n"/>
                 <xsl:text> </xsl:text>
-                <xsl:value-of select="substring('abcdefghijklmnopqrstuvwxyz', $index, 1)"/>
+                <!-- the letter given by <cb n="b"/>, or the place of the column -->
+                <xsl:value-of select="($cb/@n, substring('abcdefghijklmnopqrstuvwxyz', $index, 1))[1]"/>
                 <span class="sr-only"> (numérisation, nouvel onglet)</span>
               </a>
             </div>

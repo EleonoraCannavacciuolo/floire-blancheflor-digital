@@ -1,0 +1,3597 @@
+% !TeX TS-program = lualatex
+\documentclass[13pt,onepage,a4paper]{article}
+
+\usepackage[french]{babel}
+
+% Colori vari
+\usepackage[usenames,dvipsnames,table]{xcolor}
+
+% Gestione font
+\usepackage[no-math]{fontspec}
+\usepackage[math-style=ISO, bold-style=ISO]{unicode-math}
+\setmainfont{Palemonas MUFI}
+%\usepackage[T1]{fontenc}
+%\usepackage[utf8]{inputenc}
+%\usepackage{ebgaramond}
+
+
+\usepackage{lineno}
+\usepackage{amsmath}
+\newcommand{\cd}{$\cdot$}
+\newcommand{\td}[1]{$\tilde{\mathrm{#1}}$}
+\newcommand{\cruxdesp}{$\dagger$}
+\usepackage{nopageno}
+\pagestyle{empty}
+
+
+%saremme meglio fare il comando \ment così poi si scioglie più facilmente 
+\newcommand{\tit}[1]{#1\char"0303}
+%%\newcommand{\titm}[1]{#1\char"0303}
+%%\newcommand{\titen}[1]{#1\char"0303}
+%%\newcommand{\titan}[1]{#1\char"0303}
+%%\newcommand{\por}{p\char"F1C2}
+%%\newcommand{\ment}{m\char"0303t}
+\newcommand{\qui}{q\char"0365}
+%\newcommand{\Qui}{Q\textsuperscript{i}}
+\newcommand{\et}{\char"F158}
+\newcommand{\molt}{ml\char"02BCt}
+\newcommand{\Molt}{M l\char"02BCt}
+%%\newcommand{\olt}{l\char"02BCt}
+%%\newcommand{\quoi}{q\textsuperscript{o}i}
+\newcommand{\bien}{b\tit{n}}
+%\newcommand{\Bien}{B \tit{n}}
+%%\newcommand{\ien}{n\char"02BC}
+\newcommand{\quant}{qn\char"1DD3t}
+%\newcommand{\Quant}{Q n\char"1DD3t}
+%%\newcommand{\uant}{n\char"0303t}
+%\newcommand{\trop}{t\textsuperscript{o}p}
+%\newcommand{\gros}{g\textsuperscript{o}s}
+\newcommand{\OR}{\char"F1C2}
+%Non è fatto proprio così questo segno nel ms. Cambiare codice
+\newcommand{\Que}{Q\char"02BC}
+\newcommand{\Quesec}{Q\char"035B}
+%è così a 1vb4 ma non sono sicura che sia sempre così. Verificare.
+\newcommand{\que}{q\char"0305}
+%%\newcommand{\Quar}{Q r\char"1DD3}
+%%\newcommand{\quar}{qr\char"1DD3}
+%\newcommand{\quan}{qn\char"1DD3}
+%\newcommand{\Quan}{Q n\char"1DD3}
+%%\newcommand{\ur}{\char"F1C2}
+\newcommand{\us}{\char"A770}
+%%\newcommand{\os}{\char"A770}
+\newcommand{\saint}{s\char"0304}
+\newcommand{\con}{\char"A76F}
+%%\newcommand{\cun}{\char"A76F}
+\newcommand{\pre}{p\char"02BC}
+%%cambiare il PRE perché la maggior parte delle volte è diverso 
+%%\newcommand{\Pre}{P\char"02BC}
+\newcommand{\isuper}[1]{#1\char"0365}
+\newcommand{\esuper}[1]{#1\char"0364}
+%%\newcommand{\osuper}[1]{#1\char"0366}
+%%\newcommand{\pra}{p\char"1DD3}
+\newcommand{\qua}{q\char"1DD3}
+%\newcommand{\Qua}{Q \char"1DD3}
+%%\newcommand{\Qua}{Q \char"1DD3}
+%%\newcommand{\ar}[1]{#1\char"1DD3}
+%%\newcommand{\gua}{g\char"1DD3}
+\newcommand{\ra}[1]{#1\char"1DD3}
+%\newcommand{\re}[1]{#1\char"0364}
+%%\newcommand{\ran}{n\char"1DD3}
+%%\newcommand{\quan}{qn\char"1DD3}
+%%\newcommand{\Quan}{Q n\char"1DD3}
+%%\newcommand{\re}[1]{#1\char"1DD3}
+\newcommand{\chevalier}{ch\char"02BCr}
+\newcommand{\Chevalier}{C h\char"02BCr}
+%%\newcommand{\chevalerie}{ch\char"02BCrie}
+%%\newcommand{\heflor}{h\char"02BC}
+%%\newcommand{\cheflor}{ch\char"02BC}
+%%\newcommand{\ihesu}{ih\char"02BCu}
+%%\newcommand{\e}[1]{#1\char"02BC}
+\newcommand{\er}[1]{#1\char"0315}
+\renewcommand{\ier}[1]{#1\char"0315}
+%\newcommand{\ER}[1]{#1\char"035B}
+%%\newcommand{\ir}[1]{#1\char"02BC}
+\newcommand{\pro}{\char"A753}
+\newcommand{\PAR}{\char"A751}
+%\newcommand{\Per}{\char"A750}
+%\newcommand{\Par}{\char"A750}
+\newcommand{\PER}{\char"A751}
+%\newcommand{\cri}{c\char"0365}
+\newcommand{\tri}{t\char"0365}
+%\newcommand{\tra}{t\char"035B}
+%\newcommand{\asuper}[1]{#1\char"035B}
+\newcommand{\xsuper}[1]{#1\char"036F}
+%\newcommand{\tre}{t\char"0364}
+%\newcommand{\bre}{b\char"0364}
+%\newcommand{\gre}{g\char"0364}
+%\newcommand{\tro}{t\char"0366}
+%\newcommand{\gro}{g\char"0366}
+%\newcommand{\dre}{d\char"0364}
+%\newcommand{\mer}{m\char"0364}
+\newcommand{\sont}{st\char"02BC}
+%\newcommand{\pri}{p\char"0365}
+%\newcommand{\gri}{g\char"0365}
+\newcommand{\vostre}{ur\char"0305e}
+\newcommand{\Vostre}{V r\char"0305e}
+\newcommand{\nostre}{nr\char"0305e}
+%\newcommand{\Nostre}{N r\char"0305e}
+%\newcommand{\ter}{t\char"035B}
+\newcommand{\asuperscript}[1]{#1\char"1DD3}
+
+\newcommand{\invers}{\char"2033}
+\newcommand{\canc}[1]{#1\char"0323}
+
+%\char"F161
+%\char"02BC
+%\char"E8B7 sold
+%\char"0111 denier
+
+
+
+\usepackage{lettrine}
+\setlength{\DefaultNindent}{0pt}
+\usepackage{multicol}
+
+\newenvironment{paginamanoscritto}[1]{
+	\begin{samepage}
+		\resetlinenumber
+		\vspace*{\fill} 
+		{\large#1}\par
+		\begin{multicols}{2}
+			\begin{linenumbers}
+			}{
+			\end{linenumbers}
+		\end{multicols}
+		\vfill
+	\end{samepage}
+	\newpage
+}
+
+\newenvironment{paginamanoscrittoUna}[1]{
+	\begin{samepage}
+		\resetlinenumber
+		\vspace*{\fill} 
+		{\large#1}\par
+			\begin{linenumbers}
+			}{
+			\end{linenumbers}
+		\vfill
+	\end{samepage}
+	\newpage
+}
+
+\usepackage[left=1.5cm,right=1.5cm,top=1cm,bottom=1cm]{geometry}
+
+\setlength\parindent{0pt}
+
+\title{\LARGE \textbf{B} (BNF, fr. 1447)}
+\author{}
+\date{}
+
+% Macro per l'edizione digitale (lette da tex2tei.py, vedi README):
+%   \sost[opzioni]{testo cancellato}{testo che lo sostituisce}
+%   \agg[opzioni]{testo aggiunto}
+%       opzioni: marg (nel margine), mano (di un'altra mano), anche [marg,mano]
+%   \transp{...}  uno dei due passi scambiati da un segno di trasposizione
+%                 (\invers): vanno a coppie, il 1o con il 2o, il 3o con il 4o...
+%   \rubrica{...} una rubrica
+\newcommand{\sost}[3][]{#2\textsuperscript{#3}}
+\newcommand{\agg}[2][]{\textsuperscript{#2}}
+\newcommand{\transp}[1]{#1}
+\newcommand{\rubrica}[1]{\textcolor{red}{#1}}
+
+\begin{document}
+
+		\maketitle
+	
+	\begin{paginamanoscritto}{1r}
+
+		\lettrine[lines=4]{O}{ez} seingneur\\
+		tuit li amant\\
+		Cil qui damors\\
+		se uont penant\\
+		L i\chevalier{} \et{} les puceles\\
+		L i damoisel les damoiseles\\
+		S acest conte uoulez ent\tit{e}dre\\
+		\Molt{} i porroiz damours a\pre ndre\\
+		C eest du roy floire l\tit{e}fant\\
+		\et{} de blancheflor la uaill\tit{a}te\\
+		D ecui berte aus g\ra{n}z piez fu nee\\
+		P uis fu en france coronnee\\
+		F ame fu au gentill baron $\cdot$ \\
+		P epin le roy pere charlon\\
+		B erte fu mere charlema\tit{i}ne\\
+		Q ui puis tint \et{} f\ra{n}ce \et{} le ma\tit{i}ne\\
+		F loire son pere \que{} uous di $\cdot$ \\
+		V ns rois paiens len genoi\\
+		\et{} blanche flour que tant ama\\ 
+		V ns quens crestiens leng\tit{e}dra\\
+		F loires fu touz nez de paiens\\
+%		Floires sembra quasi flours per come è scritto  
+		\et{} blanche flour de crestiens\\ 
+		B auptizier se fist en sa uie\\ 
+		F loires por blanche flor samie\\ 
+		C ar en $\cdot$j$\cdot$ biau ior furent ne\\ 
+		\et{} en une nuit engendre $\cdot$ 
+
+		\columnbreak \resetlinenumber
+		
+		P uis que floires fu crestiens\\ 
+		L i auint grant ennor \et{} biens\\ 
+%		Non sono affatto sicura della et 
+		C ar puis fu il rois de hongrie\\ 
+		\et{} de la terre de bougrie\\ 
+%		il copista aveva in un primo momento scritto hongrie e in un secondo momento aggiunto un trattino per trasfromare la H in una B. 
+		V ns siens oncles fu morz sans hs\\
+%		L'HA finale è molto diverso da resto. Sembra di un'altra mano o comunque un altro inchiostro. O forse è solo scolorito boh. Vedere se succede altrove 
+		Q ui de honguerie estoit rois\\ 
+%		strana Q maiuscola 
+		F loires ert fiuz de sa serour\\ 
+%		a dire dall'accento sulla, I, si direbbe piuttosto fuiz, ma l'accento è spesso a caso 
+		P ource fu sires de lennour
+%		la R e la C in POURCE sono quasi identiche
+		\lettrine[lines=2]{O}{r} siurai mon \pro posement\\
+		Si \PAR lerai auenaument\\
+		E n une chambre entrai lau\tri er\\ 
+%		Non sono sicurissima che quella sopra la T sia una I
+		$\cdot$J$\cdot$ uenredi apres men\ier{g}\\
+%		In realtà il segno che sta per IER è molto più simile a un 9 che a un apostrofo 
+		P our deporter aus damoiseles\\ 
+		D ont en la chambre auoit de beles\\ 
+		E n cele chambre $\cdot$j$\cdot$ lit auoit\\ 
+%		La E iniziale è molto strana per essere una E 
+		Q ui dun paile cou\er{u}t estoit\\ 
+		I ndes \et{} rouz broudez \PAR{} tors\\ 
+		O nques plus riches not estors\\ 
+		M oult tinc por boen \et c\er{h}{} le paile\\
+		A inc ne uint mieudres de tessaile\\
+		I luec massis pour escou\er{t}\\
+		D es puceles quoi \PAR ler\\ 
+		L es dames estoient serours\\ 
+		L une a lautre \PAR lent damours\\ 
+		L ainz nee dune amor \con toit\\ 
+%		è un errore questo lainz? 
+		A saserour que \molt{} amoit\\
+		Q ui fu ia entre $\cdot$ii$\cdot$ enfanz\\ 
+		B ien a passe plus de vij$\cdot$ anz\\ 
+		M es a $\cdot$j$\cdot$ clerc dire loit\\ 
+		Q ui lauoit leu en escrit\\ 
+		E l conmenca auenaument\\
+		E insi dit el \con mencement\\ 
+		V ns rois estoit issuz despaigne\\ 
+		D e \chevalier s ot g\ra{n}t \con paigne\\ 
+		A nauie fu mer passez\\
+%		NAVIE o NAIVE? 
+		E n galice estoit arriuez\\ 
+		F enix ot non si fu paiens\\ 
+		P asse ot mer fu\textsuperscript{s}{} crestiens\\ 
+		P our u pais la praie \pre ndre\\ 
+		\et{} les uiles torner encendre $\cdot$ 
+	\end{paginamanoscritto}
+	\begin{paginamanoscritto}{1v}
+		$\cdot$J$\cdot$ mois tout plain \et{} xv$\cdot$ dis $\cdot$\\
+		S eiourna li rois ou pais\\ 
+		A inz ne fu iour quo sa mesniee\\
+		N e feist li rois cheuauchiee\\ 
+		V iles roboit auoir prenoit\\ 
+		\et{} a ses nes tout \con duisoit\\ 
+		D e xxx$\cdot$ liues de riuage\\ 
+%		LIUES? 
+		Ne remanoit ne bues ne uache\\ 
+		Ne chastiaus ne bois en estant\\ 
+		V ileins ni uet son buef \que rant \\
+		E s uous le pais tot destruit\\ 
+		Paiens en ont ioie \et{} deduit\\ 
+		D ont sen uout li rois reperier\\ 
+		S es nes a fet appareillier\\ 
+		P\us{} apela de ses fourriers\\ 
+		P lus de xl $\cdot$ \chevalier s \\ 
+		S eingn\OR{} fet il car u\us{} armez\\ 
+		C il autre chargeront assez\\ 
+		A lez lasus en cez chemins\\ 
+		Guetier por rober pelerins\\ 
+		D ont sen uont cil en la ch\tit{a}paigne\\
+%		Le ultime due lettere NE sono scritte in linea con il v. precedente
+		G ardent aual \PAR mi la plaigne $\cdot$ \\ 
+		P elerins uoient qui montoi\tit{e}t\\
+		L a montaigne que il guetoi\tit{e}t\\
+		I l leur uint seure ses assaill\tit{e}t\\
+		\et{} li pelerins se defaillent
+		\lettrine[lines=3]{D}{es} pelerins tuit li plusor\\ 
+		Leur auoir rendent \PER{} amor\\ 
+		en la \con paingne ot $\cdot$j$\cdot$ f\ra{n}cois\\
+		\Chevalier s ert preuz et courtois\\
+		C il au baron $\cdot$\saint{}$\cdot$ ia\que{} aloit\\ 
+		V ne seue fille imenoit\\ 
+		Q ui a lapostre sert uoee\\ 
+		A inz quele issist de la \con tree\\ 
+		P our son mari qui morz estoit\\ 
+		D e cui \invers \transp{enfant} \invers \transp{ou uentre} auoit \\
+%		Segni di correzione? 
+		L i \chevalier s se uout defendre\\ 
+		M es il ne chaut de lui uif \pre ndre\\
+%		questo segno per PRE va assolutamente cambiato 
+		A inz locient sel leiss\tit{e}t mort\\ 
+		L a meschine main\tit{e}t au port
+		
+		\columnbreak \resetlinenumber
+		
+		A u roi phenis lont presentee\\ 
+		L i rois la forment esgardee $\cdot$ \\
+		I l paroit bien a son uisage\\ 
+		\Quesec{} ele estoit de haut parage\\ 
+		\et{} dist sil puet quala reine\\ 
+		F era \pre sent de la meschine\\ 
+		C ar de tel chose li prea\\ 
+		Q uant il mer por rober passa\\ 
+		A tant sen entrent tuit esnes\\ 
+		A mont traient tretuit lor tres\\
+%		sembra veramente trecuit
+		B on uent orent \et{} \bien{} portant\\
+		R eperent sen lie \et{} ioiant\\ 
+		I l norent pas $\cdot$ii$\cdot$ iors erre\\ 
+		Q uant sont en lor \er{t}re arriue\\ 
+		A tant sen issi el riuage\\ 
+		L i rois \et{} tretout son barnage\\ 
+		A naples a la cite bele\\ 
+		D u roy est uenu la nouele
+%		roy? 
+		\lettrine[lines=2]{L}{a} nouuele lie \et{} ioiant\\ 
+		Noncierent cil qui u\tit{o}t deu\tit{a}t\\
+		C il de la uile encontre uont\\ 
+		A lencontrer g\ra{n}t ioie font\\
+		T uit se font lie de leur amis\\ 
+		Q ui arriue sont el pais\\ 
+		E s uous le roi en la cite\\ 
+		S on barnage a tretot mande\\ 
+		S on eschec lor depart li rois\\ 
+		L argement $\cdot$ car \molt{} ert cortois\\ 
+		\et{} pour sa part a la reine\\ 
+		D e gaaing donne la meschine\\ 
+		L a roine sen uet \molt{} liee\\ 
+		E n ses chambres la enuoiee\\ 
+		S a loi li leisse \bien{} garder\\
+		S eruir la fet \et{} ennorer\\ 
+		L a meschine iert courtoise \et{} \pro uz\\ 
+		\Molt{} se feisoit amer a touz\\ 
+		L a roine \molt{} bi\tit{e}{} seruoit\\ 
+		\con{} me cele cui ele estoit\\ 
+		$\cdot$I$\cdot$ iour auint \que{} la\invers \transp{roine} \\
+		O uuroit es chambres la\invers \transp{meschine}
+%		la parte finale CHINE è scritta alla fin del verso precedente.
+%		Sono sicura di aver già trovato i segni di sostituzione ma di non averli marcati come tali. Recuperare 	
+	\end{paginamanoscritto}
+	\begin{paginamanoscritto}{2r}
+		$\cdot$I$\cdot$ gonfanon qui ert le Roy $\cdot$\\
+		S i ouuroit la meschine o soi\\ 
+		L a crestienne uit palir\\ 
+		M ouuoir coulour \et{} tresaillir\\ 
+		\et{} a ses flans souu\tit{e}t couc\ier{h}\\
+		\et{} soupirer souu\tit{e}t uonc\ier{h}{} $\cdot$ \\
+%		o più probabilmente uouchier. Il senso è proprio quello di vomitare, perché sono i sintomi della gravidanza
+		D ont sot bien \que l mal ele auoit\\ 
+		C erteinne\tit{m}t que gries estoit\\ 
+%		QUE o QUI? Non si capisce bene
+		E le demande conbien a $\cdot$\\
+		\Que{} le recut ce dont mal a $\cdot$\\
+%		Qui il QUE presenta un segno diverso rispetto a quello di 1vb4. In realtà il tratto mi sembra diverso rispetto anche ai prossimi QUE che si trovano anche sulla stessa pagina. Inoltre ha il pallino dentro 
+		C ele li a le terme dit $\cdot$\\
+		\et{} la royne respondit\\ 
+		\Que{} des ice iour gries estoit $\cdot$ \\
+%		Simile a quello 3 righe prima ma senza pallino dentro. 
+		\et{} cele noit concut auoit\\ 
+		D ont sorent bien sanz deuu\textsuperscript{s}er\\
+		L e droit terme de lenfanter\\
+		L e iour de lapas\que{} florie $\cdot$ \\
+		S i con le reconte lor uie $\cdot$ \\
+		V int li termes \que le deuoit\\ 
+		E nfanter ce dont gries estoit\\ 
+		T rauaillorent \et{} paine g\ra{n}t\\
+		A inz que nez fuss\tit{e}t li enfant\\ 
+		V allez fu nez de la paienne\\ 
+		\et{} meschine ot la crestienne\\ 
+		L i dui enfant \quant{} furent ne\\ 
+		De la feste furent nonme\\ 
+		La crestienne pour le iour\\ 
+		S a fille mist non blancheflor\\ 
+		L i rois mist n\tit{o}{} a son fill floire\\ 
+		P ource con sache mielz lestoire\\ 
+		\Molt{} \PER{} ama forment lenfant\\ 
+		L a mere plus ou autretant\\ 
+		C onmande lont a la roine\\ 
+		P ource quele iert de sens garnie\\
+		A norrir \et{} a mestroier\\
+		D ou tretout fors de lale\ier{t}\\
+%		Questo segno non va affatto bene 
+		V ne paienne laletoit\\ 
+		S i con leur lois le \con mandoit\\ 
+		M oult le norrissoit douce\tit{m}t\\
+		\et{} gardoit ententiuement
+		
+		\columnbreak \resetlinenumber
+		
+		P lus que sa fille ne sauoit\\ 
+		L equel des ii$\cdot$ plus c\er{h}{} auoit\\ 
+		O nques ne li seura men\ier{g}\\
+%		Questa abbreviazione per IER è strana
+		N e boiure fors seul laletier\\ 
+		E nsemble en $\cdot$i$\cdot$ lit les couchoit\\ 
+		A ndeus pessoit \et{} abeuroit\\ 
+		Q uant $\cdot$v$\cdot$ anz orent li enfant\\ 
+		B ien norri furent \et{} \bien{} g\ra{n}t\\
+		D e leur aez en nule terre $\cdot$\\ 
+		P lus biaus enf\tit{a}z nesteust \que rre
+		\lettrine[lines=2]{Q}{uant} li rois uit son fill t\tit{a}t bel\\ 
+		De son aage damoisel\\ 
+		\et{} sapercoit quil pot entendre\\ 
+		A letres le uout fere aprendre\\ 
+		G aidons le comande a $\cdot$i$\cdot$ \textsuperscript{m}estre\\ 
+		M oult iert bons clers \et{} de b\tit{o}{} estre\\ 
+		S es \PAR enz iert de sa meison\\ 
+		F ondez des ars einsi ot non\\ 
+		L i rois a dit a son enfant\\ 
+		\Que{} il apraingne en plourant\\ 
+		I l respont sire que fera $\cdot$ \\
+		B lanche flour dont ne a\pre ndra\\ 
+		S anz li ne saure ia aprendre\\
+		N e sanz liure ma lecon rendre\\ 
+		L i rois respont por \vostre{} amor\\ 
+		\con{} mant aussi a blanche flor\\ 
+		\Que{} ele aut o toi a lescole\\ 
+%		AUT o AIIT?
+		C il fu \molt{} liez de la \PAR ole\\ 
+		E nsemble uont ens\tit{e}ble uien\tit{e}t\\
+		\et{} la ioie damours ma\tit{i}tienent\\ 
+		C haucuns dels $\cdot$ii$\cdot$ tant a\pre noit\\ 
+		P our lautre \que{} \er{m}ueille estoit\\ 
+		L i dui enf\tit{a}t \molt{} sentramoi\tit{e}t\\
+		\et{} de biaute sentresembloient\\ 
+		N us deuls $\cdot$ii$\cdot$ conseill n\tit{e}{} auoit\\ 
+		D e soi $\cdot$ \quant{} lautre ne ueoit\\ 
+		A u plus tost \que l souferrent cure\\ 
+%		Gli altri editori non leggono così. Comunque tutti correggono 
+		E n amer mistr\tit{e}t \molt{} lor cure\\ 
+		E n aprendre auoient b\tit{o}{} sens\\ 
+		A u retenir meillor porp\tit{e}s	
+		
+	\end{paginamanoscritto}
+	\begin{paginamanoscritto}{2v}
+		L iures lisoient \et{} autours\\ 
+		\et{} \quant{} \PAR ler oient damours\\ 
+		O uide $\cdot$ ou \molt{} se delitoient\\ 
+		E s euures damours \qui l ooient\\
+		L i liures les fist plus haster\\ 
+		C e sachiez \bien{} deuls entramer\\ 
+		O nques damer nor\tit{e}t mesure\\ 
+		C haucuns i mist toute sa cure\\ 
+		E nsemble lisent \et{} a\pre nnent\\ 
+		D e la ioie damor \con{}tendent\\ 
+		Q uant il reperent de lescole\\ 
+		L i uns beise lautre \et{} acole\\ 
+		E nsemble u\tit{o}t ens\tit{e}ble uien\tit{e}t\\
+		L a grant ioie damor ma\tit{i}tien\tit{e}t\\
+		$\cdot$I$\cdot$ \er{u}gier ot le pere floire\\ 
+		O u plante ot la mandegloire\\ 
+		T outes les \er{h}bes \et{} les flours\\ 
+		Q ui sont de di\er{u}ses coulors\\ 
+		F louri i sont cil arbroissel\\ 
+		D amours i chant\tit{e}t ci loisel\\ 
+		L a uont li enfant depor\er{t}\\
+		C haucun matin \et{} por dis\er{n}\\
+		Q uant il m\tit{e}ioient \et{} beuoient\\ 
+		L i oisel seur euls se seoient\\ 
+		D es oisiaus oient les biaus ch\tit{a}z\\
+		C est le deduit as ij$\cdot$ enfanz
+		\lettrine[lines=2]{Q}{uant} ont mengie si sen reuont\\ 
+		Moult g\ra{n}t ioie \PAR{} uoie font\\ 
+		\et{} \quant{} a lescole uenoient\\ 
+		L eur tables diuoire \pre noient\\ 
+		A dont lor ueissiez escrire\\ 
+		L etres \et{} uers damours en cire\\
+		L eur grefe sont dor \et{} dargent\\
+		D ont il escriuent soutil\tit{m}t\\
+		L etres \et{} saluz font damours\\ 
+		D u chant des oisiax \et{} des flours\\ 
+		D autre chose n\tit{o}t il enuie\\ 
+		\Molt{} \PAR{} ont g\er{l}ieuse uie\\ 
+%		errore? O ho letto male io? O esiste come forma? 
+		E n seul $\cdot$v$\cdot$ anz \et{} xv$\cdot$ dis\\ 
+		F urent andeus si \bien{} apris $\cdot$ 
+		
+		\columnbreak \resetlinenumber
+		
+		 \Que{} bien  sorent \PAR ler latin\\ 
+		 \et{} bien escriure en parchemin\\ 
+		 \et{} conseillier oiant la gent\\ 
+		 E n latin que nus ne lent\tit{e}t\\
+		 L i rois apercoit bien lamor\\ 
+		 \Que{} ses fiuz a uers blanche flor\\ 
+		 M oult forment crient \tit{e}{} son corage\\ 
+		 Q uant floires iert de tel aage\\ 
+		 \Que{} fame porra espouser\\ 
+		 Q uil ne puisse de li torner\\ 
+		 E n chambres uient a la reine\\ 
+		 C onseill prendre de la meschine\\
+		 S ele li donne a son talent\\ 
+		 O cirra la hastiuement\\ 
+		 P uis querra selonc son lignage\\ 
+%		 la -c finale di selonc sembra a prima vista una -t ma è identica alla -c di SANC qualche verso sotto, che non può essere una -t
+		 A son fill fame de \PAR age\\ 
+		 L a reine uit son seingnor\\ 
+		 I rie \bien{} pert a sa coulor\\ 
+		 D e sanc ot tout le fr\tit{o}t \er{u}meil\\ 
+		 L i rois lapele a $\cdot$i$\cdot$ conseill\\ 
+		 D ame fet il malement uet\\
+		 D e \nostre{} fill ia mal plet\\ 
+%		 nostre o vostre? Il contesto vuole nostre, ma n e u sono inditinguibili
+		S achiez a estrous le \PER drons\\ 
+		S e hastif conseill n\tit{e}{} \pre nons\\ 
+		E l dist conment $\cdot$ car tele am\OR\\
+		A uostre fiuz uers blancheflor\\
+%		nostre o uostre? 
+		C ele fille a \nostre{} chetiue\\ 
+		\Que{} tuit dient t\tit{a}t come ert uiue $\cdot$\\
+		L amour de lui ne changera\\ 
+		N e autre fame ne \pre ndra $\cdot$ \\
+		G e craim \que{} ne soit auiliee\\ 
+		\PER{} lui toute \nostre{} ligniee $\cdot$ \\
+		C ertes fet il sanz demorer\\ 
+		L i uueill fere le chief cou\PER{} $\cdot$\\
+		P\us{} donroi a mon fill oisor\\ 
+		F ille de roy ou daumacor\\ 
+		L a reine sest porpensee\\ 
+		P\us{} a parle conme senee $\cdot$ \\
+		A la meschine ueult e\ier{d}\\
+		\et{} son seingn\OR{} si conseil\ier{l}{} $\cdot$
+	\end{paginamanoscritto}
+	
+	\begin{paginamanoscritto}{3r}
+		\Que{} ele a lui puisse plesir\\ 
+		\et{} blanche flor de mort garir\\ 
+		S ire fet el bien deuons \que rre\\ 
+		C onment \nostre{} fiuz tiegne\\ 
+		\et{} quil ne perde pas sennor\\ 
+		P our lamistie de blancheflor $\cdot$ \\
+		M es  qui li porroit ore tolir\\
+		\Que{} le nen esteust morir\\ 
+		C e mest auis plus biau seroit\\ 
+		L i rois respont tout entreset\\
+		D ame fet il \et{} ie lotroi\\ 
+		C onseilliez en \et{} uous \et{} moi\\
+		S ire fet ele enuoions floire\\ 
+		N ostre fill aprendre a m\tit{o}toire\\ 
+		L iee en sera dame sebile\\ 
+		M a suer qui dame est de la uile\\ 
+		D es que souuent ne la \er{u}ra\\ 
+		I e croi \molt{} tost loubliera\\ 
+		L a crestienne blancheflor\\ 
+		\PAR{} confort daucune autre amor\\ 
+		M alades se face guedon\\ 
+		\Que{} prendre ne lor puist lecon $\cdot$ \\ 
+		\et{} nous li fesons \bien{} entendre\\ 
+		\Que{} lenueons la por aprendre\\ 
+		S e ses mestres sens remanoit\\ 
+		F loires \molt{} tost sa\PER ceuroit\\ 
+		C ar \molt{} sont uoir deuineor\\ 
+		T uit cil qui se sent\tit{e}t damor\\ 
+		I l iert dolenz de la nouuele\\ 
+		M ener en uoudra la pu\textsuperscript{c}ele\\ 
+%		C'è qualcosa di cancellato in questo verso 
+		S a mere malade se faigne\\ 
+		E le pour li garder remaigne\\ 
+		\et{} uous bien li asseurez\\ 
+		Q uainz xv $\cdot$ iours li trametrez
+		\lettrine[lines=2]{A}{tant} sont du conseill torne\\ 
+		Li rois a floires demande\\ 
+		M es \pre mier ont appareillie\\ 
+		L e conseill quil ont porpledie\\ 
+		L i rois a apele lenfant\\ 
+		S i li dist son comande\tit{m}t
+		
+		
+		\columnbreak \resetlinenumber
+		
+		F loires son pere respondi\\ 
+		S ire ore aiez de moi merci\\ 
+		S i ferez biau fiuz iel \con mant\\ 
+		S i con doi fere a mon enfant\\ 
+		S ire fet il que puet ce estre\\ 
+		\Que{} les blanche flor \et{} mon mestre\\ 
+		B lanche fleur pri \que{} uiegne o moi\\ 
+		A sseurez en est du roy\\ 
+		\Que{} o sa mere muire ou aille\\ 
+		A inz quinze iours laura s\tit{a}z faille\\ 
+		I l li otroie a \molt{} g\ra{n}t paine\\ 
+		V olentiers i trouuast essoine\\ 
+		L i rois son seneschal apele\\ 
+		D ist li face metre sa sele\\ 
+		P\us{} le li charge a tel conroi\\ 
+		\con{} me il couuient a fil de roy $\cdot$ \\
+		E z les uous uenuz au chastel\\ 
+		D e montoire $\cdot$ le fort le bel\\ 
+		L i dux iorrans \molt{} liez en fu\\ 
+		A grant ioie la receu\\
+		S a tante li refet g\ra{n}t ioie\\ 
+		M es lui ne chaut de \qua n quil oie\\ 
+		P our blancheflor \qui l na samie\\ 
+		E n non chaloir a mis sauie\\ 
+%		prima aveva scritto di nuovo samie ma poi ha corretto mettendo un punto sotto la m e trasformandola poi in v 
+		A prendre le maine sebile\\ 
+		O les puceles de sa uile\\ 
+		S auoir se il oublieroit\\ 
+		B lanchef\char"02BC $\cdot$ \et{} autre ameroit\\ 
+		M es riens oir ne riens ueoir\\ 
+		N e li puet ioie fere auoir\\ 
+		I l ot assez mes riens napr\tit{e}t\\
+		C ar grant duel a ou il sentent\\ 
+		A mours li a liure entente\\ 
+		E l cuer li a plante une ente\\
+		Q ui en touz tans florie estoit\\
+		\et{} tant doucement li oloit\\ 
+		\Que{} toute ioie en oublioit\\ 
+		L e fruit de cele ente at\tit{e}doit\\ 
+		M es li termes lons li estoit\\ 
+		C e li estuis du fruit coillir
+%		384 ed. Pelan
+		\end{paginamanoscritto}
+		\begin{paginamanoscritto}{3v}
+		
+		Q uant Blanch\char"02BC $\cdot$ \er{u}ra gesir\\ 
+		I ouste soi \et{} abeissera\\
+		L e fruit dolente lors \que udra
+%		Non sono sicura di fruit
+		\lettrine[lines=3]{L}{ores} atent a quel \que{} paine\\
+%		Qua la lezione corretta è palesemente FLORES e non LORES. Flores si trova in A e in V. Forse nell'antigrafo non era stata messa la lettrina? In ogni caso il copista non corregge e il decoratore neanche 
+		tout le terme de la \qui nza\tit{i}ne\\
+		quant il uit \que le ne uenoit\\ 
+		L ors sot il bien gabez estoit\\ 
+		\et{} si doute for\tit{m}t \et{} crient\\ 
+		M orte ne soit \quant{} el ne uient\\ 
+		L e men\ier{g}{} pert \et{} le dormir\\ 
+%		anche se sembra più PERC
+		S a tante crient doie morir\\
+%		sembra quasi murir, ma probabilmente solo perché si è scolorito 
+		T out a leissie le boiure es\er{t}\\
+		T retout a \canc{l}\canc{e} tourne en plo\er{r}\\
+		\et{} ris \et{} geu en g\ra{n}t tristece\\
+		E n son cuer na point de leece\\ 
+		L i cham\er{b}lans au roy dem\tit{a}de\\
+%		Non sono sicura dell'abbreviazione su B 
+		L i rois ot duel \et{} ire grande\\ 
+		D u uenir li donne \con gie\\ 
+		L a royne rapele irie $\cdot$ \\
+		C ertes fet il ceste nouuele\\
+		M ar acointa la damoisele\\ 
+		P uet cele estre \PAR{} sorcerie\\ 
+		R a de mon fill la druerie\\ 
+		F eites la moi tost demander\\ 
+		S i li ferai le chief couper\\ 
+		Q uant mon fiuz morte la \er{u}ra\\
+		E n pou de tens loubliera\\ 
+		L a royne li respondi\\ 
+		B iau sire chiers por dieu \er{m}ci $\cdot$\\
+		A ce port a \molt{} marcheanz\\ 
+		D e babyloine trop man\tit{a}z\\
+		C il len merront car \molt{} est bele\\ 
+		I a norroiz mes de li nouuele\\ 
+		E insi en serons nous deliure\\ 
+		N e ia nen serons homicide\\ 
+%		Non sono sicurissima della prima parte perché non si legge bene
+		L i rois a grant poine lotroie\\ 
+		\PAR{} $\cdot$i$\cdot$ [b]ourgois au port lenuoie\\ 
+		Q $[$ui es$]$toit de \PAR ler \molt{} sage\\
+		S $[$i sot$]$ parler plusor language\\ 
+		N e la pas fet \PAR{} couuoitise
+		
+		\columnbreak \resetlinenumber
+		
+		V endre li rois $\cdot$ ennule guise\\ 
+		M ieulz amast \que le fust finee\\
+		Q ue de rouge or une nauee\\ 
+		M es pechie crient $\cdot$ pource le fet\\
+		L i marcheanz au port sen uet\\
+		$\cdot$xxx$\cdot$ mars dor \et{} xx$\cdot$ dargent\\
+		\et{} xx$\cdot$ pailes de boniuent\\ 
+		\et{} $\cdot$x$\cdot$ bliaus yndes porprins\\
+		\et{} x$\cdot$ mantiaus uers otorins\\ 
+		\et{} une riche coupe dor\\ 
+		Q ui fu emblee en $\cdot$i$\cdot$ tresor $\cdot$\\
+		A u riche empereor de rome\\ 
+		A plus bele ne burent home\\
+		A grant \er{m}ueille fu \bien{} fete\\
+		\et{} \molt{} soutilment fu portrete\\
+		D e menue neeleure\\
+		V ns quens la fist si mist sa cure\\
+		E n la coupe ot paint enuiron\\
+		T roie la grant \et{} le donion\\
+		\et{} con li grieu de fors lasaill\tit{e}t\\
+		L i un fierent li autre maill\tit{e}t\\
+		\et{} delez ce iert painte helayne\\
+		Si con paris li dus l\tit{e}maine\\
+		D un blanc esmail i fu lymage\\
+		A ssise en leur \PAR{} acesmage\\
+%		??
+		E n apres conme ses mariz\\ 
+		L a suit \PAR{} mer \molt{} esmarriz\\
+		\et{} lost des grieus conme il naioi\tit{e}t\\
+		\et{} agamenon les menoient\\ 
+		S us le couuercle de desus\\ 
+		E rt entaillie si con uenus\\
+		P aulas \et{} iuno ense\tit{m}t\\
+		V indrent oir le iuge\tit{m}t\\
+		D e paris conme en estris er\tit{e}t\\
+		P our une pome \que{} trouuer\tit{e}t\\
+		D e fin or escrit i estoit\\ 
+		La plus bele deles lauroit\\ 
+		C ele poume a paris liurer\tit{e}t\\
+		\et{} en apres li \con iurerent\\
+		Q ua la plus bele la donnast
+		\end{paginamanoscritto}
+		
+		\begin{paginamanoscritto}{4r}
+		I a pour nule rien nu lesast\\ 
+		C haucune li promet granment\\
+		M es qua lui soit au iugement\\
+		I uno habondance dauoir\\ 
+		P allas \et{} proece \et{} sauoir $\cdot$ \\
+		V enus li promist \qui l auroit\\ 
+		L a fame quil demanderoit\\ 
+		T res bien demoustre la peinture\\
+		L amour de paris \et{} la cure\\ 
+		\con{} me il s[es] nes appareilloit\\
+		\et{} con [\cruxdesp] li \PAR{} mer naioit\\
+		L i ponmel desus iert assis\\
+		$\cdot$I$\cdot$ escharboucle de g\ra{n}t pris\\ 
+		N a souz ciel tant orbe celier\\ 
+		Q ui soit garde de bouteillier\\ 
+		N epoist de cele clarte\\ 
+		V in connoistre de fort erbe\\
+		D or auoit desus $\cdot$i$\cdot$ oisel\\ 
+		O nques nus hom ne uit t\tit{a}t bel\\ 
+		Q ui en ses fiuz portoit la game\\ 
+		O nc ne uit tel nus fiuz de fame\\ 
+		C e li ert uis qui les gardoit\\ 
+		\Que{} uis estoit \et{} quil uoloit\\ 
+		L i rois eneas lenporta\\ 
+		D etroie \quant{} il sen ala $\cdot$ \\ 
+		S i la donna en lombardie\\ 
+		A lauine qui fu samie\\ 
+		P uis lorent tuit li ancesor\\ 
+		Q ui de rome furent seignor\\ 
+		D usqua cesar a cui lembla\\ 
+		L i lerres qui la laporta $\cdot$ \\
+		A lui marche\tit{a}t lacheter\tit{e}t\\
+		Q ui por blanc[he]f\char"02BC $\cdot$ la donner\tit{e}t\\
+		C e li donn\tit{e}t \PAR{} droit marchie\\
+		\et{} il senfont ioiant \et{} lie $\cdot$ \\
+		Q ua double i cuid\tit{e}t gaaig\er{n}\\
+		S i il sen pueent reperier
+		\lettrine[lines=3]{L}{i} marcheant ont bon ore\\ 
+		en leur pais sont retorne\\ 
+		en babyloine l\tit{o}t menee
+		
+		\columnbreak \resetlinenumber
+		
+		A lamirant lont presentee\\ 
+		\et{} il si bien la achetee\\ 
+		Q ua fin or la vii$\cdot$ foiz pesee\\ 
+		E le ot gent cors \et{} cler uisage\\ 
+		B ien semble estre de haut \PAR age\\ 
+		P our sa grant biaute \molt{} lama\\ 
+		\et{} bien garder la \con manda\\
+		L i marcheant sen reuint lie\\
+%		Pare che in un primo momento ci fosse scrivo reuint (si vede bene l'accento sulla I), ma poi sopra il copista ci ha messo I
+		C ar assez i ont gaaignie
+		\lettrine[lines=2]{Q}{uant} li bourgois fu reuenuz\\ 
+		au roi fu li auoirs renduz\\ 
+		L a royne sest pourpensee\\ 
+		A u roy \PAR lera con senee\\
+		S ire dist ele que ferons\\ 
+		Q uant \nostre{} fil floire \er{u}rons\\
+		Q uant floires reperiez sera\\ 
+		S amie nous demandera $\cdot$ \\
+		S ire \que{} li porrons nous dire\\ 
+		Q uil ne muire de duel \et{} dire\\ 
+		Q uant il demandera sa drue\\ 
+		\Que{} dirons nous qui ert deuenue\\ 
+		\PAR{} foi ie ai \molt{} grant poor\\ 
+		Q uil ne socie de doulor\\ 
+		D ame fet il ore en pensez\\ 
+		N ostre fill est sel confortez\\ 
+		S ire fet ele a moi entent\\ 
+		C ar feisons fere $\cdot$i$\cdot$ t\tit{o}bel gent\\ 
+		F et soit de marbre \et{} de cristal\\
+		\et{} dor \et{} dargent li esmal\\ 
+		M orte est \canc{\nostre}{} \canc{f}\canc{i}{} $\cdot$ B\char"02BC $\cdot$ ce dirons\\ 
+		\et{} \nostre{} fill \con forterons\\ 
+		D ame dist il tost lestuet fere\\
+		C ar floires \nostre{} fil repere
+		\lettrine[lines=2]{D}{ont} manderent \\
+		macons uaillanz\\
+		\et{} bons ouuriers \et{} \bien{} sach\tit{a}z\\ 
+		F ere leur font $\cdot$i$\cdot$ tel tombel\\
+		N us hom de char ne uit t\tit{a}t bel\\ 
+		L a tombe fu \molt{} \bien{} ouuree\\
+		D or \et{} dargent iert neelee 
+		\end{paginamanoscritto}
+		\begin{paginamanoscritto}{4v}
+		N a souz ciel beste ne oisel\\ 
+		N e soit assis en ce tombel\\ 
+		N e serpent con sache n\tit{o}mer\\
+		N e poisson diaue ne de mer\\ 
+		D euant $\cdot$i$\cdot$ mous\ier{t}{} soz $\cdot$i$\cdot$ arbre\\ 
+		F u la tombe qui fu de marbre\\ 
+		V ne pierre ot desus assise\\ 
+		Q ue firent orfeure de frise\\ 
+		C ele pierre qui sus gesoit\\ 
+		F eite de \molt{} fin marbre estoit\\ 
+		I nde iaune noir \et{} \er{u}meill\\ 
+		M oult reluisoit contre soleill $\cdot$\\ 
+		S i fu entailliee enuiron\\ 
+		D e la bonne euure salemon $\cdot$ \\
+		\et{} si i sont mis en cristal\\ 
+		D or \et{} dargent tuit li esmal\\ 
+		D esus la tombe ot tresgetez\\ 
+		D eus biaus enfanz\\ 
+		M oult bien moullez $\cdot$ \\
+		O nques nus h\tit{o}{} si \bien{} s\tit{e}blanz\\ 
+		D or ne uit fez si biaus enfanz\\ 
+		L i $\cdot$i$\cdot$ deuls $\cdot$ii$\cdot$ floires s\tit{e}bloit\\ 
+		P lus que riens nule \qui{} ia soit\\ 
+		L autre ymage rest si mollee\\ 
+		\con{} blanch\char"02BC $\cdot$ estoit ouuree $\cdot$ \\
+		\et{} lymage de Blancheflour\\ 
+		D euant floire tient une flor$\cdot$ \\
+		D euant son ami ti\tit{e}t labele\\ 
+		V ne rose dorfin nouuele$\cdot$ \\
+		F loires li tient deuant le uis\\ 
+		D or $\cdot$ une blanche flor de lis\\ 
+		L i uns iouste lautre seoit\\
+		R iche contenance fesoit\\
+		D esus le chief floire lenf\tit{a}t\\
+		A uoit une escharboucle ard\tit{a}t\\
+		\PAR{} nuit oscure en ueist on $\cdot$ \\
+		V ne liue tout enuiron\\ 
+		E n la tombe ot $\cdot$iiii$\cdot$ tuiax\\
+		A us quatre cors \bien{} fet \et{} biax\\
+		E s quiex li quatre uent feroient
+		
+		\columnbreak \resetlinenumber
+		
+		C haucuns issi conme il uentoi\tit{e}t\\
+		Q uant li uenz les enfanz tochoit\\ 
+		L un beisoit lautre \et{} acoloit\\
+		S i disoient \PAR{} nigromance\\ 
+		T retout lor bon \et{} lor enfance\\ 
+		C e dit $\cdot$ floires a Bl\char"02BC $\cdot$ \\
+		Beisiez moi bele \PAR{} amor\\ 
+		$\cdot$ B lan $\cdot$ respont en besant\\ 
+		Ge uous aim plus \que{} ri\tit{e}{} uiu\tit{a}t\\
+		T ant con li uent les ato[ucho]i\tit{e}t\\
+		\et{} li enfant sentrebesoient\\ 
+		E \quant{} il leissent le uenter\\ 
+		D ont se prennent a reposer\\ 
+		T ant simple\tit{m}t sentrebesoient\\ 
+		\Que{} ce ert uis \que{} il rioient\\ 
+		A u chief desus de ce t\tit{o}bel\\ 
+		A uoit plante $\cdot$i$\cdot$ arbroissel\\ 
+		\Molt{} estoit belement branchiz\\ 
+		\et{} de ses flours a des garniz\\ 
+		T ouz tens sont $\cdot$ \\
+%		Ci sono dei segni per riempire il vuoto. Il copista divide infatti questo verso su due righe
+		C hargiees ses branches\\
+		S es fleurs sont \er{u}meilles \et{} bl\tit{a}ches\\ 
+		I l estoit uenus apelez\\ 
+		N ardroit sil estoit en $\cdot$i$\cdot$ res $\cdot$ \\
+		A us piez \PAR{} deriers le soleil\\ 
+%		deriers o deuers? 
+		A uoit $\cdot$i$\cdot$ turabim \er{u}meill\\
+		S ouz ciel nen a si bele chose\\ 
+		P lus estoit biaus \que{} flor de rose\\ 
+		A destre part en $\cdot$i$\cdot$ cresmier\\ 
+		\et{} a senestre $\cdot$i$\cdot$ bausamier\\ 
+		N est en ce siecle cele odours\\ 
+		Q ui \canc{sa}\canc{che}{} cele uaille de lor flors\\ 
+		C ar de lun cresme de[\cruxdesp]outoit\\ 
+		\et{} de lautre baume cheoit\\ 
+		C il qui les $\cdot$iiii$\cdot$ arbres pl\tit{a}ter\tit{e}t\\
+		T retouz les diex iconiurerent\\ 
+		A u planter tel coniur feisoient\\ 
+		T ouz tens cil arbre florissoi\tit{e}t\\
+		B ien sont flori li arbroissel $\cdot$\\
+		T ouz tans i chant\tit{e}t cil oisel
+		\end{paginamanoscritto}
+		
+		\begin{paginamanoscritto}{5r}
+		L a oissiez tel melodie\\ 
+		C onques si grant ne fu oie\\ 
+		T el melodie demenoient\\ 
+		L i oiselet qui sus chantoient\\ 
+		S e iouuenciaus les escoutast\\
+		N e pucele pour quele amast\\
+		D e ce douz chant \que il ooient\\ 
+		D amours si for\tit{m}t es\pre noient\\
+		Q uil se couroient embra\er{c}\\
+		L un lautre doucement besier\\  
+		S aucunes genz les escoutast\tit{e}t\\
+		\Que{} damer mes ne se penassent\\ 
+		D e la douceur que il oissent\\ 
+		I snelement sen endormeiss\tit{e}t\\
+		E ntre cez quatre arbres seoit\\ 
+		C ele tombe qui fete estoit\\ 
+		O nques mes por une pucele\\ 
+		N e fu fete tumbe t\tit{a}t bele\\ 
+		D e riches listes est listee $\cdot$ \\
+		D e bons esmaus auironnee\\ 
+		P ierres ia qui \er{u}tuz ont\\ 
+		\et{} \molt{} granz \er{m}ueilles i font\\
+		I agouces safres $\cdot$ calcedoines\\
+		E smeraudes bones sardoines\\ 
+		\et{} bons coraus \et{} crisolites\\ 
+		\et{} diamanz \et{} amatites\\ 
+		T oute iert la tombe neelee\\
+		D e lor darrabe bien letree $\cdot$ \\
+		L es letres de fin or estoient\\ 
+		\et{} en lisant ce recontoient\\ 
+		C i gist la bele blanch\char"02BC $\cdot$\\
+		\Que{} floires ama \PAR{} amor
+		\lettrine[lines=2]{L}{i} rois comanda la roine\\ 
+		Ceus qui seuent de la meschine\\ 
+		S us leur uie quil le celassent\\ 
+		\Que{} ia a floire n\tit{e}{} \PAR lassent\\ 
+		C ar se li enfes le sauoit\\ 
+		I ames ses cors repos nauoit\\
+		D e si \que il lauroit trouuee
+		
+		\columnbreak \resetlinenumber
+		
+		\et{} o grant ennor espousee\\
+		A touz ont fet deueement\\
+		Q ua floire $\cdot$ n\tit{e}{} dient neant\\ 
+		M es il est \molt{} tost re\PAR iez\\ 
+		P uis que du roi ot les \con giez\\ 
+		I l descent ius du palefroy\\ 
+		E n la sale deuant le roi\\ 
+		S on pere \et{} sa mere salue\\ 
+		P uis lor demande de sa drue\\ 
+		I l setardent de respons r\tit{e}dre\\
+		Q uant ne la uit en la ch\tit{a}bre \tit{e}tre\\
+		L a mere la pucele treuue\\ 
+		A cui son courage des\que uure\\
+		D ame fet il ou est mamie\\ 
+		S ire \PAR{} foi n\tit{e}{} iest mie\\ 
+		O u est $\cdot$ ne sai $\cdot$ uos lapelez\\ 
+		N e sai quel \PAR t uous me gabez\\ 
+		C elez la uous $\cdot$ sire nenal\\ 
+		\PAR{} dieu fet il ci a gieu mal\\ 
+		Q uant ele mes celer nel puet\\ 
+		P itie ot g\ra{n}t plorer lestuet\\ 
+		E n plourant li a dit morte est\\ 
+		E st ce donc uoir $\cdot$ oil $\cdot$ uoirs est\\ 
+		F loires resp\tit{o}t qui s\tit{e}{} \er{m}ueille\\
+		\et{} de duel fere sapareille\\ 
+		Q uainsi est morte $\cdot$ Blan $\cdot$ \\
+		V oire sire por uoz amors\\ 
+		E le mentoit a escient\\ 
+		Q uau roi en ot fet sere\tit{m}t
+		\lettrine[lines=3]{Q}{uant} $\cdot$ Fl\char"02BC $\cdot$ ot quele estoit morte\\ 
+		De ce for\tit{m}t se desconforte\\ 
+		La couleur pert le cuer li m\tit{e}t\\
+		D e duel chei ou pauement\\ 
+		L a crestienne sesbahi\\ 
+		D e la poor geta $\cdot$i$\cdot$ cri $\cdot$\\
+		S i cria haut \que{} li rois lot\\ 
+		C orant uet la plus tost \qui l pot\\ 
+		\et{} la reine uint corant\\ 
+		G rant duel a fet de son \tit{e}f\tit{a}t
+		\end{paginamanoscritto}
+	
+		\begin{paginamanoscritto}{5v}
+		I l sest paumez en \molt{} pou deure\\ 
+		T rois foiz au reuenir demeure\\ 
+		L a mort fet il porquoi moblie\\ 
+		Q uant ele na mene mamie\\ 
+		H a hi \char"F161{} dame car mi menez\\ 
+		A sa tumbe \canc{car}{} \canc{mi}{} \canc{menez}\\
+		S e uous sauez $\cdot$ \\
+%		riempispazio
+		Sa mere a sa tumbe le maine\\ 
+		F loi $\cdot$ iuet a \molt{} g\ra{n}t p\tit{a}ine\\
+		I l uoit lescrit de blanchefl\char"02BC\\ 
+		A cui floires ot grant amor\\ 
+		T rois foiz le restut donc pau\er{m}\\
+		A inz cun seul mot poist son\er{n}\\
+		A inz se prent a $\cdot$i$\cdot$ arbroissel\\ 
+		Q ui ert deiouste le tombel\\ 
+		T endrement conmence a plo\er{r}\\
+		\et{} blanch\char"02BC $\cdot$ a regreter\\ 
+		A hi \char"F161{} blan $\cdot$ blancheflor\\ 
+		I a fumes nous nez \tit{e}{} $\cdot$i$\cdot$ ior $\cdot$ \\
+		\et{} en une nuit engendre\\ 
+		S i con noz meres ont \con te $\cdot$ \\
+		N orri auons este ensemble\\ 
+		B ien deussi\tit{e}s si \con{} moi semble\\
+		E nz en $\cdot$i$\cdot$ ior issir de uie\\ 
+		S e la mort fust a droit \PAR tie\\ 
+		A hi \char"F161{} blanchefl\char"02BC $\cdot$ cler uisage\\ 
+		D e quel que uous fussiez \PAR age\\ 
+		O nques fame de \nostre{} aage\\ 
+		N e fu tant bele ne si sage\\ 
+		P ourquestes morte bele dame\\ 
+		I ames nen iert tant bele fame\\ 
+		B ele nus ne porroit descrire\\ 
+		\Vostre{} biaute ne bouche dire\\ 
+		C ar la matire tel seroit\\ 
+		\Que{} ia achief nus nen uendroit\\ 
+		T a crine ton chief t\tit{o}{} uisage\\ 
+		Q uel descriuroit tendroie asage\\ 
+		H e \char"F161{} tendre face couloree\\ 
+		M ieudre deuos ainc ne fu nee
+		
+		\columnbreak \resetlinenumber
+		
+		V ous portiez pris de biaute\\ 
+		\et{} lenseingne de chastee\\ 
+		H umble estiez \et{} ennorable\\ 
+		\et{} aus besoigneus secorable\\ 
+		P etit \et{} g\ra{n}t tuit u\us{} amoient\\ 
+		P our la bonte qu\tit{e}{} u\us{} ueoi\tit{e}t\\
+		B ele nous nous entramions\\
+%		??
+		Q uant a lescole a\pre nions\\ 
+		L un a lautre son bon disoit\\ 
+		E n latin nus ne lentendoit\\ 
+		H a \char"F161{} mort $\cdot$ t\tit{a}t \PAR{} ies enuieuse\\ 
+		D e pute \PAR t contralieuse\\ 
+		I a apelee ne uendras\\ 
+		N e ceus quitement ne t\tit{e}dras\\
+		T ouz ceus qui te heent plus a\tit{i}mes\\
+		\con{} tre leur uolente les maines\\ 
+		N e se puet defendre sauoirs\\ 
+		V ers toi proece ni auoirs\\ 
+		Q uant hom plus uaut \et{} uiure doit\\ 
+%		DOIT è scritto alla fine del verso precedente
+		L ors le mez tu en mal destroit\\ 
+		Q uant on doit ioie en son iouent\\
+		A uoir $\cdot$ tu li tols soude\tit{m}t\\
+		M es quant uoiz auc\tit{u}{} m\tit{e}diant\\ 
+		Q ui de uiellece uet crollant\\ 
+		Q ui te reclaime en sa uiellece\\ 
+		N eueus oir sa g\ra{n}t destrece\\ 
+		\con{} trere fes cil qui te dote\\ 
+		P ire ies denfant \quant{} il asote\\
+		T u fes grant mal a tote g\tit{e}t\\
+		C ui regardes \PAR{} mautalent\\ 
+		Q uant tu mamie moceis\\ 
+		Q ui uiure uoloit tort feis\\ 
+		O r refes tort \quant{} uueil morir\\ 
+		\et{} si tapel ne ueuls uenir\\ 
+		M ort tu me fuiz ie te siurai\\ 
+		T u te reponz ie te querrai\\ 
+		\PAR{} dieu qui querre ueult morir\\ 
+		N e li puez longuement gu\tit{e}chir\\ 
+		Q uant aucuns doulere\us{} tapele
+		\end{paginamanoscritto}
+		
+		\begin{paginamanoscritto}{6r}
+		D onques tourne bien ta roele\\
+		\PAR{} foimes ne te prierai\\
+		A inz quil soit uespres mocirrai\\ 
+		C ar des or he \molt{} ceste uie\\ 
+		Q uant \PER du ai ma douce amie
+		\lettrine[lines=3]{L}{a} moie ame si la siura\\ 
+		en champ flori la trouuera\\ 
+		Ele encontre moi \que udra flors\\ 
+		C ar \molt{} se fie en noz ennors\\ 
+		M oult hastiue\tit{m}t la siurai\\ 
+		O u en cest iour por li morrai\\ 
+		E ncui maura certeinnement\\ 
+		E n champ flori la ou matent\\ 
+		A tant sest dreciez en estant\\ 
+		\con{} cil qui samour uet hast\tit{a}t\\
+		$\cdot$I$\cdot$ grefe a tret de son grefier\\ 
+		D argent estoit \molt{} lauoit c\ier{h}\\
+		P our $\cdot$ Blan $\cdot$ qui li donna\\ 
+		L e derrien ior qua lui \PAR la\\ 
+		Q uant il en ala a montoire\\ 
+		O ez la \PAR ole de floire $\cdot$\\
+		G refes fet il pource fus fet\\ 
+		\Que{} fin me soies a ce plet\\ 
+		D onnez me fus por ram\tit{e}brer\\
+		D e lui $\cdot$ \et{} o moi \bien{} garder\\ 
+		A hi \char"F161{} grefes or fai \que{} doiz\\ 
+		M oi li enuoie ce est droiz\\ 
+		\Molt{} me doit hair Blan $\cdot$\\
+		Q uant en ma uie t\tit{a}t demor\\ 
+		E n son cuer bou\er{t}{} le uoloit\\
+		Q uant la reine sa\PER coit\\ 
+		S eure li court le grefe \pre nt $\cdot$ \\
+		P uis le chastie douce\tit{m}t\\
+		M ere \que{} mere por morir\\ 
+		N e poist plus ce duel sofrir
+		\lettrine[lines=3]{F}{uiz} fet ele toi uoi enfant\\ 
+		quant tamort uas si desirr\tit{a}t\\
+		Na souz ciel home s\tit{a}z morir\\ 
+		D e la mort poist resortir\\ 
+		M ielz ne samast estre mesel
+		
+		\columnbreak \resetlinenumber
+		
+		\et{} ladre uiure en $\cdot$i$\cdot$ bordel\\
+		\Que{} de mort soufrir le trespas\\ 
+		F iuz $\cdot$ mort soufrir nest mie gas\\ 
+		E t se uous or uous tuies\\ 
+		E n champ flori pas niries\\ 
+		N e ne uerriez blancheflor\\ 
+		C il chans ne recoit pecheor\\ 
+		E nfer son chalenge imetroit\\
+		L a iriez biau fiuz tot droit\\ 
+		M inos thoas radamadus\\ 
+%		o raclamadus
+		C il sont iugeeur de lasus\\ 
+		E n enfer font les iugemenz\\ 
+		C il uous \canc{iu}\canc{ge}\canc{e}\canc{ur}{} metroi\tit{e}t as torm\tit{e}z\\
+%		Inizialmente il copista ha fatto un saut du meme au meme (cil-cil) con verso poco sopra e ha cominciato a scrivere Cil sont iugeeur, poi ha corretto sont con vous e ha cancellato con i puntini sotto iugeeur
+		L a ou est dido e bilis $\cdot$ \\
+%		alla fine del verso riempispazio
+		Q ui por amour fur\tit{e}t ocis\\ 
+		\et{} \PER{} enfer u\tit{o}t duel men\tit{a}t\\
+		\et{} leur druz en doulor \que rant\\ 
+		I lec les quierent \et{} \que rront\\ 
+%		Non sono sicura di ilec 
+		T ouz iours iames nes trouer\tit{o}t\\
+		B iau c\ier{h}{} fiuz or te reconforte\\ 
+		C ar ainz lauras uiure \que{} morte\\ 
+		G e cuit trouuer tel medecine\\
+		\PER{} quoi reuendra la meschine\\ 
+		E le est plourant uenue au roy\\ 
+		S ire fet ele ent\tit{e}t amoi\\
+		I e te requier por dieu\\ 
+		I e te requier por dieu le g\ra{n}t\\
+%		Sì, copia due volte la prima parte del verso 
+		Q uaies merci de ton enfant\\ 
+		I a se fust morz \quant{} ma\PER cui\\ 
+		A un grefe $\cdot$ mes trop \pre s fui\\
+		D es lors \que ie len ui garni\\ 
+		\Molt{} tost le grefe len toli\\ 
+		D ame fet il encor soufrez\\ 
+		C est duel leira vous le \er{u}rez\\ 
+		V oire fet ele \PAR{} morir\\ 
+		C ar il morra \PAR{} cest sofrir\\ 
+		D etouz enfanz nus mes nau\tit{o}s\\
+		D e cetui degre ocions\\ 
+		O r dira len en cest pais \\
+		\Que{} nous lauons degre ocis $\cdot$
+		\end{paginamanoscritto}
+	
+		\begin{paginamanoscritto}{6v}
+		D ame fet il quen uoulez uous\\ 
+		D irons li donc biau sire oi nous\\ 
+		L a mere sen depart errant\\
+		P\us{} retourne arriere alenfant
+		\lettrine[lines=3]{B}{iau} fiuz fet ele \PER{} engien\\ 
+		\PER{} le ton pere \et{} \PER{} le mien\\
+		feismes nous ce tombel ci $\cdot$\\ 
+		N est pas morte mes tot einsi\\ 
+		V oulions que tu loubliasses\\
+		\et{} que de ton parage espousasses\\
+		F ame $\cdot$ la fille daucun roy $\cdot$\\
+		Q ui ennourast \et{} nous \et{} toi $\cdot$ \\
+		\Molt{} nous fust bel \que{} Blan $\cdot$\\
+		N e donnasses auant tamor\\
+		P ource que crestienne estoit\\ 
+		P oure chose de bas estoit\\ 
+		E n autres terres lont menee\\ 
+		M archeanz qui lont achetee\\
+		F iuz fet ele por dieu merci\\ 
+		C ar einsi est con ie te di $\cdot$\\ 
+		L aisse ce duel nu me\er{n}{} mes\\ 
+		E n cest pais remaing en pes\\ 
+		D ame fet il dites uos uoir\\ 
+		F iuz tu le puez \molt{} tost ueoir $\cdot$\\
+		A tant la pierre a remuee\\
+		Q uant il ne la desouz trouuee\\ 
+		D iex rent graces \et{} sel mercie\\ 
+		Q uant il oit que uiue est samie\\ 
+		Q uant il uit ce dit que uiura\\ 
+		\et{} se diex plest encor laura\\
+		P uis se uante quil lira \que rre\\ 
+		I a ni ert en si estrange terre $\cdot$ \\
+		Q uil ne latruist puis reu\tit{e}dra\\
+		\et{} a grant ioie la menra
+		\lettrine[lines=2]{L}{a} ioie li fet oublier\\ 
+		Tout le trauail de lui tro\er{u}\\
+		S eingneur ne uos en\er{m}ueilliez\\ 
+		C ar qui damors est ioustisiez\\
+		N e cuide fere certement\\ 
+		D ont se \er{m}ueill\tit{e}t tote gent
+		
+		\columnbreak \resetlinenumber
+		
+		C est en calcide \et{} en platon\\ 
+		Q ua paines cuideroit nus h\tit{o}\\
+		Q uestre poist fet $\cdot$ \que{} fera\\
+		C il qui damours \con t\ra{i}nz sera\\
+		D e ce que uiue est fet g\ra{n}t ioie\\ 
+		\et{} dit li ne chaut qui \que{} loie\\ 
+		\Que{} pour neant sen peneroit\\ 
+		L i rois \que{} ia autre nauroit
+		\lettrine[lines=3]{E}{z} le uous au roy reuenu\\ 
+		Li rois liez \et{} ioianz enfu $\cdot$ \\
+		Quant ce oi \molt{} fu iriez\\ 
+		Q uil li demanda les congiez\\ 
+		D aler querre la damoisele\\
+		D ont il ne sauoit la nouuele\\ 
+%		Non capisco se il punto che è sotto a nouele serve a cancellare una lettera o se si trova lì per caso
+		N e ne set dire ne penser\\ 
+		O u il la doie querre aler\\
+		L e conseill blaume a la reyne\\ 
+		\PER{} quoi il uendi la meschine\\ 
+		M audit leure \que{} fu uendue\\ 
+		Q uant son fill \et{} li a \PER due\\ 
+		$\cdot$M$\cdot$ mars dargent por li d\tit{o}roit\\
+		\et{} quanquil en ot tot rendroit\\ 
+		S il la trouuoit mes n\tit{o}{} fera\\ 
+		V ueille ou non sen \con siurrera\\
+		F iuz dist li rois car re\\
+		P ere dist il por qu\tit{e}{} parlez\\
+		\con{} plus mon aler hasterez\\ 
+		\et{} moi \et{} lui plus tost raurez\\ 
+		L i peres resp\tit{o}t en plorant\\ 
+		P our le duel de son c\ier{h}{} enfant\\ 
+		Q uant remanoir fiuz ne uolez\\ 
+		D ites moi ou aler uolez\\ 
+		C ar uostre uolente ferai\\ 
+		\et{} \qua n \que{} faudra uos \que rrai\\ 
+		R iches pailes or \et{} argent\\ 
+		\et{} biaus cheuaus \et{} bele g\tit{e}t\\
+		S ire fet il ore escoutez\\ 
+		\Vostre{} merci \et{} si moez\\ 
+		C conme marcheanz la \que rrai\\ 
+%		Mi sembra che la C sia ripetuta due volte ma non si capisce bene 
+		\et{} $\cdot$vii$\cdot$ so\ier{m}s o moi m\tit{e}rai
+		\end{paginamanoscritto}
+	
+		\begin{paginamanoscritto}{7r}
+		L es deus chargiez dor \et dargent\\ 
+		\et{} de ueissiaux a mon talent\\ 
+		L etierz de deniers monneez\\ 
+		T ant que nous en auons assez $\cdot$\\
+		E na pres les $\cdot$ii$\cdot$ dechiers dras\\ 
+		D es meilleurs \que{} tu trouueras\\ 
+		L es $\cdot$ii$\cdot$ de pures sebelines\\ 
+		\et{} de beles pennes martrines\\ 
+		vii$\cdot$ homes ait aus $\cdot$vii$\cdot$ son\ier{m}s\\
+		\et{} auec moi trois escuiers $\cdot$\\
+		Q ui \nostre{} men\ier{g}{} porteront\\
+%		Non sono sicurissima della Q iniziale
+		\et{} noz cheuaus nos garderont\\ 
+		D e \vostre{} cham\er{b}lan uos proi\\ 
+		Q ue lenuoiez aue\que s moi $\cdot$\\ 
+		C ar bien set uendre \et{} ache\er{t}\\
+		\et{} au besoing \con seill don\er{n}\\
+		\PAR{} tout sera \nostre{} achesons\\ 
+		N ostre marchie quer\tit{a}t alons $\cdot$\\
+		E se nous lapoons rauoir\\ 
+		\PAR{} nul marchie de \nostre{} auoir\\ 
+		N ous en donrons \bien{} large\tit{m}t\\
+		P lus reuendrons hastiue\tit{m}t\\
+		L i enfes fenist sa reson $\cdot$ \\
+		\et{} li peres conme \pre udom $\cdot$\\ 
+		T retout li a appareillie\\ 
+		Q uant uint a prendre le \con gie\\ 
+		L i rois la coupe a demandee\\ 
+		Q ui por $\cdot$ blan $\cdot$ fu donnee
+		\lettrine[lines=3]{F}{iuz} fet il ceste porteras\\
+		Estre peut \que{} \PAR{} lui lauras\\ 
+		N ous lauons des \que{} fu uendue\\ 
+		D esus mer $\cdot$ Blan $\cdot$ ta drue $\cdot$ \\
+		L i rois li donne $\cdot$i$\cdot$ palefroi\\ 
+		Q ui siens estoit ole conroy $\cdot$ \\
+		D e lune part estoit toz blans\\ 
+		D e lautre rouge conme sans\\ 
+		D e lautre rouge \con me sans\\
+		M es cune teche auoit \er{u}meille\\ 
+		E l blanc du chief desus la h\tit{a}che\\
+		\et{} el \er{u}meill desus la hanche\\ 
+		Si rauoit une teche blanche
+		
+		\columnbreak \resetlinenumber
+		
+		S eur sele ot dun paile \molt{} c\ier{h}\\
+		O uuree fu \PAR{} eschequier\\ 
+		T oute la sele \et{} li arcon\\ 
+		S ont de la coste dun poisson\\ 
+		S a couleur est inde \et{} \er{u}meille\\ 
+		\PER{} nature ce est merueille\\ 
+		\et{} enz auoit entailleure\\ 
+		L i loreinz iert assis \PAR{} cure\\ 
+		L a cou\er{u}ture de la sele\\ 
+		E st dun brun paile de castele\\ 
+		T oute flouree a fill dorfrois\\ 
+		C ar tele la uouloit li rois\\ 
+		E striuieres i ot \et{} cengles\\ 
+		D esoie erent les \con trecengles\\ 
+		L aciees \er{m}ueilleusement\\
+		T outes les boucles s\tit{o}t darg\tit{e}t\\
+		L i estrief ualent $\cdot$i$\cdot$ chastel\\ 
+		D e fin or sont fet a neel\\ 
+		L i frains si fu bien fez \et{} c\ier{h}s\\
+		O nques meilleurs not cheua\ier{l}s\\
+		L a cheuece en est de fin or\\ 
+		L es pierres ualent $\cdot$i$\cdot$ tresor\\ 
+		Q ui es blans esmaus s\tit{t}{} assises\\ 
+		D eleus en leus \PAR{} entremises\\ 
+		N e uous puis pas ne neloit\\ 
+		R acon\er{t}{} con chaucune estoit\\ 
+		L i frains fu touz de lor despaigne\\ 
+		C e sachiez \molt{} en uaut lou\ra{u}igne\\ 
+		\et{} les pierres granz \er{u}tuz ont\\ 
+		Q ui toutes \pre cieuses sont\\ 
+		L es resnes de fin or estoient\\ 
+		N e cuit iames plus beles soi\tit{e}t\\
+		L i rois la a son fill baillie\\ 
+		\et{} il len a \molt{} mercie\\ 
+		\et{} la royne son annel\\ 
+		A mis el doit au iouu\tit{e}cel\\ 
+		F iuz fet ele gardez le \bien\\
+		T ant \con{} laurez ne dotez ri\tit{e}\\
+		F ers ne te porra entamer\\ 
+		N e feu ardoir ne enc\tit{o}brer\\
+		F iuz cest annel a tel poiss\tit{a}ce
+		\end{paginamanoscritto}
+
+
+		\begin{paginamanoscritto}{7v}
+		\Que{} bien idoiz auoir fiance\\
+%		sicuri che è Fiance con F? 
+		S aches que tant \con{} tu lauras\\ 
+		A riens que quieres ne faudras\\ 
+		I l prent lennel \et{} len \er{m}cie\\
+		\et{} dist quencor raura samie
+		\lettrine[lines=2]{A}{tant} a congie demande\\ 
+		Li rois li a plorant donne $\cdot$\\
+		A sa mere ra pris congie\\ 
+		\et{} ele la $\cdot$vii$\cdot$ foiz baisie\\ 
+		L a ueissiez andeus plorer\\ 
+		L eur poinz batre lor crins tirer\\ 
+		\et{} tel duel fere au departir\\ 
+		\con{} sil le ueissent morir\\ 
+		C ar mes nu cuidoi\tit{e}t ueoir\\ 
+		N on firent il tretout por uoir\\ 
+		A tant lor a dit en plorant\\ 
+		\con{} me cil qui pitie ot grant\\ 
+		L i damoisiaus floires uale\\ 
+		\et{} il lont a dieu conmande
+		\lettrine[lines=2]{E}{z} le uous hors de la cite\\ 
+		O ses sonmiers \bien{} arroute\\
+		I l \et{} ses cham\er{b}lans \con seill\tit{e}t\\
+		\et{} leur iournees appareill\tit{e}t\\
+		A u port uuelent \pre mier a\er{l}\\
+		O u blan $\cdot$ entra en mer\\ 
+		T ant sont ale la sont uenu\\ 
+		C hies $\cdot$i$\cdot$ bourgois \sont{} desc\tit{e}du\\
+		Q uant li cheual estable \sont\\
+%		Notiamo che prima mai aveva usato l'abbreviazione st per sont e adesso due volte a breve distanza e anche poco sotto
+		F ain \et{} auainne a plente \tit{o}t\\
+		\et{} cil a cui fu conmande\\ 
+		A us estaus el bourc \sont{} ale $\cdot$\\
+		I luec treuuent $\cdot$i$\cdot$ macecrier\\ 
+%		o ILUET
+		O u il achatent leur men\er{g}\\
+		\et{} pain \et{} uin en font porter\\ 
+		M oult aprestent riche sou\PER \\
+		M archeant dient \que il sont\\ 
+		P our cel mestier mer passer\tit{o}t\\
+		F loi $\cdot$ tiennent alor seignor\\ 
+		L auoir est siens nest mielor $\cdot$ \\
+		Q uant il furent asseure\\ 
+		\et{} le men\ier{g}{} ont apreste
+		
+		\columnbreak \resetlinenumber
+		
+		N apes font metre \et{} uont lauer\\ 
+		P uis si asistrent au souper\\ 
+		E n loste ot \pre udome \et{} uaillant\\
+		D e iouste soi assiet lenfant\\ 
+		I l lenneure \molt{} \et{} tient chier\\ 
+		\et{} semont souu\tit{e}t de men\ier{g}\\
+		L a table fu \bien{} marcheande\\ 
+		G rant plente iot de uiande\\ 
+		T res bien le seruent li seriant\\ 
+		V in leur donn\tit{e}t a lor talent\\ 
+		E n coupes dor en nes dargent\\ 
+		M etent bon uin \er{h}be piment\\ 
+		L i marcheant \ra{t}uaillie furent\\ 
+		A ssez mengierent \et{} pou burent\\
+		S ouuent dient por le bon uin\\ 
+		\Que{} il ont lostel \saint{} $\cdot$ martin\\ 
+		C il se deduient lieement\\ 
+		F loires a blan $\cdot$ entent\\ 
+		P our le bon uin pas ne loblie\\ 
+		S anz li ne prise riens sa uie $\cdot$\\
+		P our li souuent sentroblioit\\ 
+		\et{} \PAR fondement soupiroit\\ 
+		\et{} ne \pre noit garde a sa main\\ 
+		S e il \pre noit ou char ou pain $\cdot$\\
+		L ostesse la bien regarde\\ 
+		D u coute a son seignor boute\\ 
+		S ire fet ele auez ueu $\cdot$ \\
+%		Cose per riempire lo spazio
+		C est enfant \con sest ma\tit{i}tenu\\
+		C e men\ier{g}{} leisse por penser\\ 
+		S ouuent lai ueu soupirer\\ 
+		\PAR{} mon chief nest pas marche\tit{a}z\\
+		G entis hom est \et{} el \que ranz\\ 
+		D ont a lenfant a reison mis\\ 
+		S ire fet il \molt{} ies pensis\\ 
+		A cest men\ier{g}{} tai esgarde\\
+		P ou\canc{l}\canc{t}{} as mengie \et{} p\canc{o}\canc{u}{} \molt{} p\tit{e}se $\cdot$\\
+%		Il copista sbaglia e si corregge: prima aveva scritto Moult as mengie et pou pense, poi corregge Moulto con Pou, scriveno P sopra la M e cancellando LT. Poi cancella pou e lo sostituisce con molt, che è scritto alla fine del verso precedente
+		Q uanque as pris seroit le\ier{g}\\
+		A aquiter de cest men\ier{g}{} $\cdot$\\
+		A utretel uige lautre iour\\
+		D e damoisele blanch\char"02BC $\cdot$\\
+		E insi se nonma ele a moi $\cdot$
+		\end{paginamanoscritto}
+		
+		\begin{paginamanoscritto}{8r}
+		S i uous resemble \PER{} ma foi\\ 
+		B ien poez estre dun aage $\cdot$\\
+		\Molt{} uous resemble de uisage\\ 
+		E nsement au men\ier{g}{} pensoit\\
+		$\cdot$I$\cdot$ sien ami \molt{} regretoit\\ 
+		F loire cui amie ele estoit\\ 
+		P our cui tolir on la uendoit\\ 
+		\et{} pour samor estoit \molt{} mue\\ 
+		E le fu a cest port uendue $\cdot$\\
+		C il qui lacheterent disoient\\ 
+		Q uen babiloine la m\tit{e}roient\\ 
+		D e lamirant t\tit{a}t en auroi\tit{e}t\\
+		\Que{} a double i gaaigneroient
+		\lettrine[lines=3]{Q}{uant} il ot samie nonmer\\ 
+		\et{} delui certement \PAR ler\\ 
+		De la ioie si sesbahi $\cdot$\\
+		Q uil ne sot mot si abati\\ 
+		L e uin qui deuant li estoit\\ 
+		A $\cdot$i$\cdot$ coutel que il tenoit\\
+		L oste sescrie cest forfet\\ 
+		A mendez nous sera cest fet\\ 
+		C e est bien droiz ce dient tuit\\ 
+		C ar liez en sont pour le deduit\\ 
+		F loires une coupe dor fin\\ 
+		E mplir a fete de bon uin $\cdot$\\
+		T ouz liez a la dame latent\\ 
+		D ame ceste coupe uos rent\\ 
+		V ostre soit \et{} du uin beuez\\ 
+		\et{} cui uous plera en donnez\\
+		P ource \que{} mauez dit nouuele\\ 
+		D e blan$\cdot$ la damoisele\\ 
+		P our lui ert ce \que{} ie pensoie\\ 
+		A ce men\ier{g}{} \et{} soupiroie $\cdot$ \\
+		T out pour ice \que{} ne sauoie\\ 
+		Q uel \PAR t querre ie la deuoie\\ 
+		E le la prent si len mercie\\ 
+		\et{} prie dieu \que{} il samie\\ 
+		Q uil uet querre puisse trou\er{u}\\
+		\et{} a grant ioie ramener
+		\lettrine[lines=1]{D}{ist} quil ira en babyloine
+		
+		\columnbreak \resetlinenumber
+		
+		S e il auant ce na essoine $\cdot$\\ 
+		A pres dist li uins espanduz\\ 
+		S eingneur est droiz \que{} soit r\tit{e}duz\\
+		T ant en fetes sor moi uenir\\
+		\con{} me il uous uendra aplesir\\ 
+		A tant es quatre pauton\ier{n}s\\
+		Q uen aportent $\cdot$iiii$\cdot$ setiers\\ 
+		P uis en seruent \molt{} larg\\
+		O les hennas dor ou dargent\\
+		F loires a \pre merains beu\\
+		A loste la apres tendu $\cdot$\\
+		\et{} cil autre \PAR{} la meison $\cdot$\\
+		D u uin boiuent tuit aband\tit{o}\\
+		L e soir se pot touz en iurer\\
+		Q ui la fu sil sen uoult pener $\cdot$\\
+		L i plus poures se tient \molt{} riche\\ 
+		\et{} de hardement \molt{} sa fiche\\ 
+		C il se deduient lieement\\ 
+		A tant es uous torne le uent\\ 
+		L i iours est ia toz au esprez\\ 
+		\et{} li froiz touz as porz m\tit{o}tez\\
+		C e dient li mestre des nes\\ 
+		D e uent auront toz pla\tit{i}s lor tres\\ 
+		L onguement seiorne i ont\\ 
+		\et{} du passer desirrant sont\\ 
+		\et{} quant li uenz fu trespassez\\ 
+		\et{} rapesiez fu li orez\\ 
+		D ont font crier li not\tit{o}nier\\ 
+		\PER{} la uile quaill\tit{e}t char\ier{g}{} $\cdot$\\
+		C il qui en babiloine iront\\ 
+		\et{} es terres qui de la sont\\ 
+		F loires loi \molt{} en est liez\\ 
+		D e laler sest appareilliez\\ 
+		Q uant son conroi ot aquite\\ 
+		A son oste a du sien donne\\ 
+		P uis prent a son loste \con gie\\ 
+		A la nef uient si a chargie\\ 
+		S on notonnier a bien prie\\ 
+		\et{} il a bien otroie\\ 
+		Q uaice port arriuera
+		\end{paginamanoscritto}
+	
+		\begin{paginamanoscritto}{8v}
+		O u il plus tost uenir porra $\cdot$ \\
+		\et{} il respont au notonnier $\cdot$\\
+		I e uueill aler pour gaaig\er{n}\\
+		E n babyloine la cite\\ 
+		P ieca con ma dit \et{} conte\\ 
+		\Que{} des ice iour en $\cdot$i$\cdot$ mois\\ 
+		A ssemblee iaura de rois $\cdot$\\
+		Q ui de lamirant \er{t}res tien\tit{e}t\\
+		\et{} pour ice a sa court uien\tit{e}t\\
+		A une feste quil seut fere\\ 
+		S e ie la me pooie trere $\cdot$\\
+		D e mon auoir tost i u\tit{e}droie\\ 
+		\et{} cuit que gi gaaingneroie\\
+		A uuent quil ont \et{} a lair cler\\ 
+		S e sont de terre empo\tit{i}t en \er{m}\\
+		L eur tres ont touz enhaut sachiez\\ 
+		\et{} les autres engins dreciez\\ 
+		L i uenz siprent quel fet errer\\ 
+		O re est floires en haute mer\\ 
+		O n la nef ot mis tel \con roi $\cdot$\\
+		Q ui deust soufire a $\cdot$i$\cdot$ roy\\ 
+		viii$\cdot$ iours pleniers \PAR mer erra $\cdot$\\
+		\Que{} nule terre ne trouua\\ 
+		A u nueme ior sont arriue\\ 
+		S ouz bauduc une g\ra{n}t cite\\ 
+		Q ui siet seur une roche bise\\ 
+		D eseur le port en haut assise\\ 
+		D iluec puet en \quant{} il fet cler\\ 
+		C ent liues loing ueoir en \er{m}
+		\lettrine[lines=3]{B}{ien} sot tenir li notonniers\\
+		A la cite les droiz sentiers\\ 
+		Cest li porz dont il le requist\\ 
+%		REQUIST non sembra proprio una E ma forse solo perché non si vede bene il trattino che la distingue da una O 
+		\et{} il len fant tot droit imist\\ 
+		D iluec porra en $\cdot$iiij$\cdot$ iours\\
+		D iceus diuer toz les pl\us{} cors\\ 
+		E n babyloine o ses so\ier{m}s\\
+		V enir seilna destorbiers\\ 
+		S on loier quiert li not\tit{o}niers\\ 
+		F loi $\cdot$ li done uolentiers\\ 
+		$\cdot$xx$\cdot$ mars dorfin \et{} xx$\cdot$ darg\tit{e}t
+		
+		\columnbreak \resetlinenumber
+		
+		L i fet donner \molt{} lieement\\ 
+		Q uauis li fu quen paradis\\ 
+		L eust mis \quant{} iert ou pais\\ 
+		\et{} samie cuide trouuer\\ 
+		Q ueil quiert \PAR{} \er{t}re \et{} \PAR{} mer\\ 
+		O ste sont des nes li trousel\\ 
+		D u rechar\ier{g}{} sont \molt{} isnel\\ 
+		\et{} sont uenu a la cite\\ 
+		C hies $\cdot$i$\cdot$ bourgois s\tit{o}t \er{h}\er{b}ge\\
+		Q ui riches ert \et{} alose $\cdot$\\
+		N otonnier iert \et{} marcheanz\\
+		A u port auoit $\cdot$ii$\cdot$ nes \bien{} g\ra{n}z\\
+		E n quoi son marche demenoit\\ 
+		Q uant mestier li ert mer passoit\\ 
+		E n une decez nes passerent\\ 
+		L i marcheant qui acheterent\\ 
+		B lanch\char"02BC{} que floires \que roit\\ 
+		P our qui einsi dolenz estoit\\ 
+		\et{} en sa meison la nuit iurent\\ 
+		Q uant il fors de mer issu fur\tit{e}t\\
+		\PAR{} celui cuit querra nouuele\\
+		F loires iluec de la pucele
+		\lettrine[lines=2]{L}{i} cham\er{b}lans ot les cheuax\\ 
+		Deschargiez deleur g\ra{n}t trosiax\\
+		S es fist establer aaisier\\ 
+		\et{} de litiere \et{} de men\ier{g}\\
+%		Cos'è questa macchia? VEDERE DAL VIVO
+		S eingneur en cel ostel trouer\tit{e}t\\
+		Q uanquil uou drent si lacheter\tit{e}t\\
+		F ain \et{} auaine \et{} \molt{} bons uins\\
+		C har salee fresche \et{} poucins\\ 
+		L eur mengier \tit{o}t fet \molt{} has\er{t}\\
+		C ar trauaillie \sont{} de la \er{m}\\
+		L i porz estoit alamirail\\ 
+		M aint home iot paine \et{} \ra{t}uail\\ 
+		O u soit adroit ou soit atort\\ 
+		T out li estuet don\er{n}{} au port\\ 
+%		Non sono sicura della I di LI
+		\et{} rendre au \pre uost lor auoir\\ 
+		\et{} puis iurer \qui l dir\tit{o}t uoir\\ 
+		Q uant cel auoir orent rendu\\ 
+		\et{} leur men\ier{g}{} apreste fu $\cdot$
+		
+		\end{paginamanoscritto}
+	
+		\begin{paginamanoscritto}{9r}
+		L euent lor mains si sont assis\\ 
+		E l plus biau leu ont floire mis\\ 
+		I l ont a mengier richement\\ 
+		S i mengierent \molt{} \canc{ri}\canc{ch}{} liee\tit{m}t\\
+		M es $\cdot$ floires petit imenia\\ 
+		P our Blan $\cdot$ ou il \canc{i} pensa\\
+		L i ostes la aparceu\\ 
+		N en est pas liez \quant{} la ueu\\ 
+		S ire fet il ce mest auis\\ 
+		P our \vostre{} auoir estes pensis\\ 
+		P our la coustume \que{} uoi tel\\
+%		uoi? o rioi? 
+		F loi $\cdot$ li dist sire cest el $\cdot$\\
+		L i ostes dist tout autretel\\ 
+		V ige lautrier en cest hostel\\ 
+		Q uil auoit une g\ra{n}t c\tit{o}paigne\\
+		D e marcheanz qui \sont{} despaigne\\ 
+		A menai \PER{} mer a cest port\\ 
+		C e mest auis si le recort\\ 
+		V ne pucele o eus auoit\\ 
+		Q ui ensement se \con tenoit\\ 
+		G e loi nomner Blan $\cdot$\\
+		E n ma nef mena g\ra{n}t dolor $\cdot$\\
+		T out einsi au men\ier{g}{} p\tit{e}soit\\ 
+		\et{} $\cdot$i$\cdot$ sien ami regretoit\\ 
+		F loi $\cdot$ est liez de la nouuele\\ 
+		P uis dist que deuint la pucele\\ 
+		L i hostes dist quant sen alerent\\ 
+		E n babyloine len menerent\\ 
+		F loires li donne $\cdot$i$\cdot$ uair m\tit{a}tel\\
+		\et{} $\cdot$i$\cdot$ hennap dor \molt{} fu bel\\ 
+		S ire ce uueill \que{} uous aiez\\ 
+		\et{} Blan $\cdot$ gre en sachiez\\ 
+		C ar ie sui meuz por li \que rre\\ 
+		E mblee me fu en ma \er{t}re $\cdot$\\
+		L ostes li dist \et{} len mercie\\ 
+		D iex uous rende la \vostre{} amie
+		\lettrine[lines=2]{Q}{uant} du men\ier{g}{} sont sofisant\\ 
+		Les napes ostent li seriant\\ 
+		D ont font les liz appareil\er{l}\\
+		L assez sont si se uont couc\ier{h}
+		
+		\columnbreak \resetlinenumber
+		
+		Q uant flor dort \et{} il sonmeille\\ 
+		C eli est uis \que{} il conseille $\cdot$\\
+		O blanchefl\char"02BC{} sa douce amie\\
+		\Molt{} li plesoit i cele uie $\cdot$\\
+		I l dormi mes ce fu petit\\
+		A u matinet \quant{} le ior uit\\ 
+		S es compaignons a esueilliez\\ 
+		\et{} \quant{} ce fu appareilliez $\cdot$\\
+		E l droit chemin en sont entre\\ 
+		D e babyloine la cite $\cdot$\\
+		C ele nuit a $\cdot$i$\cdot$ hostel iurent\\ 
+		O u il \molt{} bien \er{h}\er{b}gie furent\\ 
+		\et{} el demain tres bi\tit{e}{} matin\\ 
+		S e remetent en lor chemin\\ 
+		L a nuit se resont \er{h}bergie\\ 
+		A une uile ou ot marchie\\ 
+		O u il oient de li parler\\ 
+		\PAR{} iluec la uit on passer\\ 
+		A u tierz iour deuant la uesprer\\ 
+		\PER{} uindrent a $\cdot$i$\cdot$ braz de mer\\ 
+		F relle le nonment ou pais\\ 
+		D e lautre \PAR t est \canc{o}\canc{u}{} \canc{p}\canc{a}\canc{i}\canc{s}{} m\tit{o}felix\\
+		V ns chastiaus riches ou manoit\\ 
+		C il qui la gent outre passoit\\ 
+		I l ni auoit planches ne ponz\\ 
+		C ar trop ert roides \et{} \PER fonz\\ 
+		M es ala riue $\cdot$i$\cdot$ cor auoit\\ 
+		Q ui a $\cdot$i$\cdot$ pel penduz estoit\\ 
+		L i uenant a celui tornoi\tit{e}t\\
+		Q ui le notonnier apeloient\\ 
+		I deuls le corna \et{} cil lot\\ 
+		A aus en uint plus tost \qui l pot\\ 
+		L i mestres sist en son batel\\ 
+		O soi cueilli le damoisel\\ 
+		\et{} ses serianz li notonnier\\ 
+		E l chalant \sont{} mis li son\ier{m}
+		\lettrine[lines=2]{A}{tant} conmenc\tit{e}t a na\ier{g}\\
+		\et{} marcheant \et{} noton\ier{n}\\
+		L e mestre a esgarde lenfant\\
+		F rans hons semble estre \PAR{} s\tit{e}bl\tit{a}t $\cdot$ 
+		\end{paginamanoscritto}
+	
+		\begin{paginamanoscritto}{9v}
+		D emanda li conme alez uous\\
+		I l li respont nu ueez uous\\
+		A babyloine uueill aler\\ 
+		\con{} marcheanz pour acheter $\cdot$\\
+		\et{} pour uendre cez mi\tit{e}s trosiax\\
+		\con{} uous ueez \et{} bons \et{} biaux $\cdot$\\
+		S en cest chastel meson auez\\ 
+		A nuit mes car nous hostelez\\ 
+		S ire dist il \PAR{} foi si ai \\
+		A nuit mes uous \er{h}bergerai\\ 
+		M es biau sire por cel disoie\\ 
+		\Que{} morne \et{} pensis uos ueoie\\
+		\et{} tout ense\tit{m}t ui ge oan\\
+		N a pas encore demi an$\cdot$\\
+		C eanz une pucele entrer\\ 
+		\et{} entel maniere penser\\ 
+		\PAR{} ma foi uous li resemblez\\
+		N e sai se li apartenez
+		\lettrine[lines=2]{Q}{uant} ce oi le chief dreca\\
+		Sire fet il ou en ala $\cdot$\\
+		E n babyloine fu menee\\ 
+		L i amiranz la achetee\\ 
+		T out li a noie \et{} cele\\ 
+		L a nuit o lui sont \er{h}berge\\
+		A u matin \quant{} fu esclerie\\ 
+		A son hoste rapris c\tit{o}gie\\
+		M es $\cdot$c$\cdot$ soulz auant li dona\\ 
+		\et{} en apres \molt{} li proia\\ 
+		\Que{} sil en babyloine eust\\ 
+		A mi qui aidier li peust\\ 
+		\Que{} \PAR{} enseignes li mandast\\
+		Q ua son besoing le \con seillast
+		\lettrine[lines=3]{S}{ire} fet il einz \que{} ueingnoiz\\ 
+		En babyloine $\cdot$ trouueroiz\\ 
+		I $\cdot$ flot \molt{} le \et{} \molt{} \PAR font\\
+		Q uant uous uendroiz desor lep\tit{o}t\\
+		D ont trouuerez le ponton\ier{n}\\
+		M es compainz est si ma \molt{} c\ier{h}\\
+		D e babyloine est riches h\tit{o}\\
+		G rant tour ia \et{} g\ra{n}t meson
+		
+		\columnbreak \resetlinenumber
+		
+		D ecez ii $\cdot$ ponz est mes \con painz\\ 
+		\PAR{} mi \PAR tons toz noz gaains\\
+		C est mien annel li porterez\\ 
+		\et{} de moie part li direz\\ 
+		Q uil uous \con seult \con mielz porra\\ 
+		G e cuit quil uous \er{h}bergera\\ 
+		T out einsi se sont de\PAR ti\\ 
+		A u pont uindr\tit{e}t a\tit{i}z le midi\\
+		L e pont passent soz $\cdot$i$\cdot$ aube\\
+		Q uen ot au chief du p\tit{o}t plante\\ 
+		L e pontonnier treuuent soz larbre\\ 
+		S us $\cdot$i$\cdot$ \PER ron qui ert de marbre\\ 
+		B el honme iot \et{} bien uestu\\ 
+		\pre{} udom leur pert \quant{} l\tit{o}t ueu\\ 
+		I a au pont nus h\tit{o}{} ne pasast\\ 
+		Q uatre deniers ne li donast\\ 
+		\et{} quatre apres p\OR{} son cheual\\ 
+		F loi $\cdot$ salue le uassal\\ 
+		D e touz ses diex la salue\\ 
+		\et{} puis li a lennel donne\\ 
+		E nseingnes de son \con paign\tit{o}\\
+		Q uil le \er{h}bert en sa meison\\ 
+		\et{} a son besoing le \con selt\\ 
+		S i conme il samor auoir uelt\\ 
+		C il a lennel bien \con neu\\ 
+		R ecut le \et{} \molt{} lie enfu $\cdot$ \\
+		L e sien annel li a baillie\\ 
+		A sa fame la enuoie\\ 
+		\Que{} bien le \er{h}bert por samor\\ 
+		\et{} puis li amoustre sa\canc{m}{} tor\\ 
+		T out droit est a lostel uenuz\\
+		\PER{} lennel fu bien receuz\\
+		D ont se \er{h}bergent liee\tit{m}t\\
+		E stables treuuent atalent
+		\lettrine[lines=2]{O}{r}e\textsuperscript{st}{} floires en la cite\\ 
+		\Que{} il auoit tant desirre\\ 
+		\er{h}{} bergiez chies le pont\tit{o}nier\\ 
+		D e conseill a \molt{} g\ra{n}t mes\ier{t}\\
+		C ar ia soit ce que uenuz soit\\ 
+		L a ou il desirre auoit
+		\end{paginamanoscritto}
+	
+		\begin{paginamanoscritto}{10r}
+		I l ne set ne conseill n\tit{e}{} a\\
+		\con{} faitement se maint\tit{e}ra\\
+		S auoir se met en son corage\\ 
+		Q uili rabembre son \PAR age\\ 
+		D ist il quil erre folement\\ 
+		F et il tu ne \con nois la gent\\ 
+		F loi $\cdot$ ton conseill cui diras\\ 
+		\con{} \tit{m}t euures \et{} \que{} quis as\\
+		S e te descueures foux seras\\ 
+		C ar soit a certes ou agas\\ 
+		S aucuns a lamirant uenoit\\ 
+		\et{} ta folie li contoit\\ 
+		S eil uouloit toi porroit \pre ndre\\ 
+		\et{} apres ice fere pendre $\cdot$\\
+		F ai bien arriere ten renua $\cdot$\\
+		T es peres fame te donra $\cdot$\\
+		D u mielz de trestout son regne\\ 
+		\et{} de \molt{} riche \PAR ente\\ 
+		A mours respont ore oi folie\\ 
+		D u retourner ia sanz tamie\\ 
+		D ont ne uenis tu por li \que rre $\cdot$\\
+		S anz li uens aler en ta \er{t}re\\
+		D ont ne te membre de lautrier\\ 
+		D u grant grefe de ton grefier\\ 
+		P our li ocirre te uousis\\ 
+		O r penses ia a ton pais $\cdot$\\
+		\et{} se tu sans li iestoies\\ 
+		V ousisses ou non reu\tit{e}roies\\
+		P orroies tu dont sanz li uiure\\
+		Q uant le pensas \canc{t}oi t\canc{i}en\canc{g}\\
+		T oi tieng pour yure\\
+		P our lor del mont\\ 
+		N epour lauoir $\cdot$ \\
+%		Cose per riempire il vuoto 
+		N e porroies sanz li auoir\\ 
+		I oie $\cdot$ remaing si la \er{u}ras\\
+		P uet cel estre si l\tit{e}{} m\tit{e}ras\\
+		N est pas legiere por gar\er{d}\\
+		L a beste qui se uelt emb\er{l}\\
+		S ele te uoit engin \que rra\\ 
+		S ele puet qua toi \PAR lera $\cdot$
+		
+		\columnbreak \resetlinenumber
+		
+		C ar qui ainme ce sai ge bien\\
+%		ainme? 
+		E ngingneus est sor tote rien $\cdot$\\
+		L i uileins dit en \molt{} pou deure\\
+		A cui dieu plest \molt{} \bien{} labeure\\
+		I tel bataille en lui auoit\\ 
+		A mours \et{} \molt{} le contraignoit
+		\lettrine[lines=3]{A}{tant} es uous loste uenir\\ 
+		Quant triste \et{} p\tit{e}sis la ueu\\ 
+		Franchement la mis a reson\\ 
+		D amoisiaux sire gentix h\tit{o}{} $\cdot$\\
+		E stes uous de rien coreciez\\ 
+		D ont nestes uous \bien{} \er{h}bergiez\\ 
+		S eriens ueez qui u\us{} desplese\\
+		A mendez iert se ien ai ese $\cdot$\\
+		S ire fet il uous dites bien\\ 
+		\Vostre{} merci mes nule rien\\ 
+		D endroit lostel ne me desplest\\ 
+		A damedieu pri quil me lest\\ 
+		B iau sire a uos \er{g}redonner\\
+		\et{} lostage \et{} le biau \PAR ler\\ 
+		S ire fet il ie sui pensis\\ 
+		D e mon marchie \que{} ie ai quis\\ 
+		C e que ie quis criem \que{} ne truisse\\
+		\et{} se iel truis quauoir nel puisse\\ 
+		L ihostes fu \molt{} gentix on\\
+		S ire fet il or mangeron\\ 
+		A pres seie puis \et{} ie sai\\ 
+		V olentiers uous \con seillerai\\ 
+		A tant leuent si u\tit{o}t men\ier{g}\\
+		L ostes apele sa moillier\\ 
+		E ntre eus deus ont lenf\tit{a}t assis\\ 
+		L ostes daires \et{} licoris\\
+		\Molt{} le font seruir riche\tit{m}t\\
+		A ueissiaux dorfin \et{} darg\tit{e}t\\
+		C ler uin $\cdot$ \et{} piment \et{} clare\\ 
+		O rent ilec agrant plente\\ 
+		A ce men\ier{g}{} ot grant foison\\
+		D e diuers mes de uenoison\\ 
+		G rues \et{} gentes \et{} herons\\ 
+		\PER{} driz \et{} cines \et{} poons $\cdot$
+%		cines? 
+		\end{paginamanoscritto}
+	
+		\begin{paginamanoscritto}{10v}
+		T out enuiron a remanant\\
+		O rent li petit \et{} li grant\\ 
+		\et{} puis fet aporter\\ 
+		L i hostes daires \PAR{} deduit\\
+		P omes garnates poires fies\\
+		\et{} puis amandes \et{} alies\\ 
+		D e touz fruiz orent a foison\\ 
+		D u meilleur que trou\er{u}{} pot on\\
+		P esches chasteignes car plente\\ 
+		A de touz fruiz en la cite $\cdot$\\
+		D u fruit m\tit{e}iuent liee\tit{m}t\\
+		A pres boiuent du uin souu\tit{e}t\\
+		F loires a la coupe esgardee\\
+		Q ui por Blan $\cdot$ fu donnee\\
+		Q ui deuant li ert toute pla\tit{i}ne\\
+		D e plus cler uin \que{} nest f\tit{o}taine\\
+		H elaine iest si con paris\\ 
+		L a tient \PER{} la main ses amis\\
+		E n les garder quil fet lymage\\ 
+		A mours alume son corage\\
+		A mours li dist aies enuie\\ 
+		C i en mainne paris samie\\
+		H e \char"F161{} diex uerrai ge ia le ior\\
+		\Que{} si enmenrai $\cdot$ Blan $\cdot$
+		\lettrine[lines=2]{D}{iua} floires apres men\ier{g}\\
+		Te doit tes hostes \con seil\ier{l}\\
+		L ilons men\ier{g}{} \molt{} la greue\\
+		L a dame la \bien{} esgarde $\cdot$\\
+		S et que en lui a g\ra{n}t estrif\\
+		Q uant si le uoit morne \et{} p\tit{e}sif\\
+		A ual la face clere \et{} tendre\\
+		L es lermes uoit des ielz desc\tit{e}dre\\
+		P itie len prent si la moustre\\ 
+		A son seingnor tout en serre\\ 
+		L es napes fet oster des dois\\ 
+		T uit sen lieuent mes \que{} eus $\cdot$iii$\cdot$\\
+		P uis li a dit damoisiax sire\\ 
+		S e uous corroz ne ire\\ 
+		P ourquoi pensez dites le moi $\cdot$\\
+		G e uous conseillerai \PAR{} foi
+		
+		\columnbreak \resetlinenumber
+		
+		V ostre estre ne me celer pas\\ 
+		M oi semble \molt{} que ce soit gas\\
+		\Que{} uoz dras uendoiz a detail\\ 
+		D autre marchie auez trauaill\\
+		S ire fet licoris \PAR{} foi\\ 
+		C e mest auis \quant{} ie le uoi $\cdot$\\
+		\Que{} ce soit blan $\cdot$ la bele\\
+		I e cuit \que le est sa suer iumele\\
+		T el uis tel cors \et{} tel semblant\\
+		\con{} me ele a uoi encest enfant\\ 
+		B ien uoi quil s\tit{o}t procha\tit{i}{} \PAR ent\\ 
+		A u uis \et{} au contenement\\ 
+		E le fu $\cdot$xv$\cdot$ iours ceanz\\ 
+		\Molt{} feisoit granz dolosemenz\\ 
+		F loire $\cdot$ son ami regretoit\\
+		\et{} nuit \et{} iour por lui ploroit
+		\lettrine[lines=3]{Q}{uant} ele de ceanz torna\\
+		\et{} li amiranz lacheta $\cdot$\\
+		Grant duel en fist ceanz ge lui\\
+		Q uant flo $\cdot$ lot si sesbahi\\
+		\et{} dist dame en penser ere\\
+		E le est masuer ie sui son frere\\ 
+		A mis fet daires ne doutez\\ 
+		M es \PAR{} le uoir uous en passez\\
+		T ant con uous est uous lesauez\\ 
+		M es ce sachiez con foux errez\\ 
+		S ire fet il por dieu \er{m}ci\\ 
+		F iuz sui de roi ie uous afi\\ 
+		\et{} Blanch\char"02BC$\cdot$ si est mamie $\cdot$\\
+		E mblee me fu \PAR{} enuie\\
+		P our lui sui ge en cez regnez\\
+		\Molt{} entrepris \et{} esgarez\\
+		R iches hom sui dor \et{} dargent\\
+		S i uous en donrai large\tit{m}t $\cdot$\\
+		S e decest plet me conseilliez\\ 
+		B iau sire chiers toz sui iugiez\\
+		C e est la fins $\cdot$ ou ie laurai\\ 
+		O u por samor de duel morrai\\
+		E nfes dist daires cert domage\\ 
+		S e uous morez por tel folage 
+		\end{paginamanoscritto}
+		\begin{paginamanoscritto}{11r}
+		D e ce ne mos ge pas uanter\\
+		Q ue ien sache conseill don\er{n}\\
+		L e mielz que ie sache en orrez\\
+		S e uous ice faire uoulez\\ 
+		B ien sai que uous n\tit{e}{} ferez mie\\ 
+		A incois \PER droiz ce cuit la uie\\
+		C ar se lamirant ot ce dire\\ 
+		V ous serez liurez a martire\\
+		\sost[marg]{\canc{S}}{N} a si riche home en cest pais\\
+%		Aveva prima scritto S (probabilmente sbagliandosi con il v. successivo), poi l'ha espunta e a lato sx ha scritto N 
+		S autretel plet auoit empris\\ 
+		\Que{} \PAR{} force ne par auoir $\cdot$ \\
+		I a la reust si con gespoir\\ 
+		E ngin ne nul enchante\tit{m}t\\
+		N e ualent au rauoir neant\\ 
+		S e tretoutes les genz del m\tit{o}t\\
+		Q ui onques furent ne or sont\\ 
+		\PAR{} force tolir la uoloient\\ 
+		A lamirant tost ifaudroient\\ 
+		L i amiranz a sa ioustise\\ 
+		S eur cent \et{} $\cdot$l$\cdot$ rois mise\\ 
+		S eilles mande en babyloine\\ 
+		I l i uendront sanz nule essoine\\ 
+		B abiloine si con ie pens\\ 
+		D ure xx$\cdot$ liues tout dun sens \\
+		L i murs qui la clot nest pas bas\\ 
+		E nuiron est fet acompas\\ 
+		L i murs est fez de tel mor\ier{t}\\
+		Q uil ne doute piquois da\ier{c}\\
+		T rois toises a de terre haut\\ 
+		D e nule \PAR t ne crient asaut\\ 
+		E nz el mur ferment \canc{v}\canc{ii}\\
+		S ept uinz portes $\cdot$\\
+		T outes desus larges \et{} fortes\\ 
+		A des iest la foire plainne\\ 
+		T ouz les viii$\cdot$ iours de la \\
+		S emainne $\cdot$\\
+%		Cosi per riempire spazio
+		E n babyloine ca dedenz \\
+		A bien de tours plus de vii $\cdot$ cenz
+		
+		\columnbreak \resetlinenumber
+		
+		 O u estont li baron chase\\ 
+		 C eles enforcent la cite\\ 
+		 L a plus feble ne la menor\\ 
+		 N e prendroit lost lem\PER eor\\
+		 Q ui de rome est sire $\cdot$ en xv$\cdot$ anz\\ 
+		 T outes sont \molt{} larges \et{} g\ra{n}z\\
+		 \PAR{} force nus h\tit{o}{} ne \PAR{} \er{g}re\\
+		 B abiloine ne puet \con \que rre\\ 
+		 C ontre engin rest si \bien\\
+		 D e nule \PAR t nen doute mie\\
+		 E l mileu de ceste cite\\ 
+		 A une tor dantiquite\\ 
+		 T oute de noirs carriax de \ra{m}rbre\\
+		 C ou\er{u}te auoute tot s\tit{a}z arbre\\ 
+		 H ourde est amont \con{} cloc\ier{h}\\
+		 L icoupiaus desus est \molt{} c\ier{h}\\
+		 L ongue $\cdot$l$\cdot$ piez laguille\\ 
+		 D u meillor or qui soit enpuille\\ 
+		 \et{} el pommel qui est desus\\
+		 A bien $\cdot$c$\cdot$ mars darg\tit{e}t ou pl\us $\cdot$\\
+		 S eur ce coupel a uoire\tit{m}t\\
+		 $\cdot$I$\cdot$ escharboucle qui resplent\\ 
+		 A ssis iest \PAR{} g\ra{n}t conseill\\ 
+		 La nuit reluit conme soleill\\ 
+		 N estuet \PAR{} nuit a nul garcon\\ 
+		 P orter chandele ne brandon\\ 
+		 S e\chevalier{} ne marcheant\\
+		 N autre home lor marcheant\\ 
+		 \PAR{} nuit uienent ala cite\\ 
+		 I a ne porront estre esgare\\ 
+		 C ar soit en terre soit en mer\\ 
+		 D e nule \PAR t nestuet dou\er{t}\\
+		 Q uant de xx$\cdot$ liues la uerra\\ 
+		 A une \pre s li semblera $\cdot$\\
+		 E n cel tour a trois estages\\ 
+		 C il qui les fist \molt{} \PAR{} fu sages\\
+		 T uit li piler de marbre sont\\ 
+		 N esun soustene\tit{m}t n\tit{e}{} ont
+		\end{paginamanoscritto}
+		\begin{paginamanoscritto}{11v}
+		M es que li uns par si g\ra{n}t sen\\
+		S oustient la tor san[z] nul ah\tit{a}\\
+		C il pilers sourt del fonde\tit{m}t\\
+		I usqua laguille am\tit{o}t sest\tit{e}t\\
+		D e marbre blanc est \con{} cristax\\
+		D edenz est bien fez uns chauax\\
+		\PAR{} quoi sus monte une fonta\tit{i}ne\\
+		D ont leue est froide clere \et{} sa\tit{i}ne\\
+		D roit monte amont\\
+		E l tierz estage\\ 
+		\Molt{} tien lengineor a sage\\ 
+		Q ui fist amont leue tor\er{n}\\
+		\PAR{} une coste dun piler\\
+		S i ques estages sus rem\tit{e}t\\
+		E n $\cdot$i$\cdot$ metal gente\tit{m}t p\tit{e}t\\
+		D ont les puceles qui isont\\ 
+		L euent lor mains \quant{} mes\ier{t}{} \tit{o}t\\
+		E n la tour v\xsuper{i}\xsuper{i}{} chambres a\\
+		L a fontainne \PAR{} toutes ua $\cdot$\\
+		H om qui la est ia naura mal\\ 
+		L i piler \sont{} tuit de cristal\\ 
+		\et{} de platan la cou\er{u}ture\\
+		I $\cdot$ arbre chier qui toz iors d\OR e\\
+		\et{} de mirra \et{} de benus\\
+		S ont les fenestres toz li pl\us $\cdot$\\
+		C e fist on \que rre o g\ra{n}t trauail\\ 
+		P our metre en la tor lamirail\\ 
+		C ar la ne sont serp\tit{e}t ne gui\esuper{u}\\
+		N enus maus uers \\
+		S i ni puet uiure $\cdot$\\
+		\Molt{} puet aprendre descrit\OR e\\
+		Q ui uelt entendre a la pa\tit{i}ture\\ 
+		L e fet i sont des ancesors\\ 
+		D es proeres \et{} des estors\\ 
+		E n chaucune a une pucele\\ 
+		A lamirant cortoise \et{} bele\\
+		T ele \con{} li uient a plesir\\ 
+		L a se fet \bien{} \et{} bel seruir
+		
+		\columnbreak \resetlinenumber
+		
+		D e lun estage en lautre u\tit{o}t\\
+		\PAR{} les degrez qui fez i sont\\ 
+		E l maien estage a $\cdot$i$\cdot$ huis\\
+		T el ne uit hom $\cdot$ ne ainz nep\us{} $\cdot$\\
+		\PAR{} celui uet on \con treual\\ 
+		D usquen la chambre lamiral\\ 
+		\PAR{} icel\canc{e}{} huis uiennent\\
+		L es puceles \que{} il semont\\ 
+		Q ui doiuent lamirant seruir\\
+		E insi \con li uient a plesir
+		\lettrine[lines=2]{E}{n} la tour a v\xsuper{i}\xsuper{i}{} puceles\\
+		De grant \PAR age \et{} for\tit{m}t beles\\
+		P ource quil sont les damoiseles\\ 
+		Si a non la tour des puceles\\ 
+		D e toutes celes qui isont\\ 
+		L es $\cdot$ii$\cdot$ \PAR z $\cdot$i$\cdot$ seruice font\\
+		L amirant leur fist \con man\er{d}\\
+		Q ua lui soient a son leuer\\ 
+		I l le seruent a g\ra{n}t doutance\\
+		C haucune selonc sa poss\tit{a}ce\\
+		L es guetes qui en la tor \sont\\
+		C haucune nuit g\ra{n}t noise f\tit{o}t\\
+		T rois en a en chaucun estage\\ 
+		E stre leur mestre le plus sage\\ 
+		A cui chaucun des ix $\cdot$ apent\\ 
+		\PAR{} lui les seruent h\tit{u}ble\tit{m}t\\
+		\et{} du men\ier{g}{} \et{} du lit fere\\ 
+		L i mestre est fel \et{} de putere\\ 
+		\et{} si garde luis de la tour\\
+		B ien sert celes \et{} nuit \et{} ior\\
+		E n son poing tient\\ 
+		C haucuns gisarme\\ 
+		L i mestres maint en $\cdot$i aruol\\ 
+		D esus garder nel ti\tit{e}g p\OR{} fol\\
+		\et{} se nus hom uet esgarder \\
+		S us en la tor por a certer\\
+		P ource quil en a le \con gie $\cdot$\\
+		\et{} de lamiral la enfie $\cdot$
+ 		\end{paginamanoscritto}
+ 		\begin{paginamanoscritto}{12r}
+		S il li plest tout le robera\\
+		\et{} sanz amende le batra $\cdot$\\
+		$\cdot$iiij$\cdot$ guetes a en la tour\\
+		L es $\cdot$ii$\cdot$ ueillent \et{} nuit \et{} ior\\ 
+		S e riens iuoient apris\ier{m}\\
+		A ceus daual le u\tit{o}t non\ier{c}\\
+		L i amiranz tel costume a\\
+		C une fame $\cdot$i$\cdot$ seul an aura\\ 
+		I $\cdot$ an plenier \et{} neant plus\\ 
+		p\us{} mande ses rois \et{} ses dus\\ 
+		L ors si li fet le chief trenc\ier{h}\\
+		N e ueult \que{} clerc ne \chevalier{} $\cdot$\\
+		L a fame aient quaura eue\\ 
+		A une autre est lennor r\tit{e}due\\ 
+		A pres \quant{} il ueult autre \pre ndre\\ 
+		Ses puceles si fet desc\tit{e}dre $\cdot$\\
+%		Qualcosa di strano: la A di APRES è più grande della norma, mentre la S con cui inizia il v. seguente non è allineata alle iniziali ma al resto del testo
+		T outes ensemble en $\cdot$i$\cdot$ \er{u}gie\\
+		C haucune en a le cuer irie $\cdot$\\
+		C ar lenneur doutent p\OR{} la mort\\ 
+		Q uapres atendent sanz \con fort
+		\lettrine[lines=3]{O}{r}{} deuez du \er{u}gier oir\\
+		\et{} pourquoi les i fet uenir\\
+		li uergiers est \et{} biaux \et{} g\ra{n}z\\
+		E l monde nest nus plus uaill\tit{a}z\\
+		D e toutes \PAR z est clos a mur\\
+		T out paint a or \et{} a azur\\ 
+		\et{} desus seur chaucun \que rnel\\
+		D iuers de lautre a $\cdot$i$\cdot$ oisel\\ 
+		D arein ouurez tresgeteiz\\ 
+		Q uant il uente si f\tit{o}t hauz criz\\ 
+		C haucuns oisiax a sa ma\ier{n}e\\
+		I l ne fu onc beste tant fiere\\
+		L iepart ne tigre ne lions\\ 
+		N e sasoait \qua n ot les sons\\ 
+		E n ce \er{u}gier ou tans seri\\ 
+		A tant doisiaux getant doz cri\\ 
+		\et{} des fetis \et{} des uerais $\cdot$
+%		FETIS o FECIS
+
+		\columnbreak \resetlinenumber
+		
+		D e mauuiz de melles de iais\\ 
+		\et{} dautres oisiaux qui i sont\\
+		Q ui \PER{} le \er{u}gier ioie font\\
+		Q ui le son ot de lermonie\\ 
+		\Molt{} est dolenz sil na samie
+		\lettrine[lines=3]{D}{e} lautre \PAR t ce mest auis\\ 
+		Court $\cdot$i$\cdot$ fleuue de \PAR adis\\
+		Eufrates est apelez\\ 
+		D e celui est auironnez\\ 
+		E insi \que{} riens ni puet \tit{e}trer\\ 
+		S e \PAR{} desus ni puet uoler\\
+		E l fleuue a pierres \pre cieuses\\
+		N us hom ne uit si g\er{l}ieuses\\
+		S afirs \et{} iafes \et{} sardoines\\ 
+		\et{} iacintes \et{} calcedoines $\cdot$\\
+		S ardines i aspes \et{} cristax\\
+		\et{} si ia riches esmaus\\ 
+		\et{} autres \que{} non\er{m}{} ne sai\\ 
+		T out racon\er{t}{} ne u\us{} porrai\\
+		L i \er{u}giers est toz tens floriz\\ 
+		\et{} des oisiaux ia hauz criz\\ 
+		I l na soz ciel arbre tant c\ier{h}\\
+		N esoit plante en ce \er{u}\ier{g}\\
+		O liuier lorier ne fier\\
+		A lemandier ne alier\\ 
+		N e autre arbre c\ier{h}{} qui fruit port\\
+		N e soit plantez en itel ort\\ 
+		P oiure canele \et{} gar\tit{i}gant\\
+		E ncens girofle \et{} citoant\\ 
+		\et{} autres espices gran\tit{m}t\\
+		Q ui \molt{} \PAR{} eulent douce\tit{m}t\\
+		I l nen a tant m\tit{o}{} escient\\ 
+		E ntre orient \et{} occident\\ 
+		Q ui enz est \et{} sent les odors\\ 
+		\et{} des espices les flerors\\ 
+		\et{} oit les oisiaux \PAR{} doucor\\ 
+		C hanter le lai quil f\tit{o}t dam\OR{} $\cdot$
+ 		\end{paginamanoscritto}
+ 		\begin{paginamanoscritto}{12v}
+% 			A me pare che qua cambi la mano
+ 		P our la douceur li est auis\\
+ 		D u son quil soit en paradis\\ 
+ 		E l mileu court une fontainne\\ 
+ 		Q ui touz iours est \et{} clere \et{} sa\tit{i}ne\\
+ 		\PAR{} carrel ia fet chanal\\ 
+ 		D e bon argent cler \con{} cristal\\ 
+ 		V ns arbres est desus  plantez\\ 
+ 		P lus biau ne uit h\tit{o}{} qui soit nez\\ 
+ 		P ource que toz tens ia flours\\ 
+ 		L apele len larbre damours\\ 
+ 		L une renest \quant{} lautre chiet\\ 
+ 		\PAR{} grant mestrise larbre siet\\ 
+% 		Non mi sembra di aver visto prima S fatte in questo modo 
+		L arbre la flour tout est \er{u}meil\\ 
+		D e fisique ot cil g\ra{n}t \con seill\\ 
+		Q uil planta car en laseoir\\ 
+		F u fez lengin si \con{} gespoir\\ 
+		A u matin i fiert li solaus\\ 
+		Q ui de loriant sourt \er{u}maus\\ 
+		\et{} auec lui fierent dui uent\\ 
+		\PAR{} quest tenuz tempreement\\ 
+		\PAR{} fisique est si engigniez\\ 
+		\Que{} touz tens est de fleurs ch\asuperscript{r}giez\\ 
+%		La A sovrascritta è in realtà piatta, bisogna cambiare il segno.
+%		L'uso di A sovrascritta non era stato usato fino ad ora 
+		Q uant lamirant iuelt sortir\\
+%		Anche la L di Lamirant mi pare diversa
+		S es puceles ifet uenir\\ 
+		A u ruissiau de la fontenele\\ 
+		D esmeraudes \et{} de grauele\\ 
+		Q uant doiuent passer li chenval\\
+		Q ui est dargent \et{} de cristal\\ 
+		O utre uont ordeneement\\
+		\et{} il au passer \molt{} entent\\
+%		Non sono sicura di IL perché la pergamena è rovinata
+		\et{} a ses rois ifet entendre\\ 
+		G rant \er{m}ueille ipoez a\pre ndre\\ 
+		C ar tant c\tit{o}me ipasse pucele\\ 
+		L eue est toz iours \et{} clere \et{} bele\\ 
+		\et{} au passer de fame eue\\ 
+		L eue est tretoute \con meue\\
+		C ele qui \PAR{} cest es\textsuperscript{t}prouuee
+		
+		\columnbreak \resetlinenumber
+		
+		D esfete est \et{} enfeu getee $\cdot$\\
+		A pres les fet toutes passer\\ 
+		D e souz larbre pour acerter\\ 
+		L aquel deles cel an aura\\ 
+		C ele seur qui la fleur charra\\ 
+		L e sort gete de tel maniere\\ 
+		S eur qui charra la flor \pre miere\\ 
+		E nes le pas iert coronnee\\ 
+		\et{} du pais dame clamee\\ 
+		I l la nocoie a grant ennor\\
+%		nocoie? 
+		T ant la chiere \con me soisor\\ 
+		T res qua lan si conme iai dit\\ 
+		O u il lauule ou il locit\\
+%		aruile? 
+		\et{} seil ia damoisele $\cdot$\\
+%		Non sono sicura che l'iniziale sia et
+%		cosi per riempire spazio
+		\Que{} il mielz auis ne soit pl\us{} bele\\ 
+		S eur li fet \PAR{} enchantement\\ 
+		L a fleur cheoir \pre miere\tit{m}t\\
+		D ui en $\cdot$i$\cdot$ mois li iours sera\\ 
+		\Que{} ses barons assemblera\\ 
+		T ouz ceus qui sont escrit \tit{e}geste\\ 
+		A icel iour tendra sa feste\\ 
+		B lanchefleur ce dient prendra\\ 
+		C ar seur les autres chiere la\\ 
+		N e de biaute nia sa per\\ 
+		P ource la uoudra espouser\\ 
+		A \molt{} g\ra{n}t gre quelt son \er{s}uise\\
+		T oute sentente $\cdot$ a en li mise\\ 
+		L e terme het qui t\tit{a}t demeure\\ 
+		N e cuit \que{} iames uiegne leure
+		\lettrine[lines=3]{F}{loires} respont sire \er{m}ci\\
+		Dont sui ge mort silest issi\\ 
+		Sele est espouse lamirail\\ 
+		D ont saige \bien{} que ie ifail\\ 
+		D aires biaus hostes \que{} ferai\\ 
+		\PAR{} foi mon chalenge i metrai\\ 
+		\et{} moi que chaut se per la uie\\ 
+		Q uant chalengie aurai mamie
+ 		\end{paginamanoscritto}
+ 		\begin{paginamanoscritto}{13r}
+ 		I e sai tres bien quil mocirra\\ 
+ 		M es quant mamie le saura\\ 
+ 		B lanch\char"02BC $\cdot$ qui mainme de cuer\\ 
+ 		N e lamera puis a nul fuer\\ 
+ 		A inz pour\que rra\canc{i}{} con\tit{m}t locie\\ 
+ 		L ores naura il pas mamie\\ 
+ 		D aires respont puis \que{} ie uoi\\ 
+ 		\Vostre{} cuer est a tel desroy\\ 
+ 		Q uil ne uous chaut de \vostre{} uie\\
+ 		\PER{} dre pour ueoir \vostre{} amie\\ 
+ 		O r mescoutez ie uous dirai\\ 
+ 		L e meillor conseill \que{} gi uoi $\cdot$\\
+ 		D emain irez a cest tour\\ 
+ 		T enez uous por engigneor\\ 
+ 		Q uanz piez est lee mesurez\\ 
+ 		\et{} du haut garde uos \pre nez\\ 
+ 		L eur portier est cui\er{u}t felon\\
+ 		L ors si uous metra a reson\\ 
+ 		\et{} uous \PAR{} engin responnez\\ 
+ 		\Que{} contrefere la uoulez\\ 
+ 		S e reperiez en uostre terre\\ 
+ 		C ar ni uenistes por el \que rre
+ 		\lettrine[lines=2]{Q}{uant} einsi \PAR ler uos orra\\ 
+ 		Riche homne lors u\us{} cuidera\\ 
+ 		S il puet a uous sacointera\\ 
+ 		A us esches auous ioera\\
+ 		Q uant puet [\cruxdesp \cruxdesp \cruxdesp]r \molt{} liest bon\\ 
+ 		\et{} uolentiers imet du son\\ 
+ 		\et{} uous en \vostre{} manche auroiz\\ 
+ 		C ent onces dor quali metroiz\\ 
+ 		M es sanz auoir ni alez mie\\ 
+ 		S i \con{} uous amez \vostre{} uie $\cdot$\\
+ 		C ar \PAR{} engin si \con{} gespoir\\ 
+ 		l e deceuroiz \et{} pour lauoir\\ 
+ 		S e gaaingniez silirendez\\ 
+ 		\et{} les uoz auec li rendez\\ 
+ 		\et{} il \molt{} sen \er{m}ueillera\\ 
+ 		\et{} du don graces uos rendra $\cdot$
+ 		
+ 		\columnbreak \resetlinenumber
+ 		
+ 		A u departir uous proiera\\ 
+ 		P ource qua uous ioer uodra\\ 
+ 		\Que{} au demain la reperiez\\ 
+ 		\et{} uous tres bien li otroiez\\ 
+ 		A uoir au double porterez\\ 
+ 		S e gaaingniez sili rendez\\ 
+ 		L e uostre \et{} le sien li rendoiz\\ 
+ 		D ont iert uers uos dam\OR{} destroiz\\
+ 		\et{} du don graces uous rendra\\ 
+ 		D u reperier uous proiera\\ 
+ 		\et{} uous diroiz sire degre\\ 
+ 		C ar ie uous ai \molt{} aame $\cdot$\\
+ 		O r \et{} argent a plente ai\\ 
+ 		S achiez quassez uos en d\tit{o}rai\\ 
+ 		C ar \molt{} mauez bel \canc{a}pe\canc{l}e acoilli\\ 
+ 		B el apele \vostre{} merci\\ 
+ 		Q uatre cenz onces l\tit{e}demain\\ 
+ 		\et{} \vostre{} coupe en \vostre{} main\\ 
+ 		R eporterez aleschequier\\ 
+ 		S e uous amez a gaaig\ier{n}\\
+ 		V ostre or \et{} le sien li donrez\\ 
+ 		M es \vostre{} coupe retendroiz\\ 
+ 		D ont uoudra \que{} seur li iooiz\\ 
+ 		\et{} uous au ieu ne la metoiz\\ 
+ 		Q uant uous ne uoudrez mes ioer\\ 
+ 		S i uous menra a son disner\\ 
+ 		L iez se\canc{i}{} fera du grant tresor\\ 
+ 		\Que{} il aura fet de \vostre{} or\\ 
+ 		E nnorra uous \et{} tendra c\ier{h}\\
+ 		Q [ua]nquil porra a son men\ier{g}\\
+ 		D e la coupe iert \molt{} conuoite\us{} \\ 
+ 		\et{} de la coupe angoisseus\\ 
+ 		T ant laura chiere a ache\er{t}\\
+ 		\Que{} mil mars t\tit{e}{} uodra donner\\ 
+ 		D ont li dites riens n\tit{e}{} prendrez\\ 
+ 		M es \PAR{} amours la li donrez\\ 
+ 		D ont \PAR{} ert il si deceuz\\ 
+ 		\et{} pour \vostre{} or si embeuz
+ 		\end{paginamanoscritto}
+		
+		\begin{paginamanoscritto}{13v}
+		\Que{} auoz piez uous encharra\\ 
+		S on\textsuperscript{ho}m\canc{e}\canc{s}age uous of\er{f}ra $\cdot$\\
+%		Errore interessante. Aveva scritto prima message e poi ha cambiato in homage. Com'è in A? 
+		\et{} uous en prenez \bien{} lomage\\ 
+		S il le fet gel tendre asage\\ 
+		B ien sai que einsi le fera\\
+		\et{} \vostre{} uolente fera\\ 
+		P uis li porroiz mielz desco\isuper{u}r\\
+%		è la prima volta che c'è i sovrascritta 
+		L e mal dont uos cuidiez morir\\ 
+		E t se il puet dont uos uaura\\
+		\et{} tout \vostre{} plesir fera $\cdot$\\
+		F loires a daires mercie\\ 
+		D u conseill quil li a donne\\ 
+		A tant boiuent si uont gesir\\ 
+		P our le penser let le dormir
+		\lettrine[lines=3]{F}{loires} se lieue \PAR{} matin\\ 
+		\et{} Daires le met el chemin\\ 
+		Venuz est au pie de la tor\\ 
+		H onme semble de g\ra{n}t ualor\\ 
+		A u pie mesure la largece\\
+		G arde se prent de la hautece\\ 
+		E s uous luissier qui la res\tit{o}ne\\
+		S ile dement \que{} tout lestonne\\ 
+		G e te cuit estre agueteor\\ 
+		Q ui si esgardes \nostre{} tor\\ 
+		S ire dist il n\tit{o}{} sui \PAR{} foi\\ 
+		M es pource la regart \et{} uoi\\ 
+		Q uen mon pais tel la feroie\\ 
+		S e ie uenir mes ipooie\\ 
+		C il lot \PAR ler si riche\tit{m}t\\
+		\et{} bel enfant le uoit \et{} gen[t]\\
+		D ist li ne semblez pas espie\\ 
+		D e iouer as eschez lenuie\\ 
+		F loires li dist quil ioeroit\\ 
+		S e grant auoir engeu\\ 
+		M etoit $\cdot$ \\
+%		Cosi per riempire lo spazio
+		Q ui metriez $\cdot$c$\cdot$ onces dor\\ 
+		\et{} ie autant demon tresor\\ 
+		A u geu sasieent plus niot
+		
+		\columnbreak \resetlinenumber
+		
+		C il ioua mielz qui pl\us{} en sot\\ 
+		C e fu floires qui lauoir ot\\ 
+		L ui le donna \con{} plus tost pot\\ 
+		C il le uit \molt{} sen\er{m}ueilla\\ 
+		D u don for\tit{m}t le mercia\\ 
+		M oult le pria du reperier\\ 
+		I oer au geu delesche\qui er\\
+		\et{} il si fist sanz demorance\\ 
+		D eus cenz onces dor\\ 
+		E n sa manche $\cdot$\\
+		\et{} cil en iremist $\cdot$ij$\cdot$ cenz\\ 
+		F loires du gaaing\ier{n}{} nest lenz\\ 
+		T out gaaingna \et{} tot li donne\\ 
+		T el ioie a cil \que{} mot ne sonne\\ 
+		A pres grant piece l\tit{e}{} \er{m}cie\\ 
+		\et{} son seruise li afie
+		\lettrine[lines=2]{Q}{uant}{} floi $\cdot$ prist de li c\tit{o}gie\\ 
+		Du reperier la \molt{} proie\\ 
+		\et{} il si fist alendemain\\
+		S a coupe dor porte en sa main\\ 
+		\et{} quatre cenz onces dor mier\\ 
+		Q uil mist au geu de lesche\qui er\\ 
+		\et{} li huissiers fet ense\tit{m}t\\
+		P uis a assis chauc\tit{u}s  sag\tit{e}t\\
+		L i huissiers a sa gent assise\\ 
+		\et{} \molt{} la \bien{} en ordre mise\\ 
+		A u roc emprent $\cdot$i$\cdot$ grant tropel \\
+		F loires $\cdot$ si dist eschec \molt{} bel\\ 
+		Q uant li huissiers est perceuz\\ 
+		B ien set que ses geuz est \PER duz\\ 
+%		geuz o genz? Anche sopra
+		S on or li rent for\tit{m}t iriez\\ 
+		M es floi $\cdot$ en refist tost liez\\ 
+		L e sien li donne \et{} si li rent\\ 
+		L e gaaing $\cdot$ \et{} cil le re\pre nt\\
+		C ar soi tenoit a engignie\\ 
+		P\us{}  li a douce\tit{m}t proie\\ 
+		\Que{} la coupe au geu meist\\ 
+		N on ferai uoir floi $\cdot$ li dist
+		\end{paginamanoscritto}
+		\begin{paginamanoscritto}{14r}
+		P uis la cil tant amonneste\\ 
+%		amonneste? 
+		\Que{} mengier la o soi mene $\cdot$\\
+		F orment lenneure tot p\OR{} lor\\ 
+		D o[n]t il a creu son tresor\\ 
+		M es de la coupe est angoisse\us\\
+		\et{} de lacheter conuoiteus\\ 
+		D ist chierement lachetera\\ 
+		\et{} $\cdot$M$\cdot$ onces dor en donra
+		\lettrine[lines=2]{Q}{uant} floi $\cdot$ uoit sa couoitise\\ 
+		Es poinz lia la coupe mise $\cdot$\\
+		\et{} dist pas ne la uos uendrai\\ 
+		M es tout en don la uous donrai\\ 
+		P ource \que l me \er{g}redonnez\\ 
+%		 ??? 
+		S e mon besoing iames ueez\\ 
+		C il prent sa coupe si li iure $\cdot$\\
+		Q uen li seruir metra sa cure\\ 
+		Q uant li huissiers ot ce iure\\ 
+		I l \et{} floires en sont ale\\ 
+		E n $\cdot$i$\cdot$ uergier por depor\er{t}\\
+		P uis conmencier\tit{e}t a \PAR ler\\ 
+		L i huissiers li offri homage\\ 
+		F loi $\cdot$ le prist ielti\tit{e}g por sage\\
+		C onme en m\tit{o}{} h\tit{o}me en uos mefi\\ 
+		F loires li dist ore est einsi\\ 
+		D es or mes uos dire ma uie\\ 
+		E n la tour lasus est mamie\\ 
+		C ele qui a non Blan $\cdot$\\
+		T ant ma destraint la soe amor\\ 
+		\Que{} despaigne tot por li querre\\ 
+		S ui uenuz en ceste \er{t}re $\cdot$\\
+		S ire ore aiez de moi \er{m}ci\\ 
+		C ar de ma uie en uos me fi\\ 
+		L a fins est ce ou ie laure\\ 
+		O u por samor de duel morre
+		\lettrine[lines=2]{L}{i} portiers lot si sesmarri\\ 
+		\et{} dist mau mauez escharni\\ 
+		E ngigniez sui \PAR{} \vostre{} auoir\\
+		\et{} deceuz \PAR{} mal sauoir
+		
+		\columnbreak \resetlinenumber
+		
+		\PAR{} conuoitise en ai le tort\\
+%		Ma Pelan mette couvoitise
+		P our \vostre{} amor aure la mort\\ 
+		M es issi est n\tit{e}{} puis el fere\\
+		L aciez sui ne m\tit{e}{} puis retrere\\ 
+		O u bien men praingne\\ 
+		O u maus men uiegne\\ 
+		N e leire quauous ne me tiegne\\ 
+		\et{} sai tres \bien{} en moie foi\\ 
+		\Que{} \PAR \canc{l}ce morrons nos tuit troi\\ 
+		M es ore a uostre hostel irez\\ 
+		\et{} au tierz iour repererez\\ 
+		E n dementres pour pensere\\
+		\con{} fet engin querre porre\\ 
+		F loi $\cdot$ li respont en plorant\\ 
+		C ia terme fet il \molt{} grant\\ 
+		C il dist mes court car de la m\OR t\\ 
+		S ui asseur sanz nul \con fort\\ 
+		B iau sire floire uos ne chaut\\
+		D ecest afaire \con ment aut\\ 
+		S e poez ueoir \vostre{} amie\\ 
+		N e doutez riens de \vostre{} uie
+		\lettrine[lines=2]{A}{tant} sen est dilec tornez\\
+		Li portiers a engins trouez\\ 
+		C orbeilles fet de flors\\ 
+		\pre{} sent ueult fere por plesir\\ 
+		A us damoiseles delatour\\
+		A tant sont uenu au tierz ior\\ 
+		L enfes floires est reperiez\\ 
+		P our son \er{t}me ioianz \et{} liez\\ 
+		I$\cdot$ bliaut ot uestu \er{u}meil\\
+		C ar du uestir en ot \con seil\\ 
+		l i portiers prist roses \er{u}meilles\\ 
+		S i en empli plusors corbeilles\\ 
+		A us puceles en fet \pre sent\\ 
+		D e lenuoier ne fu pas lent\\ 
+		P laine corbeille en a chascune\\
+		\et{} floi $\cdot$ fet entrer en une\\ 
+		F loires clot les elz pas nes eu\esuper{u}{} $\cdot$
+		\end{paginamanoscritto}
+		\begin{paginamanoscritto}{14v}
+		\et{} li portiers des fleurs le \que uure\\
+		P uis a deus serganz apelez\\ 
+		\et{} puis lor dist ce porterez\\ 
+		L assus amont en cele tor\\ 
+		A damoisele Blancheflour\\ 
+		A la chambre pres du degre\\ 
+		Q ui uet au lit alamire\\ 
+		S i li dites que li enuoi\\ 
+		G re men sau[\cruxdesp\cruxdesp] si con ie croi\\ 
+		S i cuit \que le laura \molt{} chiere\\ 
+		P uis si uous enuenez arriere\\ 
+		C il prennent les flors si li port\tit{e}t $\cdot$\\
+		S i sont chargie \que{} tuit detort\tit{e}t\\
+		D es fleurs dient \que{} \molt{} ia\\ 
+		\et{} maudient ques ifoula\\ 
+		\PAR{} mi latour uien\tit{e}t am\tit{o}t\\
+		M es a la chambre failli ont\\ 
+		L a blan $\cdot$ lessent a destre\\ 
+		E n une autre entrent a senestre
+		\lettrine[lines=2]{Q}{uant} il sont enz les flors desc\tit{e}d\tit{e}t\\
+		Celes quil treuuent les \pre sent\tit{e}t\\
+		\et{} leur mesage en haste font\\ 
+		L es fleurs descendent si sen u\tit{o}t\\
+		C ele les prent ses en mercie\\ 
+		A la corbeille est tost saillie\\ 
+		D es fleurs se geue ses manie\\ 
+		F loires cuide ce soit samie\\ 
+		P our la ioie quot sus sailli\\ 
+		L a pucele senesbahi\\ 
+		D e la poor quot si sescrie\\ 
+		P uis apela aie aie\\ 
+		F loi $\cdot$ resaut en la corbeille\\ 
+		S il ot poor nest pas \er{m}ueille
+		\lettrine[lines=3]{Q}{uant} il a samie a failli\\ 
+		Dont cuide \bien{} estre trai\\ 
+		\et{} floires se repost si \bien\\
+		\Que{} de son cors ne \PAR ut rien $\cdot$\\
+		T outes les puceles a\que ur\tit{e}t
+%		Non sono strane queste grafie con QU? Anche sopra 
+
+		\columnbreak \resetlinenumber
+		
+		
+		Q uant eles loent ne demeur\tit{e}t\\
+%		La Q inizlae è strana, mi sa che prima aveva scritto una M o qualcosa del genere 
+		S i li demande que ele ot\\ 
+		Q uel poor \et{} pour quoi criot\\
+		C ele se fu raseuree\\
+		\et{} de Blan $\cdot$ porpensee $\cdot$\\
+		C e fu ses amis \bien{} le sot\\ 
+		\Que{} le tant souuent regretot\\ 
+		A lui dut estre presente\\ 
+		D ont dist lengin \que le ot troue\\ 
+		D es fleurs sailli $\cdot$i$\cdot$ papeill\tit{o}\\
+		D es eles feri mon ment\tit{o}{} $\cdot$\\
+		D u papeillon tel poor oi\\ 
+		\Que{} mesueillai plus tost \que{} poi\\ 
+		L es autres sen reuont gab\tit{a}t\\
+		C ele remest seule o lenfant\\ 
+		E le iert a blan $\cdot$ \con paigne\\ 
+		\et{} fille a $\cdot$i$\cdot$ duc dalemaigne\\ 
+		S a compaigne ert \molt{} sentramoi\tit{e}t\\
+		E nsemble a lamirant aloient\\ 
+		L a plus bele estoit de la tor\\ 
+		D e toutes apres blancheflor\\ 
+		V ne autre a Blanch\char"02BC $\cdot$ en uient\\ 
+		M es de ioer rien ne li tient\\ 
+		B lan $\cdot$ est de lautrepart\\ 
+		S ele \PAR ole cest a tart\\
+		E n son ami a mis sent\tit{e}te\\
+		P or lui est nuit \et{} ior dolente\\ 
+		L eur chambres \pre s a\pre s estoi\tit{e}t\\
+		E ntre les deuls $\cdot$i$\cdot$ huis auoi\tit{e}t\\
+		\PAR{} quoi lune a lautre uenoit\\ 
+		Q uant son bon dire li uoloit\\ 
+		C laris ot non la damoisele\\ 
+		B lan $\cdot$ douce\tit{m}t apele\\ 
+		\con{} paigne bele blan $\cdot$\\
+		V oulez ueoir \molt{} g\tit{e}te flor\\ 
+		\et{} cele \que{} \molt{} amerez\\ 
+		M on escient \quant{} la \er{u}rez\\
+%		Qua l'abbreviazione per ER mi sembra diversa dal solito 
+		T el flor na nule en cest pais
+		\end{paginamanoscritto}
+		\begin{paginamanoscritto}{15r}
+		N e ni croist pas ie uous pleuis\\ 
+		V eez mon se la connoistrez\\ 
+		D onrai la uos se uous uolez\\ 
+		A uoi \char"F161{} fet Blan$\cdot$ claris\\ 
+		C ompaigne porquoi mesc\er{h}rnis\\ 
+		P echie fetes en moie foi\\ 
+		Q uant uous escharnisiez demoi\\ 
+		D amoisele [\cruxdesp\cruxdesp] aamours\\ 
+		\et{} ioie en soi doit auoir flours\\ 
+		C hiere suer claris bele amie\\ 
+		N e durra mes gaires mauie\\
+		L i amiranz me doit auoir\\ 
+		S i con len dit \et{} ie espoir\\ 
+		M es se diex plest ia [\cruxdesp]emaura\\ 
+		N e reprouchie ne me sera\\
+		\Que{} \PAR{} destroit dautrui amour\\
+		L est le biau floire $\cdot$ blan$\cdot$\\
+		P our seue amor engin \que rre\\ 
+		\Que{} a \PAR main ie mocirre\\
+		B ele suer nai mes po\tit{i}t dami\\
+		Q uant au biau floire einsi failli
+		\lettrine[lines=3]{C}{ele} lot grant pitie l\tit{e}{} prent\\
+		Dont reparole d[ou]cement\\
+		Damoisele por seue amor\\ 
+		V ous requier que uoiez la flor\\
+		Q uant de samor \con iurer sot\\
+		A lui en uint plus tost \que l pot\\ 
+		F loires a la parole oie\\
+		Q uant de fi sot ceest samie\\ 
+		De la corbeille sailli fors\\ 
+		C el uisage ot \et{} \bien{} fet cors\\
+%		Invece della L di CEL aveva inizialmente scritto qualcos'altro, poi ripassa sopra una L
+		A inz plus biax h\tit{o}{} de li ne fu\\
+		B lan $\cdot$ la bien conneu $\cdot$\\
+		\et{} il ra bien li conneue\\
+		E l uit son dru \et{} li sa drue\\
+		\PAR{} grant pitie \PAR{} g\ra{n}t amor\\
+		P leure \canc{B}{} floi\char"02BC $\cdot$ por Blan$\cdot$\\
+		D e ses braz li uns lautrelie
+		
+		\columnbreak \resetlinenumber
+		
+		\et{} au besier chauc\tit{u}s soblie\\
+		L eur besier iert de douce amor\\
+		\Molt{} la saueurent \PAR{} doucour\\
+		Q uant le leissent mot ne se di\tit{e}t\\
+		A inz sentresgard\tit{e}t \et{} si rient\\ 
+		C laris les coile en droite foi\\ 
+		A ussi conme ele feroit soi\\ 
+		E le uoit leur contenement\\ 
+		L eur ioie \et{} leur aiouste\tit{m}t\\
+		E n riant dist a Blan$\cdot$ \\
+		C ompaingne connoissiez la flor\\
+%		Flor è scritto alla fine della riga precedente, dopo Blan, a cui si rimanda con una linea 
+		O re estiez uous \molt{} iriee\\
+		\et{} ore estes ioieuse \et{} liee\\
+		N e la uouliez or ueoir\\
+		O r nauez tant chier nul auoir\\
+		M oult seroit ce cuit \vostre{} amie\\ 
+		A cui en feriez \PAR tie\\
+		R espont Blan$\cdot$ a claris\\ 
+		I a est ce floires mes amis\\ 
+		P uis si a dit a son ami\\
+		\PAR{} lui uous ai seue merci $\cdot$\\
+		A ndui claris for\tit{m}t \er{m}cient\\ 
+		\et{} en plorant \er{m}ci li crient\\ 
+		\Que{} \PAR{} lui descou\er{u}t ne soient\\ 
+		C ar mort ou desfet en seroi\tit{e}t\\
+		C laris fu moult\\
+		D e franche part $\cdot$\\
+		D ist lor n\tit{e}{} aiez ia regart\\ 
+		B ien en poez estre aseur\\ 
+		L a rien \que{} plus aing u\us{} en iur\\
+		G arderai uous en bone foi\\ 
+		A ussi \con{} ge feroie moi\\ 
+		S e e[n]sement miert auenu\\
+		Q uant floires lot ioiant \tit{e}{} fu\\ 
+		\et{} Blan$\cdot$ diluec le maine\\
+%		diluec o diluet
+		E n la seue chambre demai\tit{n}e\\
+		E n $\cdot$i$\cdot$ lit enuols de cortine\\ 
+		D e soie gisoit la meschine $\cdot$
+ 		\end{paginamanoscritto}
+ 		\begin{paginamanoscritto}{15v}
+ 		S us sont assis priueement\\
+ 		\et{} puis dist chaucuns s\tit{o}{} tal\tit{e}t
+ 		\lettrine[lines=3]{F}{loires} a primes \con mencie\\ 
+ 		Blan$\cdot$ sachiez \molt{} sui lie\\ 
+ 		Ma poine est a \bien{} acheuee\\
+ 		Q uant ie uous ai uiue trouee\\
+% 		Anche qua aveva iniziato scrivengo M (forse sbagliandosi con il v. precedente, e poi ha sovrascritto una Q)
+		P our uous ai este de mort \pre s\\ 
+		\et{} de trauaill porte g\ra{n}t fes\\
+		D es lors que \PER due uous oi\\ 
+		N e repose ne ioie noi\\ 
+		Q uant or uous ai am\tit{o}{} talent\\ 
+		B ele amie nul mal ne s\tit{e}t\\
+		B lan$\cdot$ dist es tu d\tit{o}c floire\\
+		Q ui ala aprendre amontoire\\ 
+		A cui me toli \PAR{} boidie\\ 
+		T es peres \et{} \PAR{} tricherie\\
+		S aches amis nu tieg asage\\ 
+		Q ui croit queusse en m\tit{o}{} corage\\
+		p\us{} nule ioie ne deduit $\cdot$\\
+		n e hors ne enz ne ior ne nuit\\
+		\con{} ment uenistes uos ceanz\\
+		I e croi ce soit enchantemenz\\ 
+		B iaus amis flo$\cdot$ ie uous uoi\\ 
+		\et{} ne pour\quant{} si uous mescroi\\ 
+		M es quiex amis \que{} uos aiez\\ 
+		A ssez uous aing ca u\us{} traiez\\ 
+		\et{} il si trest se plus iot\\
+%		la S di trest non si vede bene 
+		L a damoisele \bien{} le sot\\ 
+		A pres a lun lautre \con te\\ 
+		\con{} fetement il ont erre\\ 
+		D es ice iour quil de\PAR tir\tit{e}t\\
+		D usqua celui quil s\tit{e}treuir\tit{e}t
+%		Non sono sicura dell'ultima parola
+		\lettrine[lines=2]{Q}{uinze} iours en\ier{t}s ilec furent\\
+		Ensemble megier\tit{e}t \et{} bur\tit{e}t\\
+		\et{} orent ioie aleur talent\\ 
+		\et{} deduistrent \molt{} liee\tit{m}t\\
+		C laris les sert de bone foi\\ 
+		\et{} si les garde c\tit{o}me soi
+		
+		\columnbreak \resetlinenumber
+		
+		\et{} de leur men\ier{g}{} \et{} du sien\\ 
+		L es sert claris \et{} bel \et{} bien\\
+		S e cele uie lor durast\\ 
+		N us deuls chan\ier{g}{} ne la rouuast\\ 
+		F loires li biaus \et{} blan$\cdot$ \\
+		E nsemble mainnent\\ 
+		L eur amours $\cdot$\\
+		M es en pou de tens ch\tit{a}gera\\
+		C ar fortune la tournera\\ 
+		D e leur amour \et{} de lor uie\\ 
+		D emoustra \bien{} quauoit \tit{e}uie
+		\lettrine[lines=2]{D}{euls} ii $\cdot$ reuelt ore ioer\\ 
+		por eus fet sa roe tour\er{n}\\
+		A ssis les auoit au desus\\ 
+		\et{} abatre les reuelt ius\\ 
+		C eest ses geuz \et{} sa nature\\ 
+		E nce met sentente \et{} sa cure\\ 
+		B ien la \con noissent cil del m\tit{o}t\\
+		\et{} en sa poeste tuit sont\\ 
+		S eur ce qui ne puet estre estable\\ 
+		C est fortune desmesurable\\ 
+		A us uns toult \et{} aus\\
+		A utres donne $\cdot$\\
+		vii$\cdot$ foiz mue entre pme \et{} none\\
+%		none è scritto alla fine del v. orecedente
+		L i dui enfant for\tit{m}t ploroi\tit{e}t\\
+		\et{} de pitie sentresgardoient\\ 
+		N e regarde pas a proece\\ 
+		N e abiaute ne a richece\\ 
+		C e set en bien \qua us fox prouez\\ 
+		D onne reaumes \et{} \con tez\\ 
+		\et{} eueschiez donne as truanz\\ 
+		\et{} aus bons clers fet pa\tit{i}{} \que r\tit{a}z\\
+		Q ui en li met establetez\\ 
+		Q uant il ni sont est fox \pro uez\\ 
+		\et{} cil qui en son don se fie\\
+%		La S si SON è molto strana 
+		N e connoist pas sa druerie\\ 
+		O r fet plourer $\cdot$ \et{} or fet rire $\cdot$\\
+		O r donne ioie \et{} or donne ire
+ 		\end{paginamanoscritto}
+ 		\begin{paginamanoscritto}{16r}
+		C eus fist primes liez \et{} ioiox\\
+		A pres dolenz \et{} angoissoux\\ 
+		\PAR{} $\cdot$i$\cdot$ matin se fu leuee\\ 
+		L a preuz clariz \et{} la senee\\ 
+		B lan$\cdot$ la bele apela\\ 
+		C ele respont ia iira $\cdot$\\
+		E n dorueillant li respondi\\ 
+		\et{} maintenant se rendormi\\ 
+		C ele est a lamirant uenue\\ 
+		I l li demande de sa drue\\ 
+		P our quoi ne uient\\ 
+		\et{} que demeure $\cdot$\\
+		C i deust estre aicest heure\\ 
+		C laris respont sire \er{m}ci\\ 
+		A la iourner se rendormi\\ 
+		T oute nuit a leu son liure\\ 
+		P ource quaioie puisse uiure\\
+		E st uoirs fet il biau sire oil\\ 
+		F ranche chose ia \et{} gentil\\ 
+		B ien doit estre cele mamie\\ 
+		Q ui desirre ioie en sa uie\\
+		L i amiranz en ot pitie\\
+		P our samor la einsi leissie\\ 
+		\et{} el demain tout ense\tit{m}t\\
+		L ieue claris \pre miere\tit{m}t $\cdot$\\
+		B lancheflor apele \et{} semont\\ 
+		\et{} dist que trop demore ont\\ 
+		C ele respont ie me conroi\\
+		A inz iserai que uous ce croi\\ 
+		A tant ses amis laracole\\
+		\et{} ele lui si fet \que{} fole $\cdot$\\
+		I l la beisa \et{} ele lui $\cdot$\\
+		A tant se rendorm\tit{e}t andui\\ 
+		E n beisant se sont rendormi\\
+		D ouce ioie a a son ami\\ 
+		E nsemble gisent boche a boche\\ 
+		\et{} lune face alautre toche\\
+		C laris fu au piler alee\\
+		E S bacins ot leue aportee\\ 
+		Q uant ele uient si la rapele
+		
+		\columnbreak \resetlinenumber
+		
+		\Molt{} doucement ma damoisele\\
+		C ele rien ne li respondoit\\
+		D ont cuide \bien{} qualee en soit\\ 
+		V enue est au lit son seingn\OR\\
+		I l li demande Blanch\char"02BC$ \cdot$\\
+		F et il \que{} doit \que le ne uient\\
+		O r mest auis \que{} pou me crient\\ 
+		E n claris na \que{} trespenser\\
+		F et el ie la cuidai trou\er{u}\\
+		C ar ainz de moi assez leua\\ 
+		Q uant nest uenue tost uendra\\ 
+		S e cuidast qu\tit{e}{} dormie fust\\
+		A utre acheson trouue eust\\
+		L i amiranz en apense\\ 
+		S on cham\er{b}lant a apele\\ 
+		V a fet il haste blancheflor\\
+		\Que{} tost descende de la tour\\ 
+		C il ne sest pas a\PER ceuz\\
+		D e claris sus en est uenuz
+		\lettrine[lines=3]{Q}{uant} fu en la chambre \PER rine\\
+		Vit \PAR{} la fenestre \er{u}rine\\
+		e lit ou gisant a\PER coit\\
+		D ont li est uis \que il ueoit\\
+		B lancheflour la bele e claris\\
+		P ourquoi ne li seroit auis\\ 
+		F loires en face n\tit{e}{} menton\\ 
+		N auoit ne barbe ne \er{g}non\\
+		N en la tour li auoit damoisele\\ 
+		Q ui de uisage fust plus bele\\ 
+		Q uant il les uit si doucement\\ 
+		D ormir entre eus pitie l\tit{e}{} pr\tit{e}t\\
+		E sbahiz fu si sen reuet\\ 
+		A son seignor \con te ce plet\\ 
+		S ire merueilles ai ueu\\
+		A inz mes si g\ra{n}t amor ne fu\\
+		\con{} blan$\cdot$ a a claris\\
+		\et{} ele a lui ce mest auis\\
+		E nsemble dorment douce\tit{m}t\\
+		A colees estroitement $\cdot$\\
+		\et{} bouche a bouche \et{} face a face
+ 		\end{paginamanoscritto}
+ 		\begin{paginamanoscritto}{16v}
+ 		S entretiennent a une brace\\
+ 		D e pitie nes poi esueillier\\
+ 		T rop les cuidoie trauaillier\\
+ 		A lamirant la coulor mue\\
+ 		C rient \que{} home nait o sadrue\\
+ 		A portez moi fet il mespee\\
+ 		S irai ueoir cele assemblee\\
+ 		A hi claris tu es failliz\\ 
+ 		A tant se lieue touz marriz\\
+ 		N e set que faire ne\que{} die\\ 
+ 		N e croit que nus osast samie\\ 
+ 		A mer tant fust dehaut \PAR age\\
+ 		\PAR{} $\cdot$i$\cdot$ petit que il nen rage\\
+ 		I l \et{} ses cham\er{b}lans iuont\\
+ 		\PAR{} les degrez montent amont\\ 
+ 		E n son poing destre ti\tit{e}t lespee\\
+ 		E n la chambre entre  a recelee\\ 
+ 		I l a fet la fenestre ouurir\\
+ 		\Que{} li soleus puisse enz uenir
+ 		\lettrine[lines=2]{L}{i} enfant douce\tit{m}t dormoi\tit{e}t\\
+ 		Estroit entracole sestoient\\ 
+ 		N e uit nus hom plus biax dorm\tit{a}z\\
+ 		S ecour les diex qui es poissanz\\ 
+ 		C ar se il nont de toi aie\\ 
+ 		L eur ioie sera tost fenie\\ 
+ 		E n la chambre grant clarte ot\\
+ 		Q uant li soleus entrer ipot\\
+ 		Li iours i ert ia bien espaniz\\ 
+ 		Q uant il les uit sest esbahiz\\ 
+ 		B lan$\cdot$ connoist \bien{} samie\\ 
+ 		M es de lautre ne \con noist mie\\
+ 		F loires o samie gisoit\\
+ 		Q uil fust hom nul s\tit{e}bl\tit{a}t nauoit\\
+ 		C ar en face ne en menton\\ 
+ 		N auoit ne barbe ne \er{g}non\\ 
+ 		F ors blan$\cdot$ nauoit plus bele\\ 
+ 		E n toute la tour damoisele\\ 
+ 		L i amiranz n\tit{e}{} \que nut mie\\
+ 		C e est dist il la ialousie\\ 
+ 		T iex est samor tiex est sa toche
+ 		
+ 		\columnbreak \resetlinenumber
+ 		
+ 		L auoir dont crient toz iors s[\cruxdesp\cruxdesp\cruxdesp\cruxdesp]\\
+% 		In realtà penso si possa leggere 
+		Au cham\er{b}lanc dist les poitrines\\ 
+		M e descouurez des $\cdot$ii$\cdot$ meschines\\ 
+		L eur mameles primes \er{u}rons\\
+		\et{} apres les esueillerons\\ 
+		C il les desceuure sa\PER coit\\ 
+		\Que{} li uns des $\cdot$ii$\cdot$ hons estoit\\ 
+		L i amiranz en a tel ire\\ 
+		N e set que faire ne \que{} dire\\ 
+		P ense quan deus les ocirra\\ 
+		\et{} en apres \que{} non fera\\ 
+		T ant \que{} sache dont est uenuz\\
+		L i enfes qui el lit gist nuz
+		\lettrine[lines=2]{E}{ndementres} au deus sesueill\tit{e}t\\
+		Grant poor ont si ses\er{m}ueillent\\
+		D elamirant \que{} ilec uirent\\
+%		ilec o ilet
+		P our la poor tretot fremirent\\
+		L espee nue sor aux uoient\\
+		D ont cuid\tit{e}t \bien{} \que{} morir doi\tit{e}t\\
+		P leure floires \et{} Blan$\cdot$\\
+		C ar de lamour ot g\ra{n}t poor\\ 
+		I l a floires a reison mis\\ 
+		Q ui estes qui tant fustes bris\\
+		Q uosastes entrer en ma tour\\
+		\et{} uous couc\ier{h}{} o blan$\cdot$\\
+		\PAR{} touz les diex en cui iaour\\
+		E ncui morroiz a desennor\\
+		V ous ocirrai \et{} la putain\\
+		Q uant mestordez ne serez sain\\
+		L i dui enfant for\tit{m}t ploroient\\
+		\et{} de pitie sentresgardoient\\ 
+		F loires li dist sire ne dites\\ 
+		A inz meillor chose ne ueistes\\
+		S es amis sui ele est ma drue\\
+		T rouuee lai tant lai seue\\
+		F loires $\cdot$ a lamirant deprie\\
+		\Que{} respit leur doint de lor uie\\ 
+		T ant quen sa court uoi\tit{a}t sag\tit{e}t\\
+		L es ocie pour uengement\\
+		I l leur donne ses fet uestir 
+ 		\end{paginamanoscritto}
+ 		\begin{paginamanoscritto}{17r}
+		P uis les fet au $\cdot$ sers sesir $\cdot$ \\
+		E stroit lier \et{} bien garder\\
+		A pres fet ses barons man\er{d}
+		\lettrine[lines=2]{L}{i} baron furent assemble\\
+		contre la feste en la cite $\cdot$\\
+		C ar li \er{t}mes \molt{} pres estoit\\
+		\Que{} sa fame prendre deuoit\\
+		V iennent i roi \et{} aumacor\\
+		\et{} duc et conte \et{} uauasor\\
+		T out emplent le pales real\\ 
+		D ont li piler sont de cristal\\ 
+		L i pales est \et{} g\ra{n}z \et{} larges\\
+		T ouz fu plains des genz qui i\sont\\
+		G rant noise \et{} grant\\
+		T emoute font $\cdot$ \\
+%		cosi per riempire spazio
+		L i amiranz les fet tesir\\ 
+		C ar dire leur ueut s\tit{o}{} plesir\\ 
+		T antost conme il ot \con mande\\
+		P uis ni ot $\cdot$i$\cdot$ seul mot sonne\\
+		\et{} donc se drece en son estant\\ 
+		I re demonstre a son sembl\tit{a}t\\
+		S eingneur fet il or mescoutez\\ 
+		P\us{} dites droit de ce quorrez\\ 
+		Q ui du droit dire defaudra\\
+		 C est lauoire quil enmorra\\
+		 C ar enuers moi sera for fet\\
+		 \et{} de ce quaura dit mesfez\\ 
+		 S eingneur fet il tuit li plusor\\
+		 O i auez de blancheflour\\
+		 D une pucele quachetai\\ 
+		 P our li dor grant masse donai\\ 
+		 N a pas encor passe trois mois\\ 
+		 D or idonnai vii$\cdot$ foiz son pois\\ 
+		 S a biaute iert entre autres fiere\\
+		 P ource lauoie for\tit{m}t chiere\\ 
+		 E n ma tour auec mes puceles\\ 
+		 O u il en a vii$\cdot$ uinz de beles\\ 
+		 A honeur seruir la feisoie\\ 
+		 S eur toutes chiere la tenoie
+		 
+		 \columnbreak \resetlinenumber
+		 
+		 A lui auoie te le amor\\ 
+		 P rendre la deuoie a oisor\\ 
+		 P ource que tant iert bele \et{} g\tit{e}te\\
+		 E n lui auoie mis ment\tit{e}te\\
+		 C haucun matin soloit uenir\\ 
+		 A mon leuer por moi seruir\\ 
+		 I er ni uint pas $\cdot$ hui ense\tit{m}t\\
+		 Q uant dut uenir ni uint ne\tit{a}t\\
+		 M es cham\er{b}lans por li ala\\ 
+		 $\cdot$I$\cdot$ iouuencel olui trouua\\ 
+		 C uida ce fust une pucele\\ 
+		 E nes lepas men dist nouuele\\ 
+		 L a en ale plus tost \que{} poi\\
+		 Q uant les trouue grant duel \tit{e}{} oi\\ 
+		 D u duel qu\tit{e}{} oi ne poi mot dire\\ 
+		 E nes lepas les uuoil ocire\\ 
+		 S eingneur il est sicon ie di\\
+		 I l me cria por dieu merci\\ 
+		 P ourpensai moi \que{} n\tit{o}{} feroie\\
+		 S anz iugement ne locirroie\\ 
+		 S eingneur oi auez m\tit{o}{} c\tit{o}te\\
+		 \PAR{} \PAR{} iugement uenchiez ma h\tit{o}te
+		 \lettrine[lines=3]{U}{N} rois qui fu el \PAR le\tit{m}t\\
+		 A respondu premierement\\ 
+		 Nous ientendon bien sa\canc{n}{} h\tit{o}te\\
+		 M es ne pour\quant{} oir deuons\\ 
+		 A incois que iugement fac\tit{o}s\\
+		 C e quil uoudront enc\tit{o}tre dire\\ 
+		 A inz que les iugons a \ra{m}rtire\\
+		 \et{} puis selonc lor erremenz\\
+		 D oit estre fez li iugemenz\\ 
+		 D e lautre part fu dant Gaif\char"02BC\\
+%		 dant? 
+		 R ois de nubie fors \et{} fiers\\ 
+		 D anz rois fet il en moie foi\\ 
+		 D u tout einsi pas ne lotroi\\ 
+		 S e mes sires a forfet les prist\\ 
+		 G rant duel eust ses oceist\\ 
+		 Q ui son baron prent a forfet\\ 
+		 \er{V}{} s lui ne doit auoir nul plet
+ 		\end{paginamanoscritto}
+ 		\begin{paginamanoscritto}{17v}
+		Q uant il de ce a testemoine\\ 
+		M orir doiuent bien s\tit{a}z essoine\\ 
+		P our ambedeus me sire enuoit\\
+		A rdoir les face si a droit\\
+		I ce di en mon iuge\tit{m}t\\
+		M orir les face iustement
+		\lettrine[lines=2]{C}{este} \PAR ole tuit otroient\\
+		pour andeus les enfanz \tit{e}uoi\tit{e}t\\
+		D ui serf les amain\tit{e}t deuant\\
+		I l uindrent tendre\tit{m}t plor\tit{a}t\\
+		\Molt{} sentresgardent douce\tit{m}t\\
+		L uns de lautre pitie a g\ra{n}t $\cdot$\\
+		F loires apele Blancheflor\\ 
+		B ele ore auons de mort poor\\ 
+		S i auons droit $\cdot$ car nos sau\tit{o}s\\
+		\Que{} sanz respit andui morrons\\ 
+		M es bele ce uous ai ge fet\\
+		\PAR{} moi uenez uous a ce plet\\ 
+		S ene fusse entrez en la tor\\
+		N eussiez pas ceste poor $\cdot$\\
+		D eus foiz deusse \bien{} morir\\ 
+		S el poist nature soufrir\\
+		V ne por uous autre por moi\\ 
+		C ar tout ce uous ai fet \PAR{} foi\\ 
+		S alamiral fust a plesir\\
+		P ource ne deussiez morir\\ 
+		S e il lau\er{i}te sauoit\\
+		I e cuit \que{} pitie l\tit{e}{} pr\tit{e}droit\\
+		M es il est foux \et{} de putaire\\
+		D e descouurir ne sai \que{} faire\\
+		B ele \vostre{} annel \bien{} gardez\\
+		T ant con laiez ca ne morrez\\ 
+		B lancheflor resp\tit{o}t enplorant\\
+		A mis floires tort auez grant\\ 
+		B iaus amis floires de ta mort\\
+		G en ai la courpe \et{} tout le tort\\ 
+		A mis moi tieg a acheson\\ 
+		p\OR{} quoi montastes el donion\\
+		N i uenissiez se ie ni fusse
+		
+		\columnbreak \resetlinenumber
+		
+		P our tant por uous morir deusse\\
+		P ourmoi estes en iugement\\ 
+		A mis chiers \vostre{} anel uos r\tit{e}t\\
+		C ar par lui ne uueill pas garir\\
+		P ource que uous doiez morir
+		\lettrine[lines=2]{I}{l} iure dieu nu retendra\\ 
+		Car ainz de li sil puet morra\\ 
+		E le uoit quil n\tit{e}{} \pre ndra mie\\
+		\PAR{} mau talent le gete ahie\\
+		$\cdot$I$\cdot$ rois lapris qui lentendi\\
+		Q uant letint \molt{} sen esioi\\ 
+		E insi \PAR lant li enfant u\tit{i}drent\\
+		P lorant \et{} \PER{} les ma\tit{i}s se t\tit{i}drent\\
+		D e leur cuer souuent sopiroi\tit{e}t\\
+		C ar grant poor de mort auoient\\ 
+		P iteuse\tit{m}t sentresgardoient\\
+		\et{} ne por\quant{} tant bel estoient\\ 
+		E n leur tristeur de lor biaute\\
+		N e furent ainc enf\tit{a}t troue\\
+		P aris de troie $\cdot$ nasalon\\ 
+		P artenopiex ni pomedon\\ 
+		N e leda ne sa fille helaine\\ 
+		P ourcui paris ot ma\tit{i}te pa\tit{i}ne\\
+		E n lor aez tant bel ne furent\\
+		\con{} cil erent \quant{} morir durent
+		\lettrine[lines=2]{F}{loires} li enfes est \molt{} biax\\
+		De son aage damoisiax\\
+		A age auoit de xiiii$\cdot$ anz\\
+		\et{} nepourec assez est granz\\ 
+		S i sourcil sont brun \et{} petit\\ 
+		N us hom de char pl\us{} biau ne uit\\ 
+		S i oill sont gros por le plorer\\ 
+		N us ne sen poist saoler\\ 
+		D els esgarder sil fussent lie\\ 
+		M es de plorer sont empirie\\ 
+		S a face resemble soleil\\ 
+		\Que{} ueons \PAR{} matin \er{u}meil\\ 
+		N ensa face nen son \er{g}non\\
+		N auoit ne barbe ne \er{g}n\tit{o}{} $\cdot$
+ 		\end{paginamanoscritto}
+ 		\begin{paginamanoscritto}{18r}
+ 		I cendal \er{u}meil uestu ot $\cdot$\\
+ 		L aciez se fu au mielz quil pot $\cdot$\\
+ 		D esfublez fu iouste samie $\cdot$\\
+ 		Q ui de biaute nu passe mie\\
+ 		E le iert desfublee ensement\\
+ 		P lorant atend\tit{e}t iugement\\ 
+ 		G reue auoit droite\\ 
+ 		\et{} bien menee $\cdot$\\
+% 		cosi per riempire spazio
+		D e son chief a sa gu\tit{i}ple oste $\cdot$ \\
+		E lz auoit clers uairs \et{} rianz\\ 
+		P lus que iame respl\tit{e}diss\tit{a}z\\
+		Q uant liee estoit ou \quant{} ploroit\\ 
+		Q ui certement la regardoit\\ 
+		A ses ieulz ne la perceust\\ 
+		F ors aus lermes \que{} triste fust\\
+		S a face iert de coulor de rose\\
+		\et{} plus clere que nule chose\\ 
+		L es narilles auoit mielz\\
+		\Que{} sil fussent as ma\tit{i}s portretes\\ 
+		B ouche ot \bien{} fete \PAR{} mesure\\
+		M ieulz ne la sot fere nature\\ 
+		Q ui fust en fame n\tit{e}{} meschine\\ 
+		N enduchesse ne en reine $\cdot$\\
+		L eures pour bien beisier grosetes\\
+		\et{} selonc mesure espessetes\\ 
+		L es denz auoit petiz serrez\\
+		B lans conme yuoires reparez\\
+		D e sa bouche ist sa doce ala\tit{i}ne\\
+		V iure en puet en une sema\tit{i}ne\\
+		Q ui au lundi la beseroit\\ 
+		E n la semainne fa\tit{i}{} nauroit\\ 
+		L e col ot tel \et{} le menton \\
+		\con{} conuient a lautre fac\tit{o}{} $\cdot$\\
+		L a char auoit toute pl\us\\
+		B lanche Blanche\\
+		\Que{} nest la fleur deseur la b\ra{n}che\\
+		D ecors est ele tant \bien{} fete\\
+		\con{} sele fust as mains p\OR trete\\
+		B lanches mains ot
+		
+		\columnbreak \resetlinenumber
+		
+		\et{} Grelles doiz $\cdot$ \\
+%		cosi per riempire spazio
+		L ons \PAR{} mesure formez droiz\\ 
+		N a si sage houme el \PAR lement\\
+		Q ui sache es lire le plus gent\\ 
+		D e leur biaute tuit sesbahir\tit{e}t\\
+		Q uant el pales entrer les uirent\\ 
+		N a si felon home en la court\\ 
+		Q ui de pitie por eus ne plourt\\
+		\et{} \molt{} uolen\ier{t}s trestornasent\\ 
+		L e iugement se il osassent\\ 
+		M es lamirant est tant iriez\\ 
+		D euls ne li \pre nt nule pitiez\\ 
+		O iant toz les a fet iugier\\ 
+		\et{} en apres an deus lier\\ 
+		E n une place en la cite\\ 
+		O nt dui serf $\cdot$i$\cdot$ feu alume\\ 
+		I l les enfet andeus me\er{n}\\
+		E l feu les conmande a ge\er{t}\\
+		Q uant li baron liez les uir\tit{e}t\\
+		D e toutes \PAR z g\ra{n}t duel \tit{e}{} fir\tit{e}t\\
+		P our grant pitie\\ 
+		P our grant amour\\ 
+		E l pales plorent li plusor\\
+		\et{} dient tuit \que{} il mal furent\\
+		Q uant si fete\tit{m}t morir dur\tit{e}t\\
+		S e il poissent ne osassent\\
+		D e grant auoir les rachetass\tit{e}t
+		\lettrine[lines=2]{L}{i} rois qui lor annel trouua\\
+		Quant la pucele le geta\\ 
+		T endrement plore de pitiez\\ 
+		A lamiral sest acointiez\\
+		T out le \con seill \que{} il ooit\\
+		A lamiral le recontoit\\ 
+		L amirant les fet apeler\\ 
+		P ource ques uelt oir \PAR ler\\ 
+		A mbedeus a mis a reson\\ 
+		F loires demande c\tit{o}me a n\tit{o}{} $\cdot$\\
+		I l respont con lapele floire\\
+		\et{} aprendre fu a montoire $\cdot$
+		\end{paginamanoscritto}
+		\begin{paginamanoscritto}{18v}
+		Q uant blan $\cdot$ li fu emblee\\ 
+		O r la encest pais trouuee\\
+		I e iur sire pour blancheflor\\
+		Q uonc ne sot quant uinc \tit{e}{} la tor\\ 
+		E se uous uenoit a plesir\\
+		Q uant nel sot nen deuroit morir\\ 
+		P our lui \et{} por moi mocirroiz\\ 
+		C ar sil uous plest ce est \bien{} droiz\\
+		E le ni a courpes ne tort $\cdot$\\
+		\et{} por moi est iugiez a mort\\
+		B lancheflor respont \molt{} marrie\\
+		S ire nu mescreez uos mie $\cdot$\\
+		\PAR{} ma foi ie sui lacheson\\ 
+		P our quoi il monta el donion\\ 
+		S eil ni seust blancheflor\\
+		I auoir ne montast en la tor\\ 
+		G e sui acheson de sa mort\\ 
+		G en ai la coupe \et{} tout le tort\\
+		I l est despaigne fiuz dun roi\\ 
+		G rant duel iert $\cdot$\\
+%		cosi per riempire spazio
+		S eil muert por moi\\ 
+		\PAR{} droit doit uiure \et{} ie morir\\
+		S ire se uous uient a plesir\\ 
+		F loires dist ne la creez mie\\ 
+		M oi ociez leissiez mamie\\ 
+		I l leur respont andui morrez\\ 
+		S anz demorer ia ni faudrez\\ 
+		G e meismes m\tit{e}{} uengere\\
+		\et{} de uous $\cdot$ii$\cdot$ le chief \pre ndre
+		\lettrine[lines=2]{S}{espee} toute nue a \isuper{p}se\\
+		Banche flour saut\\
+		A uant sest mise\\
+		\et{} floires la retrete arriere\\
+		Ni morrez pas fet il \pre miere\\
+		H om sui si ne doi pas soufrir\\
+		\Que{} auant moi doiez morir\\
+		D euant se met le col estent\\ 
+		B lan $\cdot$ \PAR{} le braz le prent\\
+		A rrier le tret soi met au\tit{a}t
+		
+		\columnbreak \resetlinenumber
+		
+		L e col estent tout en \pre sent\\ 
+		C haucuns uoloit por li morir\\ 
+		L i autres nel uoloit sofrir\\ 
+		T uit cil g\ra{n}t pitie en auoient\\ 
+		Q ui tel duel fere leur ueoient\\ 
+		\PAR{} lasale tuit en ploroient\\ 
+		R oy \et{} baron ques esgardoient\\ 
+		N us hons ne uit ainc iuge\tit{m}t\\
+		D ont tant honme fuss\tit{e}t dolent\\
+		D ont enprist lamirant pitiez\\
+		I asoit ce \que il fust iriez\\
+		Q uant chaucuns uoit au\tit{a}t saillir\\
+%		saillir è scritto alla fine del v. precedente
+		P ource que primes ueult morir\\
+		\et{} tendrement les uoit plorer\\
+		D e pitie nu puet esgarder\\
+		T uit cil quel uirent en sont lie\\ 
+		T ant conioie \con{} pour pitie $\cdot$\\
+		L i rois qui trouua lor anel\\ 
+		L a esgarde si len fu bel\\ 
+		O r uoit que leus est de \PAR ler\\ 
+		M oult se paine dels deliurer\\ 
+		D ont en apele les barons\\ 
+		S eingn\OR{} fet il bien deurions\\
+		S i conseillier \nostre{} seignor $\cdot$\\
+		\Que{} cest plet finast asennor $\cdot$\\
+		C e set on bien certeinne\tit{m}t\\
+		\Que{} morir doiuent uoirement\\
+		S e touz est fez li iugemenz\\ 
+		D e la merci est mes noienz\\ 
+		M es se de ce auoit pitie\\ 
+		L i amiranz quen a iugie\\ 
+		M es \que{} floires tretout lidie\\ 
+		S on errement $\cdot$ \et{} nu lest mie\\ 
+		\et{} conme il entra en la tor\\ 
+		\et{} conment ama blan $\cdot$\\
+		\Que{} dira len sil les ocit\\ 
+		N iert pas grant \isuper{p}s si \con ie \qui t\\
+		S e illes $\cdot$ii$\cdot$ enfanz afole\\
+		\Molt{} eniert \PAR{} tout g\ra{n}t \PAR ole $\cdot$
+		\end{paginamanoscritto}
+		\begin{paginamanoscritto}{19r}
+		\Molt{} uaudroit mielz si \con iespoir\\ 
+		L i engins de floire a sauoir\\
+		\et{} confetement il entra $\cdot$\\
+		E n la tour \et{} qui li aida\\ 
+		L i amiranz pris en auroit\\
+		\et{} mest auis \que{} mielz seroit\\
+		E quant il son engin sauroit\\ 
+		C ontreguetier mielz s\tit{e}{} porroit\\ 
+		\et{} si fera seil est sages\\ 
+		T uit dient ce seroit b\ra{r}nages
+		\lettrine[lines=2]{Q}{uant} lamiranz le los\\
+		Bel len fu si leur otroia\\
+		\PAR{} don de mort mes \que{} uoir die\\
+		F loires $\cdot$ sil a chiere sa uie\\ 
+		F loires respont uoir n\tit{e}{} diroie\\
+		p\OR{} nule rien car ne uoudroie\\
+		S e ensement nel \PAR donnez\\ 
+		S e seur eus poete auez\\
+		A touz ceus qui men \tit{o}t aidie\\
+		S ecoreu \et{} conseillie\\ 
+		L amirant en a correcie\\ 
+		\et{} dist que ia niert otroie\\
+		I a niert \canc{i}\canc{a}{} tant entre\isuper{p}s dep[\cruxdesp\cruxdesp]z\\
+		\Que{} cist otroiz ia leur soit fez\\ 
+		D ont saut $\cdot$ uns eues\que s \tit{e}piez\\
+		Q ui du \PAR don estoit \molt{} liez\\ 
+		A miranz sire petit uaut\\ 
+		S eles ocis \quant{} els n\tit{e}{} chaut\\ 
+		F ai en le los de tes barons\\ 
+		V is mest \que{} sen\textsuperscript{s} est \et{} reisons\\ 
+		F loires li enfes ne dit mie\\ 
+		\Que{} il soient de ta baillie $\cdot$\\
+		E stre puet $\cdot$ gre ne t\tit{e}{} saur\tit{o}t\\
+		C ar de ta poete ne sont\\ 
+		M es ce \que en puez \PAR don\er{n}\\
+		\PAR{} donne le si fai \que{} ber $\cdot$\\
+		M oult uaut mielz leg\tit{i}g aoir\\
+		\Que{} les enfanz ueoir morir\\ 
+		\Que{} les enfanz ueoir morir
+		
+		\columnbreak \resetlinenumber
+		
+		C ar doumages sera \molt{} granz\\
+		S e ociez les $\cdot$ii$\cdot$ enfanz\\ 
+		C ar de leur biaute nest mese\OR\\
+		P lus biaus ne pot for\er{m}{} nate\OR\\
+		T uit sescrient \bien{} est afere\\
+		\PAR{} donne lor roi debonere\\
+		\Molt{} li crient tretuit \er{m}ci\\ 
+		L i amiranz \quant{} ce oi\\ 
+		N eles ueult mes oir tretoz\\
+		\PAR{} donne lor si fet \que{} prouz
+		\lettrine[lines=2]{T}{uit} li baron l\tit{e}{} \er{m}cierent\\
+		\et{} de ce fet \molt{} le loerent\\ 
+		\Molt{} ensont tuit ens\tit{e}ble lie\\ 
+		\et{} floires a encomencie\\ 
+		S i haut tuit loient\\ 
+		L i mielz oiant \et{} li pl\us{} sourt\\
+		\et{} dist conment il ont erre\\ 
+		D es ice iour quil furent ne\\
+		C onme il ama en sa \con tree\\ 
+		P arquel engin li fu emblee\\ 
+		L e duel quil fist tot a \con te\\
+		\con{} ment issi de son regne\\ 
+		P our blan $\cdot$ samie \que rre\\ 
+		S on oirre \et{} \PAR{} mer \et{} \PAR{} \er{t}re\\
+		\et{} \con{} ses hostes c\ier{h}{} le tint\\
+		\et{} \con me en babyloine uint\\ 
+		\et{} \con ment il le \con seilla\\ 
+		\et{} con le portier engigna\\
+		\con{} fu portez en la corbeille\\ 
+		D ont ristrent tuit a g\ra{n}t \er{m}ueille\\
+		A pres \con{} fu entre eles mis\\
+		\et{} \con{} fu presente claris\\ 
+		\et{} conme il fu de si \que{} la\\
+		\Que{} li amiranz les trouua\\ 
+		S on conte \et{} sa reson afine\\
+		L amirant humble\tit{m}t \tit{e}cline\\
+		A us piez li chiet \er{m}ci li crie\\
+		Q uil li rende por dieu samie\\
+		C ar sil en pert la druerie
+		\end{paginamanoscritto}
+		\begin{paginamanoscritto}{19v}
+		D ont ueult mielz la mort \que{} la uie
+		\lettrine[lines=2]{L}{i} amiranz a fet \que{} prouz\\ 
+		\isuper{p}s a conseill des bar\tit{o}s toz\\
+		P ar la main floires\\
+		L ors pris a $\cdot$\\
+		L ez lui lasist puis le besa\\
+		G rant semblant\\ 
+		L i moustra damour\\ 
+		A ussi fist il a blancheflor\\ 
+		C ar \molt{} li a fet g\ra{n}t f\ra{n}chise\\
+		\PAR{} la main Blan$\cdot$ a prise\\
+		\et{} floires \PAR{} lautre ma\tit{i}{} prent\\
+		A pres \PAR ole franche\tit{m}t\\
+		G e uous rent fet il uostre amie\\ 
+		\et{} floi$\cdot$ for\tit{m}t len \er{m}cie\\
+		A ndui li sont cheoiz au piez\\ 
+		E stroite\tit{m}t liont besiez\\ 
+		\et{} illes enfet redre\er{t}\\
+		F loires uelt fere \chevalier\\
+		D es meilleurs \con roiz \que ilot\\
+		L e conroia au mielz \qui l pot\\ 
+		O nques pri\tit{a}s li rois detroie\\ 
+		N efu adoubez atel ioie\\ 
+		V ns esperons dor \et{} damor\\
+		L i chauca bele blan$\cdot$\\
+		L i amiranz li ceint lespee\\ 
+		Q ui de fin or fu enheudee\\
+		P uis li afuble $\cdot$i$\cdot$ tel mantel\\ 
+		N us hom de char ne uit t\tit{a}t bel\\ 
+		L a penne en ert de marmor\tit{i}s\\
+		\et{} li pailes outre marins\\ 
+		\et{} la liste en fu aorfres\\
+		P lus bele ne \er{u}rez iames\\ 
+		\et{} \quant{} illot fet \chevalier\\
+		M ener le fet en $\cdot$i$\cdot$ mous\ier{t}\\
+		B lanch\char"02BC $\cdot$ li fet espouser\\
+		\et{} puis fet claris ame\er{n}\\
+		\PAR{} le conseill de blan$\cdot$\\
+		L aprent lamiral aoisor
+		
+		\columnbreak \resetlinenumber
+		
+		M es blan$\cdot$ \molt{} li proia\\
+		\et{} touz ses diex li coniura\\
+		\et{} floires len ra \molt{} prie\\
+		\et{} de bon cuer humilie\\ 
+		\Que{} il ia claris nocirra\\ 
+		N e autre fame ne \pre ndra\\
+		C laris en \tit{o}t au sort menee\\
+		S a la fontaine trespassee\\
+		L eue remaint en sacolor\\
+		N e onques ne mua color\\
+		Q uant passe fu la pucele\\ 
+		L eue remest \et{} clere \et{} bele\\ 
+		V ne flor de larbre sailli\\
+		D esus le chief claris chai\\
+		Q uant \PAR{} le sort lont demenee\\
+		L i amiranz la coronnee\\
+		E l chief li mist \que ronne dor\\ 
+		D u plus tres fin de son tresor\\
+		P uis lespousa \molt{} riche\tit{m}t\\
+		A ssez iot or \et{} argent
+		\lettrine[lines=2]{T}{uit} li baron de la cite\\
+		A la feste sont assemble\\ 
+		C ele feste fu bien ioie\\ 
+		D e toutes \PAR z bien esbaudie\\
+		T umber ifont bestes \et{} ors\\ 
+		G rant feste iot de iugleors\\
+		F loires son bon oste manda\\ 
+		\et{} \canc{b}l\canc{a}\canc{n} $\cdot$ le por\er{t}{} pas noblia\\ 
+		A tant fu leue demandee\\ 
+		L i cham\er{b}lans lont aportee\\ 
+		Q uant laue ont si sont assis\\ 
+		L i amiranz assiet claris\\ 
+		D e iouste soi c\tit{o}me soisor\\ 
+		\et{} dautre\PAR t mist blanchefl\char"02BC\\
+		F loires sasist iouste sa drue\\ 
+		G rant ioie en a \quant{} la ueue\\
+		P our detrenc\ier{h}{} pas nu lessast\\
+		\Que{} uoiant toz ne la bei\canc{s}sast\\
+		\PAR{} le pales tretuit sescrient
+ 		\end{paginamanoscritto}
+ 		\begin{paginamanoscritto}{20r}
+ 		\et{} en riant au\quant{} li dient\\
+ 		F loires a cest mes u\us{} tenez\\ 
+ 		B ien nous fera se uous lamez\\ 
+ 		L a ot feste ioieuse \et{} grant\\
+ 		B ien iseruirent li seriant\\ 
+ 		C lare portent li bouteillier\\ 
+ 		N iot hanap ne fust dor\ier{m}\\
+ 		E n bons hennas ouure dorfin\\ 
+ 		p ortent clare \et{} le blanc uin\\
+ 		L a nuit burent a grant foison\\ 
+ 		T uit furent yure li garcon $\cdot$\\
+ 		N e sauriez riens porpenser\\
+ 		\Que{} la ne ueissiez porter $\cdot$\\
+ 		G rues \et{} gentes \et{} herons\\ 
+ 		O struces cignes \et{} paons\\ 
+ 		N iules oublees \et{} bingnez\\
+ 		\et{} pastez de uis oiselez $\cdot$\\
+ 		\et{} quant il cez pastez brisoient\\ 
+ 		L i oiselet par tout uoloient\\ 
+ 		D ont ueissiez les enfantez\\ 
+ 		S aillir apres les oiselez\\ 
+ 		L a ueissiez les estrinnenz\\ 
+ 		V ieles \et{} enchantemenz\\ 
+ 		A tant es uous $\cdot$x$\cdot$ \chevalier s\\
+ 		Q ui aportent a floire bries\\ 
+ 		D euant lamirant sarrester\tit{e}t\\
+ 		\et{} lui \et{} floire saluerent\\ 
+ 		D e son pere nonc\tit{e}t la mort\\ 
+ 		\et{} de \canc{s}o\canc{n}{} sa mere le duel fort\\
+ 		S ire font il de par uoz homes\\ 
+ 		L es plus uaillanz auos n\tit{o}c\tit{o}mes\\
+ 		E n \vostre{} terre arrier ralez\\ 
+ 		\Que{} tretout empes la raurez
+ 		\lettrine[lines=3]{Q}{uant} floires ot \que st mort s\tit{o}{} \PER e\\
+ 		Grant duel enfet \et{} de samere\\ 
+ 		Il \et{} samie grant duel font\\ 
+ 		\er{V}{} s lamirant regarde ont\\ 
+ 		B onne\tit{m}t demand\tit{e}t \con giez\\ 
+ 		L i amiranz en est \molt{} liez
+ 		
+ 		\columnbreak \resetlinenumber
+ 		
+ 		P uis dist se uoulez remanoir\\ 
+ 		M oult auroiz bien \vostre{} uoloir\\ 
+ 		I e uous feroie coronner $\cdot$\\
+ 		\et{} riche reaume donner\\ 
+ 		R iche reaume uos donroie\\ 
+ 		\et{} dorfin uous coronneroie\\ 
+ 		F loires respont ni rema\tit{i}dra\\
+ 		L amiranz du sien li donra\\ 
+ 		T ant con floires \tit{e}{} uelt \et{} plus $\cdot$\\
+ 		S on bon annel li r\tit{e}t li dus\\ 
+ 		L i amiranz li racheta\\ 
+ 		S a bonne coupe quil porta\\ 
+ 		L i enfes floires sen reuet\\ 
+ 		M oult riche conroy li \tit{o}t fet\\ 
+ 		\Molt{} en iot qui besie lont\\
+ 		A damedieu comande sont\\ 
+ 		F loires sen uet liez \et{} dolenz\\ 
+ 		P our pere \et{} por mere pensanz\\ 
+ 		D e lautre \PAR t ioie dema\tit{i}ne\\
+ 		P our blan$\cdot$ \que il en ma\tit{i}ne\\
+ 		O i auez quele ot \PER due\\ 
+ 		T ant la quist dex li a r\tit{e}due\\ 
+ 		F loires sen uet samie \tit{e}{} ma\tit{i}ne\\
+ 		T ant a erre aquel \que{} paine\\ 
+ 		Q uen son pais est reuenuz\\ 
+ 		\et{} a grant ioie receuz\\ 
+ 		T uit li bar\tit{o}{} contre li uinr\tit{e}t\\
+ 		A lencontrer g\ra{n}t ioie firent\\
+ 		S a coronne li aporterent\\ 
+ 		\PAR{} la fleur dor li presenterent\\ 
+ 		F loires sefet crestien\er{n}\\
+ 		\et{} apres a roy coron\er{n}\\
+ 		P our blan$\cdot$ la soe amie\\ 
+ 		A pris la crestienne uie\\ 
+ 		Q uant il se fu crestiennez\\ 
+ 		T ouz ses barons a ass\tit{e}blez\\ 
+ 		P uis lor prie \PAR{} bonne amor\\ 
+ 		Q uil croient dieu \nostre{} seign\OR\\
+ 		\et{} quil praign\tit{e}t bautize\tit{m}t $\cdot$
+ 		
+ 		\end{paginamanoscritto}
+ 		\begin{paginamanoscrittoUna}{20v}
+ 		P our amor dieu \molt{} lieement\\ 
+ 		D e ses barons tuit li plusour\\ 
+ 		S e baptizierent ace iour $\cdot$\\
+ 		L i bauptiziers la gent uileinne\\
+ 		D ura bien pres dune sema\tit{i}ne\\
+ 		Q ui bauptizier ne se uoloit\\ 
+ 		N e en dieu croire ne uoloit\\ 
+ 		F loires le feisoit detrenc\ier{h}\\
+ 		A rdoir en feu ou escorchier\\ 
+ 		Q uant le regne ot adieu torne\\ 
+ 		F loires $\cdot$i$\cdot$ duc a esgarde\\ 
+ 		T out le plus riche de sa \er{t}re\\
+ 		\et{} qui plus puet ma\tit{i}te\er{n}{} guerre\\ 
+ 		A u plus uaillant duc de\\ 
+ 		D onna la mere blancheflor\\ 
+ 		E stes lauous \bien{} aueree\\ 
+ 		\Molt{} laura fortune esleuee\\ 
+ 		F ortune qui la mise ius\\ 
+ 		\Molt{} tost laura mise desus
+ 		\lettrine[lines=2]{Q}{uant} sa fille uoit coronnee\\
+ 		\et{} ele est duchesse clamee\\ 
+ 		a dame dieu graces en rent\\ 
+ 		\et{} sel mercie durement\\ 
+ 		C i faut li contes du roi floire\\ 
+ 		D iex nous mete toz en sagloire
+ 		\\
+ 		\\
+ 		\\
+ 		E xplicit floires \et{} blan \\
+ 		cheflour $\cdot$ 
+ 		
+ 
+ 		
+ 		\end{paginamanoscrittoUna}
+	
+\end{document}
