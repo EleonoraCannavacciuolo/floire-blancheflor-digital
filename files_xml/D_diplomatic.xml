@@ -49,8 +49,8 @@
     <!-- Generated from files_tex/19152_TrascrizioneDiplomatica.tex by tex2tei.py: edit the .tex, not this file. -->
     <pb n="193r" facs="f393.item"/>
     <cb n="a"/>
-    <l>C i<g ref="#abbr-con">ꝯ</g>mence le romanz de floire <pc>·</pc></l>
-    <l><g ref="#abbr-et">&#xF158;</g> de blanche flor <pc>·</pc></l>
+    <l><hi rend="rubric">C i<g ref="#abbr-con">ꝯ</g>mence le romanz de floire <pc>·</pc></hi></l>
+    <l><hi rend="rubric"><g ref="#abbr-et">&#xF158;</g> de blanche flor <pc>·</pc></hi></l>
     <l><hi rend="lettrine" style="line-height:6">S</hi>eignor baro<g ref="#abbr-nasal-tilde">&#x0303;</g></l>
     <l>or entendeiz</l>
     <l>faites pais</l>
@@ -3235,7 +3235,7 @@
     <l><g ref="#abbr-Molt">M lʼt</g> est ceste u<g ref="#abbr-er">ʼ</g>goigne gra<g ref="#abbr-nasal-tilde">&#x0303;</g>z</l>
     <l><g ref="#abbr-Quar">Q r&#x1DD3;</g> respoirez acest messaige</l>
     <l><g ref="#abbr-Qui">Q<hi rend="sup">i</hi></g> chalange uostre h<g ref="#abbr-er">ʼ</g>itaige</l>
-    <l><g ref="#abbr-Quant">Q ñt</g> ilnia p<g ref="#abbr-isuper">&#x0365;</g>n<del type="dot-below">g</del><g ref="#abbr-csuper">&#x0368;</g>e ne roi</l>
+    <l><g ref="#abbr-Quant">Q ñt</g> ilnia p<g ref="#abbr-isuper">&#x0365;</g>n<subst><del type="dot-below">g</del><add place="above">c</add></subst>e ne roi</l>
     <l><g ref="#abbr-Qui">Q<hi rend="sup">i</hi></g> lli die ne ce ne <g ref="#abbr-quoi">q<hi rend="sup">o</hi>i</g></l>
     <l>D onez respit moi <g ref="#abbr-et">&#xF158;</g>mamie</l>
     <l><g ref="#abbr-Que">Qʼ</g> ni <g ref="#abbr-per">ꝑ</g>don menbre ne uie</l>

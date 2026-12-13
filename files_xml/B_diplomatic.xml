@@ -151,7 +151,7 @@
     <l>Q ui a lapostre sert uoee</l>
     <l>A inz quele issist de la <g ref="#abbr-con">ꝯ</g>tree</l>
     <l>P our son mari qui morz estoit</l>
-    <l>D e cui <metamark function="transposition" place="above">″</metamark>enfant <metamark function="transposition" place="above">″</metamark>ou uentre auoit</l>
+    <l>D e cui <metamark function="transposition" place="above">″</metamark><seg xml:id="transp1" corresp="#transp2">enfant</seg> <metamark function="transposition" place="above">″</metamark><seg xml:id="transp2" corresp="#transp1">ou uentre</seg> auoit</l>
     <l>L i <g ref="#abbr-chevalier">chʼr</g>s se uout defendre</l>
     <l>M es il ne chaut de lui uif <g ref="#abbr-pre">pʼ</g>ndre</l>
     <l>A inz locient sel leisse<g ref="#abbr-nasal-tilde">&#x0303;</g>t mort</l>
@@ -195,8 +195,8 @@
     <l><g ref="#abbr-Molt">M lʼt</g> se feisoit amer a touz</l>
     <l>L a roine <g ref="#abbr-molt">mlʼt</g> bie<g ref="#abbr-nasal-tilde">&#x0303;</g> seruoit</l>
     <l><g ref="#abbr-con">ꝯ</g> me cele cui ele estoit</l>
-    <l><pc>·</pc>I<pc>·</pc> iour auint <g ref="#abbr-que">q&#x0305;</g> la<metamark function="transposition" place="above">″</metamark>roine</l>
-    <l>O uuroit es chambres la<metamark function="transposition" place="above">″</metamark>meschine</l>
+    <l><pc>·</pc>I<pc>·</pc> iour auint <g ref="#abbr-que">q&#x0305;</g> la<metamark function="transposition" place="above">″</metamark><seg xml:id="transp3" corresp="#transp4">roine</seg></l>
+    <l>O uuroit es chambres la<metamark function="transposition" place="above">″</metamark><seg xml:id="transp4" corresp="#transp3">meschine</seg></l>
     <pb n="2r" facs="f13.item"/>
     <cb n="a"/>
     <l><pc>·</pc>I<pc>·</pc> gonfanon qui ert le Roy <pc>·</pc></l>
@@ -1701,7 +1701,7 @@
     <l>A incois <g ref="#abbr-per">ꝑ</g>droiz ce cuit la uie</l>
     <l>C ar se lamirant ot ce dire</l>
     <l>V ous serez liurez a martire</l>
-    <l>N <del type="dot-below">S</del> a si riche home en cest pais</l>
+    <l><subst><del type="dot-below">S</del><add place="left">N</add></subst> a si riche home en cest pais</l>
     <l>S autretel plet auoit empris</l>
     <l><g ref="#abbr-Que">Qʼ</g> <g ref="#abbr-par">ꝑ</g> force ne par auoir <pc>·</pc></l>
     <l>I a la reust si con gespoir</l>
