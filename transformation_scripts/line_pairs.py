@@ -1,0 +1,138 @@
+"""Pair the lines of a diplomatic edition with the verses of its interpretative one.
+
+The diplomatic TEI has one <l> per line of the manuscript, the interpretative
+TEI one <l> per verse, and the two do not always match: a verse can run over
+two lines of the manuscript (B), a line can be written twice (D), a lettrine
+can take a line of its own (A), a rubric can stand before the first verse (D).
+
+The pairing compares the letters of the two texts, in order (dynamic
+programming over a band around the diagonal). Each step pairs one line with
+one verse, two lines with one verse, or one line with two verses, or leaves
+a line or a verse unpaired; the similarity of two lines is the overlap of
+their letter pairs (Dice coefficient), after both have been reduced to plain
+lowercase letters (u for v, i for j and y).
+
+Used by build.py, which writes the result as docs/<version>/<ms>_lines.js for
+js/view-switch.js (switching edition keeps the same line on screen).
+"""
+from __future__ import annotations
+
+import re
+import unicodedata
+import xml.etree.ElementTree as ET
+from collections import Counter
+from pathlib import Path
+
+TEI = "{http://www.tei-c.org/ns/1.0}"
+DIGITS = "0123456789abcdefghijklmnopqrstuvwxyz"
+
+
+def _text(el: ET.Element) -> str:
+    # the text of a line without its editorial notes
+    parts = [el.text or ""]
+    for child in el:
+        if child.tag != f"{TEI}note":
+            parts.append(_text(child))
+        parts.append(child.tail or "")
+    return "".join(parts)
+
+
+def _letters(s: str) -> str:
+    s = unicodedata.normalize("NFD", s).lower()
+    s = re.sub(r"[^a-z]", "", s)
+    return s.replace("v", "u").replace("j", "i").replace("y", "i")
+
+
+def lines(tei_file: Path) -> list[str]:
+    body = ET.parse(tei_file).find(f".//{TEI}body")
+    return [_letters(_text(l)) for l in body.iter(f"{TEI}l")]
+
+
+class _Similarity:
+    def __init__(self):
+        self.grams: dict[str, Counter] = {}
+
+    def _grams(self, s: str) -> Counter:
+        g = self.grams.get(s)
+        if g is None:
+            g = Counter(s[k:k + 2] for k in range(len(s) - 1)) if len(s) > 1 else Counter([s])
+            self.grams[s] = g
+        return g
+
+    def __call__(self, a: str, b: str) -> float:
+        if not a or not b:
+            return 0.0
+        ga, gb = self._grams(a), self._grams(b)
+        return 2 * sum((ga & gb).values()) / (sum(ga.values()) + sum(gb.values()))
+
+
+def pair(dipl: list[str], verses: list[str]) -> list[int]:
+    """For each diplomatic line, the number (1-based) of its verse.
+
+    A line paired with no verse gets the next verse (the one it stands
+    before); a line paired with two verses gets the first.
+    """
+    n, m = len(dipl), len(verses)
+    band = 40                   # around the diagonal from (0, 0) to (n, m)
+    sim = _Similarity()
+    step, skip = 0.5, -0.6      # cost of a pairing, of an unpaired line
+    best = {(0, 0): 0.0}
+    back = {}
+
+    def offer(key, score, prev, op):
+        if score > best.get(key, float("-inf")):
+            best[key] = score
+            back[key] = (prev, op)
+
+    for i in range(n + 1):
+        centre = i * m // max(n, 1)
+        for j in range(max(0, centre - band), min(m, centre + band) + 1):
+            s = best.get((i, j))
+            if s is None:
+                continue
+            if i < n and j < m:
+                offer((i + 1, j + 1), s + sim(dipl[i], verses[j]) - step, (i, j), "1:1")
+            # (two lines for one verse only when the line is short for it, and
+            # the other way round: this keeps the build fast)
+            if i + 1 < n and j < m and len(dipl[i]) < 0.8 * len(verses[j]):
+                offer((i + 2, j + 1), s + sim(dipl[i] + dipl[i + 1], verses[j]) - step, (i, j), "2:1")
+            if i < n and j + 1 < m and len(dipl[i]) > 1.25 * len(verses[j]):
+                offer((i + 1, j + 2), s + sim(dipl[i], verses[j] + verses[j + 1]) - step, (i, j), "1:2")
+            if i < n:
+                offer((i + 1, j), s + skip, (i, j), "line")
+            if j < m:
+                offer((i, j + 1), s + skip, (i, j), "verse")
+
+    verse_of = [0] * n
+    key = (n, m)
+    while key != (0, 0):
+        (i, j), op = back[key]
+        if op in ("1:1", "1:2"):
+            verse_of[i] = j + 1
+        elif op == "2:1":
+            verse_of[i] = verse_of[i + 1] = j + 1
+        elif op == "line":
+            verse_of[i] = min(j + 1, m)
+        key = (i, j)
+    return verse_of
+
+
+def encode(verse_of: list[int]) -> str:
+    """One character per line: how many verses on from the line before (base 36)."""
+    out, prev = [], 0
+    for v in verse_of:
+        d = v - prev
+        if not 0 <= d < len(DIGITS):
+            raise ValueError(f"cannot encode a step of {d} verses")
+        out.append(DIGITS[d])
+        prev = v
+    return "".join(out)
+
+
+def script(diplomatic: Path, normalised: Path) -> str:
+    """The text of <ms>_lines.js."""
+    data = encode(pair(lines(diplomatic), lines(normalised)))
+    return ("// Generated by build.py (transformation_scripts/line_pairs.py): do not edit.\n"
+            "// One character per line of the diplomatic edition: how many verses of the\n"
+            "// interpretative edition on from the line before (base 36). Read by js/view-switch.js.\n"
+            f"window.linePairs = \"{data}\";\n")

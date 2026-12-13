@@ -43,6 +43,7 @@
           <xsl:call-template name="site-footer"/>
         </div>
         <xsl:call-template name="scroll-to-top"/>
+        <xsl:call-template name="view-switch-scripts"/>
       </body>
     </html>
   </xsl:template>

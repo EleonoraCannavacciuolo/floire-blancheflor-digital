@@ -26,7 +26,7 @@ pip install "saxonche~=13.1" "fonttools[woff]~=4.0"
 python build.py
 ```
 
-`python build.py --check` vérifie, sans rien modifier, que les pages publiées correspondent bien aux sources. Elle vérifie aussi que les polices du site contiennent tous les caractères employés. Les folios et le nombre de vers indiqués sur les fiches des manuscrits (`docs/xii.html`, `docs/xiii.html`) sont eux aussi recalculés à partir du TEI par `python build.py` et vérifiés par `--check`. Cette vérification est aussi exécutée automatiquement par GitHub à chaque modification (onglet *Actions*).
+`python build.py --check` vérifie, sans rien modifier, que les pages publiées correspondent bien aux sources. Elle vérifie aussi que les polices du site contiennent tous les caractères employés. Les folios et le nombre de vers indiqués sur les fiches des manuscrits (`docs/xii.html`, `docs/xiii.html`) sont eux aussi recalculés à partir du TEI par `python build.py` et vérifiés par `--check`. De même pour les fichiers `docs/xii/A_lines.js` (etc.), qui indiquent à quel vers de l'édition interprétative appartient chaque ligne de l'édition diplomatique : le bouton « Diplomatique | Interprétative » s'en sert pour ouvrir l'autre édition au même endroit du texte (l'appariement des lignes est fait par `transformation_scripts/line_pairs.py`). Cette vérification est aussi exécutée automatiquement par GitHub à chaque modification (onglet *Actions*).
 
 ### Les éditions viennent des fichiers LaTeX
 
