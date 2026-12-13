@@ -43,6 +43,7 @@
       <meta name="viewport" content="width=device-width, initial-scale=1"/>
       <title><xsl:value-of select="$edition-title"/> · <xsl:value-of select="$site-title"/></title>
       <link rel="preload" href="{$root}fonts/Junicode.woff2" as="font" type="font/woff2" crossorigin="anonymous"/>
+      <link rel="preload" href="{$root}fonts/SourceSans3.woff2" as="font" type="font/woff2" crossorigin="anonymous"/>
       <link rel="stylesheet" href="{$root}style.css"/>
       <script src="{$root}js/layout.js" defer=""></script>
     </head>

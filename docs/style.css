@@ -33,6 +33,25 @@
   font-style: italic;
 }
 
+/* Interface font: Source Sans 3 (Adobe, SIL Open Font License 1.1, see
+   fonts/SourceSans3-OFL.txt). Variable fonts, one file for every weight;
+   unmodified, only converted to WOFF2. */
+@font-face {
+  font-family: 'Source Sans 3';
+  src: url('fonts/SourceSans3.woff2') format('woff2');
+  font-display: swap;
+  font-weight: 200 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Source Sans 3';
+  src: url('fonts/SourceSans3-Italic.woff2') format('woff2');
+  font-display: swap;
+  font-weight: 200 900;
+  font-style: italic;
+}
+
 *, *::before, *::after {
   box-sizing: border-box;
 }
@@ -84,6 +103,13 @@
   /* where the text starts below everything that sticks to the top */
   --content-top: calc(var(--sticky-offset) + var(--strip-height));
   --sidebar-width: 200px;
+
+  /* The texts, titles and the home page prose are in Junicode (it has the
+     MUFI characters); menus, buttons, labels and numbers in Source Sans 3.
+     Junicode stays in the interface list for any character Source Sans
+     lacks. */
+  --font-text: 'Junicode', serif;
+  --font-ui: 'Source Sans 3', 'Junicode', system-ui, sans-serif;
 }
 
 /*==========================================
@@ -98,7 +124,7 @@ html {
 body {
   margin: 0;
   padding: 0;
-  font-family: 'Junicode', serif;
+  font-family: var(--font-ui);
   font-size: 1.1em;
   line-height: 1.6;
   background-color: var(--color-background);
@@ -111,6 +137,31 @@ body {
   min-height: 100vh;
   width: 100%;
   max-width: 100%;
+}
+
+/* what is set in Junicode rather than in the interface font */
+.line-text,
+.lettrine,
+header h1,
+main section > h2,
+#home-wrapper > p,
+.manuscript-card .sigle {
+  font-family: var(--font-text);
+}
+
+/* labels inside a verse line (synoptic: where a lacuna's verses are) */
+.synoptic .gap-run small {
+  font-family: var(--font-ui);
+}
+
+/* numbers that sit in columns line up */
+.ln,
+#page-index,
+.folio-picker,
+.position-label,
+#positionDisplay,
+.synoptic .column h2 small {
+  font-variant-numeric: tabular-nums;
 }
 
 /* ordinals such as XIIe siècle: keep the line height even */

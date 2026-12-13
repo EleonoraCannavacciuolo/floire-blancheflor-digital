@@ -60,7 +60,7 @@ Si un fichier LaTeX contient une commande que le script ne connaît pas, il s'ar
 
 ### Polices
 
-Le site utilise la police Junicode (Peter S. Baker, licence SIL Open Font License 1.1). Les fichiers complets sont dans `fonts/` ; `python build.py` en tire des copies allégées au format WOFF2 dans `docs/fonts/`, qui ne gardent que les alphabets latins, les signes diacritiques, les lettres médiévales et tous les caractères présents dans les fichiers TEI. Si un nouveau caractère spécial apparaît dans le TEI, il suffit de relancer `python build.py`.
+Le site utilise la police Junicode (Peter S. Baker, licence SIL Open Font License 1.1). Les fichiers complets sont dans `fonts/` ; `python build.py` en tire des copies allégées au format WOFF2 dans `docs/fonts/`, qui ne gardent que les alphabets latins, les signes diacritiques, les lettres médiévales et tous les caractères présents dans les fichiers TEI. Si un nouveau caractère spécial apparaît dans le TEI, il suffit de relancer `python build.py`. Junicode sert aux textes, aux titres et à la présentation de la page d'accueil ; l'interface (menus, boutons, étiquettes, numéros de vers et de folio) utilise Source Sans 3 (Adobe, licence SIL Open Font License 1.1, voir `docs/fonts/SourceSans3-OFL.txt`), dont les fichiers WOFF2 dans `docs/fonts/` sont repris tels quels et ne sont pas régénérés par `build.py`.
 
 ## Licence
 
