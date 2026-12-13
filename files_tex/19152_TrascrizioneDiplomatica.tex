@@ -178,13 +178,25 @@
 \author{}
 \date{}
 
+% Macro per l'edizione digitale (lette da tex2tei.py, vedi README):
+%   \sost[opzioni]{testo cancellato}{testo che lo sostituisce}
+%   \agg[opzioni]{testo aggiunto}
+%       opzioni: marg (nel margine), mano (di un'altra mano), anche [marg,mano]
+%   \transp{...}  uno dei due passi scambiati da un segno di trasposizione
+%                 (\invers): vanno a coppie, il 1o con il 2o, il 3o con il 4o...
+%   \rubrica{...} una rubrica
+\newcommand{\sost}[3][]{#2\textsuperscript{#3}}
+\newcommand{\agg}[2][]{\textsuperscript{#2}}
+\newcommand{\transp}[1]{#1}
+\newcommand{\rubrica}[1]{\textcolor{red}{#1}}
+
 \begin{document}
 	
 	{\Large \textbf{D} (BNF, fr. 19152)\footnote{Les critères sont les mêmes utilisés pour les transcriptions du \textit{conte}, voir page 21.}}
 	
 	\begin{paginamanoscritto}{193r}
-		C i\con mence le romanz de floire $\cdot$\\
-		\et{} de blanche flor $\cdot$ 
+		\rubrica{C i\con mence le romanz de floire $\cdot$}\\
+		\rubrica{\et{} de blanche flor $\cdot$} 
 		\lettrine[lines=6]{S}{eignor} bar\tit{o}\\
 		or entendeiz\\
 		faites pais\\
@@ -3609,7 +3621,7 @@
 		\Molt{} est ceste \er{u}goigne gr\tit{a}z\\
 		\Quar{} respoirez acest messaige\\
 		\Qui{} chalange uostre \er{h}itaige\\
-		\Quant{} ilnia \isuper{p}n\csuper{\canc{g}}e ne roi\\
+		\Quant{} ilnia \isuper{p}n\sost{\canc{g}}{c}e ne roi\\
 		\Qui{} lli die ne ce ne \quoi\\
 		D onez respit moi \et mamie\\
 		\Que{} ni \PER don menbre ne uie\\

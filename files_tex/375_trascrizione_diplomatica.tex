@@ -156,6 +156,18 @@
 \author{}
 \date{}
 
+% Macro per l'edizione digitale (lette da tex2tei.py, vedi README):
+%   \sost[opzioni]{testo cancellato}{testo che lo sostituisce}
+%   \agg[opzioni]{testo aggiunto}
+%       opzioni: marg (nel margine), mano (di un'altra mano), anche [marg,mano]
+%   \transp{...}  uno dei due passi scambiati da un segno di trasposizione
+%                 (\invers): vanno a coppie, il 1o con il 2o, il 3o con il 4o...
+%   \rubrica{...} una rubrica
+\newcommand{\sost}[3][]{#2\textsuperscript{#3}}
+\newcommand{\agg}[2][]{\textsuperscript{#2}}
+\newcommand{\transp}[1]{#1}
+\newcommand{\rubrica}[1]{\textcolor{red}{#1}}
+
 \begin{document}
 	
 	{\Large \textbf{A} (BNF, fr. 375)}
@@ -1071,7 +1083,7 @@
 		M oines ueoient \et{} nonains\\ 
 		C ascune none ti\tit{e}t s\tit{o}{} moine\\ 
 		S or son col \et{} $\cdot$j$\cdot$ coutel torne\\ 
-		O r le uoi\tit{e}t \et{} or nel uoient\\\ 
+		O r le uoi\tit{e}t \et{} or nel uoient\\ 
 		D \tit{o}t sor\tit{e}t \bien{} \que{} fol estoient\\ 
 		\Quant{} il criem\tit{e}t encantement\\ 
 		L i rois lapele boinement\\ 
@@ -2745,7 +2757,7 @@
 		G \ra nt joie font al assambler\\ 
 		D e g\ra nt pitie de g\ra nt amor\\ 
 		P leure $\cdot$f$\cdot$ \et{} blanceflor\\ 
-		D e ses bras li uns lau\tre{} lie\\ 
+		D e$[$...$]$ ses bras li uns lau\tre{} lie\\ 
 %		rasura
 		E t en baisier casc\tit{u}s soublie\\ 
 		E l baisier a une loee\\ 
@@ -2868,7 +2880,7 @@
 		E n es le pas se rendormi\\ 
 		E le est a lamirail uenue\\ 
 		J l li demande de sa drue\\ 
-		P or coi ne ui\tit{e}t \et{} or nest ci\\
+		P or coi ne ui\tit{e}t \et{} or nest$[$...$]$ ci\\
 %		rasura
 		G loris resp\tit{o}t sire merci\\ 
 		T ote nuit a liut \tit{e}{} son liure\\ 

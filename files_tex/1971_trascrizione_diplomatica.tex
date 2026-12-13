@@ -171,6 +171,18 @@
 \author{}
 \date{}
 
+% Macro per l'edizione digitale (lette da tex2tei.py, vedi README):
+%   \sost[opzioni]{testo cancellato}{testo che lo sostituisce}
+%   \agg[opzioni]{testo aggiunto}
+%       opzioni: marg (nel margine), mano (di un'altra mano), anche [marg,mano]
+%   \transp{...}  uno dei due passi scambiati da un segno di trasposizione
+%                 (\invers): vanno a coppie, il 1o con il 2o, il 3o con il 4o...
+%   \rubrica{...} una rubrica
+\newcommand{\sost}[3][]{#2\textsuperscript{#3}}
+\newcommand{\agg}[2][]{\textsuperscript{#2}}
+\newcommand{\transp}[1]{#1}
+\newcommand{\rubrica}[1]{\textcolor{red}{#1}}
+
 \begin{document}
 	
 		{\Large \textbf{V} (BAV, vat. lat. 1971)\footnote{$[$...$]$ = texte arasé ;
@@ -196,7 +208,7 @@
 		V ele peinst \et{} lu \et{} sei\\ 
 		L a reine la uit suue\nt{} palir\\ 
 		c ulur muer \et{} tressaillir\\ 
-		e t ase\canc{\ssuper{z}}{} flan\textsuperscript{c}s sa main geter\\
+		e t ase\sost{\canc{z}}{s}{} flan\textsuperscript{c}s sa main geter\\
 		S uuent frunchir $\cdot$ \et{} suspirer\\ 
 		D unc sot bien quele aueit\\
 		a son semblant \que{} \osuper{g}sse asteit\\
@@ -354,7 +366,7 @@
 		L éé en ert mult dame sibile\\
 		M a surur ki dame \est{} de la uile\\
 		d es $[$...$]$ \que le la cheisun saurat\\
-		p ar li si ele pout l\usuperscript{\canc{e}}blirat\\
+		p ar li si ele pout l\sost{\canc{e}}{u}blirat\\
 		L a \christi ene blancheflur\\
 		S e purchat a cun au\esuper{t}{} amur\\
 		M alada se feindrat gaidun\\
@@ -491,7 +503,7 @@
 \end{paginamanoscritto}	
 \begin{paginamanoscritto}{86v}
 		c il len menerent kar \molt{} \est{} bele\\
-		I \'a norrent \de{} li\invers{} mais\invers{} nuuele\\
+		I \'a norrent \de{} \transp{li}\invers{} \transp{mais}\invers{} nuuele\\
 		I ssi en serr\tit{u}{} ben de liures\\
 		S ine serr\tit{u}{} pas homicides\\
 		\parag{} \'A cest cunseill so tent li reis\\ 
@@ -563,7 +575,7 @@
 		\et{} \tit{c}{} ses nefs aparaillot\\
 		\et{} \tit{c}{} pur lui parmer nai$[$o$]$t\\
 		L i pomeaus ert riche \et{} uaillant\\ 
-		D e une scarbuncle relu\canc{\ssuper{e}}ant\\
+		D e une scarbuncle relu\sost{\canc{e}}{s}ant\\
 		N ad suz cel tant orbe celer\\
 		S \'e lui aueit le butillier\\
 		N \'e puist senz autre clarte\\
@@ -590,7 +602,7 @@
 		c har a duble \qui dent guain\er{n}
 \end{paginamanoscritto}
 \begin{paginamanoscritto}{87r}
-		S i sen pount b\canc{\esuper{o}}n repeirer\\
+		S i sen pount b\sost{\canc{o}}{e}n repeirer\\
 %		correzione di mano successiva
 		L i march\tit{a}t out bon ore\\
 		e n lur pais sen s\tit{u}t ale\\
@@ -604,7 +616,7 @@
 		L i marchant en s\tit{u}t tut lé\\
 		c har \'a sez \'iunt guainne\\
 		\parag{} E t li burgeis \est{} reuen	u\\
-		a l rei ad tut lauer \canc{\rsuper{t}}endu\\
+		a l rei ad tut lauer \sost{\canc{t}}{r}endu\\
 		\et{} li reis fait \'aparailler\\
 		V ne tumbe al muste	r\\
 		\et{} desus une pere mi\st\\
@@ -614,7 +626,7 @@
 		\parag{} a tant est floires repeire\\
 		\Quant{} de sun pere en ot $[$...$]$ \con ge\\
 		I l decent ius del palefrai\\
-		e n la s\canc{\asuperscript{e}}le deuant lu rei\\
+		e n la s\sost{\canc{e}}{a}le deuant lu rei\\
 		L u rei \et{} sa mere sal	ue\\
 		p uis lur demande \de{} sa drue\\
 		c il se targ\tit{n}t de resp\tit{u}s rendre\\
@@ -691,11 +703,11 @@
 		e n un iur issir de	 uie\\
 		s i la mort fust \PER dreit partie\\
 		h \'o\'i blancheflur cler uisage\\
-		D e \que l \que{} fu\invers issez\invers u\us{} parage\\
+		D e \que l \que{} \transp{fu\invers issez}\invers \transp{u\us{}} parage\\
 		V nches dame \de{} nul \'a\'age
 \end{paginamanoscritto}
 \begin{paginamanoscritto}{87v}
-		N e pl\invers us f\invers ud bele ne plus sage\\
+		N e \transp{pl\invers us} \transp{f\invers ud} bele ne plus sage\\
 		M ort \est{} \pre ciose gemme\\
 		I amais ne nert plus bele f\tit{e}me\\
 		B ele $\cdot$ nus ne purrat ascriure\\
@@ -746,7 +758,7 @@
 		
 		\columnbreak \resetlinenumber
 		
-		I dunt te cheent ben tes de\canc{\zsuper{c}}\\
+		I dunt te cheent ben tes de\sost{\canc{c}}{z}\\
 		p  arfai mais ne te preirai\\ 
 		a inz \qui l seit uespre io murrai\\
 		c har de sur main chaste uie\\
@@ -766,7 +778,7 @@
 		p ur $\cdot$ B $\cdot$ F $\cdot$ ki li dunat\\
 		d erainement \quant{} od lui \PAR lat\\
 		\Quant{} il alat \'a m\tit{u}torie\\
-		d $[$...$] $unc ad parle al gref florie\\
+		\sost[marg]{$[$...$]$}{d} unc ad parle al gref florie\\
 %		Inizialmente aveva scritto Q con sopra a, probabilmente sbagliandosi con il v. precedente stava scrivendo Quant, poi si accorge, cancella da Q e aggiunge una d a lato sx
 		G ref fait il \'a co fus f$[$ei$]$t\\
 		\Que{} fin meisses a cest pleit\\
@@ -787,7 +799,7 @@
 		N ad sucel \textsuperscript{hom}{} si a murir\\
 		d e la mort po\textsuperscript{u}st resortir\\
 		M euz ne uousist estre mesauz\\
-		\et{} od lazeres uiure en b\canc{\osuper{a}}rdauz\\
+		\et{} od lazeres uiure en b\sost{\canc{a}}{o}rdauz\\
 		c har trespasser de mort le pas\\ 
 		F ilz \de mort suffrir nest mie gas\\
 		\et{} si uus uus occie	z\\
@@ -799,7 +811,7 @@
 \begin{paginamanoscritto}{88r}
 		L a en irrez beau filz tut dreit\\
 		\parag{} M inos $\cdot$ thoas $\cdot$ ad am\tit{a}t\us\\
-		c il sunt iugeur de la $[$...$]$\isuper{u}s\\
+		c il sunt iugeur de la \sost{$[$...$]$}{i}us\\
 %		prima c'era scritto sus, poi la s è stata cancellata ed è stata aggiunta la i sopra la u
 		e n enfern funt les iugemenz\\
 		c il uus metreient enturmenz\\ 
@@ -808,7 +820,7 @@
 		p ur am\OR{} en ennfern dol fesanz\\
 		L ur druz en dulur \que ranz\\
 		M es il les \que rent \et{} querrunt\\
-		T uz iurz \et{} ia nes t\textsuperscript{r}uerru\nt\\
+		T uz iurz \et{} ia nes t\agg[mano]{r}uerru\nt\\
 %		Non è che sia molto chiara quella r sovrascritta
 		\parag{} M eis cher filz or te rec\tit{u}{} forte\\
 		a inz lauras uiue \que{} morte\\
@@ -914,7 +926,7 @@
 		c heres pal\textsuperscript{i}es $\cdot$ \et{} or $\cdot$ \et{} arg\tit{n}t\\
 		B ons dras $\cdot$ cheuaus $\cdot$ \et{} bele g\tit{n}t\\
 		\parag{} S ire dit floires or oie	z\\
-		\et{} si u\us{} plaist $[$...$]$\textsuperscript{si}{}  mescute 	z\\
+		\et{} si u\us{} plaist \sost{$[$...$]$}{si}{}  mescute 	z\\
 %		c'era prima scritto ORE, cancellato e sostituito con SI
 		o ume marchant la \que rra i\\
 		c har set sumer\textsuperscript{s}{} od mai \er{m}rai\\
@@ -947,7 +959,7 @@
 		k i pur $\cdot$ B $\cdot$ F $\cdot$ fud dunee\\
 		c este fait il emportera 	s\\
 		p oet cel estre par li raura	s\\
-		S ele \invers pur chi \invers li fud uendu	e\\
+		S ele \invers \transp{pur} \transp{chi} \invers li fud uendu	e\\
 		S ire $\cdot$ chi \char"F160{} B $\cdot$ F $\cdot$ ta dru	e\\
 		\et{} sen demaine pale fra 	i\\
 		L i ad feit en seler li re	i\\
@@ -994,7 +1006,7 @@
 		T ant \tit{c}{} laurez mar crendrez ren\\
 		F er ne uus pot entamer\\ 
 		n e fou ardeir $\cdot$ ne ewe naer\\
-		F ilz cest g\ra{n}\invers t anel \invers ad puissance\\
+		F ilz cest \transp{g\ra{n}\invers t} anel \invers \transp{ad} puissance\\
 		S ien poez auoir fiance\\
 		\Que{} uus larien \que{} querrie	z\\
 		\Que{} tost u tart tut nel aie	z\\
@@ -1188,7 +1200,7 @@
 		S is fert li uenz \qui s fait errer\\ 
 		é suus florie en haute mer\\
 		e n la nef out tel cunra	i\\
-		c \tit{u}{} il fust \'u \textsuperscript{ques}\canc{c}\canc{u}\canc{n}\canc{s}{} \'u ra	i\\
+		c \tit{u}{} il fust \'u \sost[mano]{\canc{c}\canc{u}\canc{n}\canc{s}}{ques}{} \'u ra	i\\
 %		La correzione è posteriore
 		V int iurz plener\textsuperscript{s}{} \PAR{} mer erra\\
 		\Que{} nule \er{t}re ne truu	a\\
@@ -1228,7 +1240,7 @@
 		e n la sue nef passere\nt\\
 		L i march\tit{a}t \qui{} la chatere\nt\\
 		F loires \qui{} blancheflur \que rrei	t\\
-		\et{} pur \invers si \invers qui dolenz esteit\\
+		\et{} pur \invers \transp{si} \invers \transp{qui} dolenz esteit\\
 		\et{} en sa maisun la nuit uirent\\
 		\Quant{} fors de mer eissu furent\\
 		p ar lui co \qui t reorra nuuelle\\
@@ -1238,11 +1250,11 @@
 		B ien astabler $\cdot$ \et{} afferrer\\
 		\et{} de litere \et{} de manger\\
 		e n cel ostel trestut truuerent\\
-		\asuperscript{Q}{} n\que{} al $[$lur$]$ os $[$...$]$ demandere\nt\\
+		\asuperscript{Q}{} n\que{} al \agg[marg,mano]{lur} os $[$...$]$ demandere\nt\\
 %		rasura dopo os. La cosa cancellata è sostituita sul margine sx da lur.
 		F ain \et{} au\'eine $\cdot$ \et{} \molt{} bon\textsuperscript{s}{} u\'ins\\
 		c har $[$s$]$alee fresche \et{} poucins\\
-		L u man\er{g}{} \invers fait \invers unt \molt{} has\er{t}\\
+		L u man\er{g}{} \invers \transp{fait} \invers \transp{unt} \molt{} has\er{t}\\
 		c har \ra{t}uaille sunt \molt{} \PAR{} mer\\
 		L i port esteit al amiraill\\
 		M eint hom \'i ad \'u\'u trauaill\\
@@ -1282,21 +1294,21 @@
 		Y ci al man\er{g}{} suspirout\\
 		V n sun ami regretout\\
 		F loires \est{} lez de la nuuele\\
-		\'V mane\canc{i}\textsuperscript{in}t fait il la pulcele\\
+		\'V mane\sost[mano]{\canc{i}}{in}t fait il la pulcele\\
 %		la correzione è di mano successiva
 		c il respunt \quant{} sen alere\nt\\
 		e n babilonie la menerent\\
 		F loires len dune unbon m\tit{a}tel\\
 		\et{} un hanap dargent bel\\
 		S ire fait il co uoill\que{} aiez\\
-		\et{} $\cdot$ B $\cdot$ gre en sa $[$.\csuper{.}.$]$ e	z\\
+		\et{} $\cdot$ B $\cdot$ gre en sa \sost[mano]{$[$...$]$}{c} e	z\\
 %		mi pare che la lettera cancellata è una g. Anche qui la correzione è successiva, l'inchiostro è diverso 
 		k ar li sui ci uenu \que rre\\
-		\Que{} emble \invers fu \invers me de materre\\
+		\Que{} \transp{emble} \invers \transp{fu} \invers me de materre\\
 		\Quant{} del man\er{g}{} s\tit{u}t suffisant\\
 		L es napes ostent li seriant\\
 		d unc funt lur liz \'aparaillier\\
-		L as sunt si se u\tit{u}t cu\canc{g}\canc{e}\textsuperscript{cher}	\canc{r}\\
+		L as sunt si se u\tit{u}t cu\sost[mano]{\canc{g}\canc{e}\canc{r}}{cher}\\
 %		correzione di mano successiva
 		\Quant{} floires dort sun q\textsuperscript{or}{} ueille\\
 %		la o di floire è molto strana. or sopra q è di mano diversa
@@ -1333,7 +1345,7 @@
 		V n deus le corne $\cdot$ \et{} illes ot\\
 		a eus uint si tost cum pot\\
 		L i meistre sist en un batel\\ 
-		o d sei quill$[$...$]$\textsuperscript{i}{} lu iuuencel\\
+		o d sei quill\sost{$[$...$]$}{i}{} lu iuuencel\\
 		e t li serianz les noteners\\
 		e n la nef \ra{t}ient les sumer s\\
 		\'a tant cumencent a nage r\\

@@ -25,6 +25,20 @@ What the commands become
     $[$...$]$                        <del type="erasure">[...]</del>
     \\colorbox{…}{text}               text (a working highlight)
     % comments                       dropped
+
+Commands of the project, defined in the preamble of each transcription
+(the options in [ ] can be left out, or combined: [marg,mano]):
+    \\sost[…]{\\canc{z}}{s}       a correction: <subst><del>z</del><add>s</add></subst>;
+                                 the <del> is "dot-below" if the first argument
+                                 has \\canc, "erasure" if it has $[$…$]$
+    \\agg[…]{s}                   an addition: <add place="above">s</add>
+        option marg              written in the margin: place="left"
+        option mano              by another hand: hand="scribe2"
+    \\transp{fait}                one of the two passages that a transposition
+                                 sign (\\invers) swaps: <seg>; the 1st and the 2nd
+                                 \\transp of the file point to each other
+                                 (@corresp), then the 3rd and the 4th…
+    \\rubrica{…}                  a rubric: <hi rend="rubric">
 Anything before the first page (the title) is left out.
 """
 from __future__ import annotations
@@ -45,6 +59,11 @@ PUNCTUATION = {"·", "\uF160", "\uF161", "\uF1F0"}
 TILDE_MACROS = {"tit", "titm", "titen", "titan", "td"}
 # one manuscript page
 PAGE = re.compile(r"\\begin\{(paginamanoscritto[A-Za-z]*)\}\{([^}]*)\}")
+# the commands of the project (see above), whatever their LaTeX definition
+STRUCTURE = {"sost", "agg", "transp", "rubrica"}
+OPTIONS = {"marg": ("place", "left"), "mano": ("hand", "scribe2")}
+# $[$ and $]$ while a line is converted
+OPEN, CLOSE = "\x01", "\x02"
 # commands of a line that are only layout
 LAYOUT = re.compile(r"\\(resetlinenumber|columnbreak|newpage|vfill|par|noindent)\b|"
                     r"\\vspace\*?\{[^}]*\}")
@@ -57,15 +76,23 @@ def ref_name(macro: str) -> str:
     return macro.lower() if macro.isupper() else macro
 
 
+@dataclass
+class Shared:
+    """What the lines of one file share."""
+    glyphs: Counter = field(default_factory=Counter)    # {(abbreviation id, glyph): count}
+    segments: int = 0                                   # \\transp so far
+
+
 class DiplomaticConverter(Converter):
     """One manuscript line: the macros of the preamble become TEI elements."""
 
     wrappers = {**WRAPPERS, "textsuperscript": ("add", {"place": "above"}),
                 "colorbox": None}
 
-    def __init__(self, text: str, line: int, macros: dict[str, Macro], glyphs: Counter):
+    def __init__(self, text: str, line: int, macros: dict[str, Macro], shared: Shared):
         super().__init__(text, line)
-        self.macros, self.glyphs = macros, glyphs
+        self.macros, self.shared = macros, shared
+        self.glyphs = shared.glyphs
         # a character written with \char"…, alone, that a macro also gives
         self.char_macros = {}
         for name, m in macros.items():
@@ -102,7 +129,51 @@ class DiplomaticConverter(Converter):
         self.glyphs[(key, content)] += 1
         return f'<g ref="#abbr-{key}">{content}</g>'
 
+    def math(self, xml: str) -> str:
+        return {"[": OPEN, "]": CLOSE}.get(xml, xml)
+
+    def inner(self, tex: str) -> str:
+        return DiplomaticConverter(tex, self.line, self.macros, self.shared).run()
+
+    def options(self) -> dict[str, str]:
+        attrs = {}
+        for option in filter(None, re.split(r"\s*,\s*", (self.optional_argument() or "").strip())):
+            if option not in OPTIONS:
+                self.error(f"unknown option [{option}]: {', '.join(OPTIONS)} expected")
+            key, value = OPTIONS[option]
+            attrs[key] = value
+        return attrs
+
+    def structure(self, name: str) -> str:
+        if name == "rubrica":
+            return f'<hi rend="rubric">{self.argument()}</hi>'
+        if name == "transp":
+            self.shared.segments += 1
+            n = self.shared.segments
+            other = n + 1 if n % 2 else n - 1
+            return (f'<seg xml:id="transp{n}" corresp="#transp{other}">'
+                    f'{self.argument()}</seg>')
+        attrs = self.options()
+        add_attrs = {"place": attrs.get("place", "above"),
+                     **({"hand": attrs["hand"]} if "hand" in attrs else {})}
+        if name == "agg":
+            return f"<add{attributes(add_attrs)}>{self.argument()}</add>"
+        # sost: what is struck out, then what replaces it
+        deleted, added = self.argument(), self.argument()
+        dots = "<del type=\"dot-below\">" in deleted
+        erased = OPEN in deleted
+        deleted = re.sub(r'</?del(?: type="dot-below")?>', "", deleted)
+        deleted = deleted.replace(OPEN, "[").replace(CLOSE, "]")
+        del_attrs = {"type": "erasure", **({"ana": "dot-below"} if dots else {})} if erased \
+            else {"type": "dot-below"} if dots else {}
+        if "hand" in attrs:
+            del_attrs["hand"] = attrs["hand"]
+        return (f"<subst><del{attributes(del_attrs)}>{deleted}</del>"
+                f"<add{attributes(add_attrs)}>{added}</add></subst>")
+
     def special(self, name: str, m: re.Match) -> str | None:
+        if name in STRUCTURE:
+            return self.structure(name)
         if name == "cdot":
             return "<pc>·</pc>"
         if name == "lettrine":
@@ -125,7 +196,7 @@ class DiplomaticConverter(Converter):
             args.append(tex)
         one = re.fullmatch(r"#1(.*)", macro.body.strip(), re.S)
         if macro.args == 1 and one and "#" not in one.group(1):
-            inner = DiplomaticConverter(args[0], self.line, self.macros, self.glyphs).run()
+            inner = self.inner(args[0])
             mark = self.flat(one.group(1))
             if mark == "\u0323":            # a dot below: an expunctuated letter
                 return f'<del type="dot-below">{inner}</del>'
@@ -136,10 +207,11 @@ class DiplomaticConverter(Converter):
         return self.glyph(name, self.flat(body))
 
 
-def line_to_tei(tex: str, macros: dict[str, Macro], line: int, glyphs: Counter) -> str:
-    xml = tidy(DiplomaticConverter(tex, line, macros, glyphs).run())
-    # an erased passage: [...]
-    xml = re.sub(r"\[(\.\.\.|…)\]", r'<del type="erasure">[\1]</del>', xml)
+def line_to_tei(tex: str, macros: dict[str, Macro], line: int, shared: Shared) -> str:
+    xml = tidy(DiplomaticConverter(tex, line, macros, shared).run())
+    # an erased passage: $[$...$]$
+    xml = re.sub(f"{OPEN}(\\.\\.\\.|…){CLOSE}", r'<del type="erasure">[\1]</del>', xml)
+    xml = xml.replace(OPEN, "[").replace(CLOSE, "]")
     # combining marks and private-use characters are written &#x…; so that they
     # can be read in an editor (a lone mark after a tag shows badly)
     return "".join(f"&#x{ord(c):04X};" if unicodedata.category(c) in ("Mn", "Co") else c
@@ -161,7 +233,7 @@ def read_diplomatic(path: Path, warnings: list[str]):
     if begin < 0:
         raise TexError(0, "no \\begin{document}")
     macros = read_macros(text[:begin])
-    glyphs: Counter = Counter()
+    shared = Shared()
     pages: list[Page] = []
     page = None
     # a line of text without \\, and its line number: LaTeX joins it with the
@@ -172,7 +244,7 @@ def read_diplomatic(path: Path, warnings: list[str]):
         # two lines of the manuscript on one source line: "… \\ E t de …"
         for part in re.split(r"(?<!\\)(?:\\\\)+\s*(?:\[[^\]]*\])?", s) if s else []:
             if part.strip():                 # (a line holding only \\ : room for a lettrine)
-                page.content.append(line_to_tei(part, macros, number, glyphs))
+                page.content.append(line_to_tei(part, macros, number, shared))
 
     def flush():
         nonlocal pending
@@ -229,7 +301,9 @@ def read_diplomatic(path: Path, warnings: list[str]):
             pending = (number, s)
     if page:
         raise TexError(page.line, "the page is not closed")
-    return pages, glyphs
+    if shared.segments % 2:
+        warnings.append(f"{shared.segments} \\transp: the last one has no partner")
+    return pages, shared.glyphs
 
 
 def body_lines(pages: list[Page], facs) -> list[str]:

@@ -176,7 +176,7 @@ class Converter:
                 self.i += 1
                 if math:
                     return "".join(out)
-                out.append(self.parse(math=True))
+                out.append(self.math(self.parse(math=True)))
             elif c == "\\":
                 out.append(self.command(math))
             elif math and c in " \t\n":           # spaces do not count in math
@@ -223,6 +223,10 @@ class Converter:
 
     def character(self, code: int) -> str:
         return escape(chr(code), quote=False)
+
+    def math(self, xml: str) -> str:
+        """What a $…$ group gives."""
+        return xml
 
     def command(self, math: bool) -> str:
         m = CONTROL.match(self.text, self.i)

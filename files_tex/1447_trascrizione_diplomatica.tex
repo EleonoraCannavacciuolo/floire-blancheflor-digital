@@ -168,6 +168,18 @@
 \author{}
 \date{}
 
+% Macro per l'edizione digitale (lette da tex2tei.py, vedi README):
+%   \sost[opzioni]{testo cancellato}{testo che lo sostituisce}
+%   \agg[opzioni]{testo aggiunto}
+%       opzioni: marg (nel margine), mano (di un'altra mano), anche [marg,mano]
+%   \transp{...}  uno dei due passi scambiati da un segno di trasposizione
+%                 (\invers): vanno a coppie, il 1o con il 2o, il 3o con il 4o...
+%   \rubrica{...} una rubrica
+\newcommand{\sost}[3][]{#2\textsuperscript{#3}}
+\newcommand{\agg}[2][]{\textsuperscript{#2}}
+\newcommand{\transp}[1]{#1}
+\newcommand{\rubrica}[1]{\textcolor{red}{#1}}
+
 \begin{document}
 
 		\maketitle
@@ -294,7 +306,7 @@
 		Q ui a lapostre sert uoee\\ 
 		A inz quele issist de la \con tree\\ 
 		P our son mari qui morz estoit\\ 
-		D e cui \invers enfant \invers ou uentre auoit \\
+		D e cui \invers \transp{enfant} \invers \transp{ou uentre} auoit \\
 %		Segni di correzione? 
 		L i \chevalier s se uout defendre\\ 
 		M es il ne chaut de lui uif \pre ndre\\
@@ -344,8 +356,8 @@
 		\Molt{} se feisoit amer a touz\\ 
 		L a roine \molt{} bi\tit{e}{} seruoit\\ 
 		\con{} me cele cui ele estoit\\ 
-		$\cdot$I$\cdot$ iour auint \que{} la\invers roine \\
-		O uuroit es chambres la\invers meschine
+		$\cdot$I$\cdot$ iour auint \que{} la\invers \transp{roine} \\
+		O uuroit es chambres la\invers \transp{meschine}
 %		la parte finale CHINE è scritta alla fin del verso precedente.
 %		Sono sicura di aver già trovato i segni di sostituzione ma di non averli marcati come tali. Recuperare 	
 	\end{paginamanoscritto}
@@ -1955,7 +1967,7 @@
 		A incois \PER droiz ce cuit la uie\\
 		C ar se lamirant ot ce dire\\ 
 		V ous serez liurez a martire\\
-		N \canc{S}{} a si riche home en cest pais\\
+		\sost[marg]{\canc{S}}{N} a si riche home en cest pais\\
 %		Aveva prima scritto S (probabilmente sbagliandosi con il v. successivo), poi l'ha espunta e a lato sx ha scritto N 
 		S autretel plet auoit empris\\ 
 		\Que{} \PAR{} force ne par auoir $\cdot$ \\
