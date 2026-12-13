@@ -42,6 +42,7 @@
           <xsl:call-template name="site-footer"/>
         </div>
         <xsl:call-template name="scroll-to-top"/>
+        <xsl:call-template name="view-switch-scripts"/>
         <script src="{$root}js/folio-nav.js"></script>
         <script src="{$root}js/edition.js"></script>
       </body>

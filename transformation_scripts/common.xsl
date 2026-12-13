@@ -59,7 +59,6 @@
   -->
   <xsl:template name="site-header">
     <xsl:param name="this-view" as="xs:string"/>
-    <xsl:variable name="other-view" select="if ($this-view = 'diplomatic') then 'normalised' else 'diplomatic'"/>
     <!-- first stop for keyboard users: jump over the bar and the folio list -->
     <a class="skip-link" href="#edition-text">Aller au texte</a>
     <header class="site-bar">
@@ -76,11 +75,19 @@
             <xsl:text> · </xsl:text><xsl:value-of select="substring-after($edition-title, 'du manuscrit ')"/></span>
         </span>
       </h1>
-      <!-- js/folio-nav.js puts the "Folio" menu here on phones -->
+      <!-- js/folio-nav.js puts the "Folio" menu here on phones, before the
+           two editions of the manuscript; right-aligned, so that the switch
+           stays in the same place on both pages (js/view-switch.js keeps
+           the line on screen) -->
       <div class="bar-tools">
-        <a href="{$manuscriptCode}_{$other-view}.html" class="view-link">
-          <xsl:value-of select="if ($other-view = 'diplomatic') then 'Édition diplomatique' else 'Édition interprétative'"/>
-        </a>
+        <div class="view-switch" role="group" aria-label="Édition">
+          <xsl:for-each select="('diplomatic', 'normalised')">
+            <a href="{$manuscriptCode}_{.}.html" data-view="{.}">
+              <xsl:if test=". = $this-view"><xsl:attribute name="aria-current">page</xsl:attribute></xsl:if>
+              <xsl:value-of select="if (. = 'diplomatic') then 'Diplomatique' else 'Interprétative'"/>
+            </a>
+          </xsl:for-each>
+        </div>
       </div>
     </header>
   </xsl:template>
@@ -175,6 +182,13 @@
       <svg class="icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 13.5v-11M3.5 7 8 2.5 12.5 7"/></svg>
     </button>
     <script src="{$root}js/scrollToTop.js"></script>
+  </xsl:template>
+
+  <!-- which verse each diplomatic line belongs to (written by build.py), and
+       the switch between the two editions that keeps the line on screen -->
+  <xsl:template name="view-switch-scripts">
+    <script src="{$manuscriptCode}_lines.js"></script>
+    <script src="{$root}js/view-switch.js"></script>
   </xsl:template>
 
   <!-- ============ Verse lines ============ -->
