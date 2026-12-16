@@ -22,7 +22,7 @@
                <addrLine>5 rue de-Candolle</addrLine>
                <addrLine>CH-1205 Genève</addrLine>
             </address>
-            <availability status="restricted" n="CC-BY">
+            <availability status="free" n="CC-BY">
                <licence target="https://creativecommons.org/licenses/by/4.0/"/>
                <p>Creative Commons Attribution 4.0 CC BY 4.0</p>
             </availability>

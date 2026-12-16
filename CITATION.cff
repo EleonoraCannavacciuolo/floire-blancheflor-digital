@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "Pour citer ce projet, merci d’utiliser les informations ci-dessous."
+type: dataset
+title: "Floire et Blancheflor : archive numérique"
+abstract: >-
+  Volet numérique de l’édition critique des deux versions en ancien français
+  de Floire et Blancheflor : transcriptions diplomatiques et éditions
+  interprétatives (XML-TEI) des manuscrits A (BnF, fr. 375), B (BnF, fr. 1447)
+  et V (Biblioteca Apostolica Vaticana, Pal. lat. 1971) de la première version
+  et du manuscrit D (BnF, fr. 19152) de la seconde.
+authors:
+  - family-names: Cannavacciuolo
+    given-names: Eleonora
+    affiliation: Université de Genève
+    email: eleonora.cannavacciuolo@unige.ch
+date-released: 2025-07-13
+url: "https://eleonoracannavacciuolo.github.io/floire-blancheflor-digital/"
+repository-code: "https://github.com/EleonoraCannavacciuolo/floire-blancheflor-digital"
+license:
+  - CC-BY-4.0
+  - MIT
+keywords:
+  - Floire et Blancheflor
+  - ancien français
+  - édition numérique
+  - TEI
